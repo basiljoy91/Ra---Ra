@@ -33,7 +33,7 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
                   isNavigationHrefCurrent(pathname, item.href) ? "page" : undefined
                 }
               className={cn(
-                  "inline-flex min-h-11 items-center rounded-sm px-3 text-[0.6875rem] font-medium tracking-[0.1em] uppercase no-underline transition-colors duration-[var(--duration-fast)] hover:text-accent",
+                  "liquid-glass-nav-item inline-flex min-h-11 items-center rounded-sm px-3 text-[0.6875rem] font-medium tracking-[0.1em] uppercase no-underline",
                   isNavigationHrefCurrent(pathname, item.href) && "text-accent",
                 )}
               >

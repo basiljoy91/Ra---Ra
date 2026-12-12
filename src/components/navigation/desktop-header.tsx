@@ -75,7 +75,7 @@ export function DesktopHeader({
         <LanguageSwitcher compact />
         <Link
           href="/journal"
-          className="inline-flex min-h-11 items-center px-2 text-[0.6875rem] font-medium tracking-[0.1em] uppercase no-underline"
+          className="liquid-glass-nav-item inline-flex min-h-11 items-center px-3 text-[0.6875rem] font-medium tracking-[0.1em] uppercase no-underline"
         >
           Journal
         </Link>
