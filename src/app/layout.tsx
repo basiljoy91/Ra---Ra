@@ -130,7 +130,7 @@ export default async function RootLayout({
             config={footerConfig}
             marketOptions={marketOptions}
             selectedCountryCode={
-              commerceContext.countryCode ?? marketOptions[0]?.countryCode ?? "IN"
+              commerceContext.countryCode ?? marketOptions[0]?.countryCode ?? "DE"
             }
           />
           </AnalyticsConsentManager>

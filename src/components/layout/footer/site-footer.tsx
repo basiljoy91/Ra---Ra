@@ -5,7 +5,6 @@ import { Container } from "@/components/layout/container";
 import { MarketSelector } from "@/components/layout/footer/market-selector.client";
 import styles from "@/components/layout/footer/site-footer.module.css";
 import { BrandLogo } from "@/components/navigation/brand-logo";
-import { AnimatedEclipseText } from "@/components/ui/animated-eclipse-text";
 import type { StorefrontMarketOption } from "@/config/storefront-markets";
 import type { FooterConfig } from "@/types/footer";
 
@@ -32,11 +31,7 @@ export function SiteFooter({ config, marketOptions, selectedCountryCode }: SiteF
                 <ul role="list">
                   {group.links.map((link) => (
                     <li key={link.id}>
-                      <Link href={link.href}>
-                        {link.label.toLowerCase().includes("beyond") ? (
-                          <AnimatedEclipseText text={link.label} />
-                        ) : link.label}
-                      </Link>
+                      <Link href={link.href}>{link.label}</Link>
                     </li>
                   ))}
                 </ul>
@@ -80,11 +75,7 @@ export function SiteFooter({ config, marketOptions, selectedCountryCode }: SiteF
               <ul role="list">
                 {group.links.map((link) => (
                   <li key={link.id}>
-                    <Link href={link.href}>
-                      {link.label.toLowerCase().includes("beyond") ? (
-                        <AnimatedEclipseText text={link.label} />
-                      ) : link.label}
-                    </Link>
+                    <Link href={link.href}>{link.label}</Link>
                   </li>
                 ))}
               </ul>

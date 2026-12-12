@@ -1,13 +1,11 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
 import { BrandLogo } from "@/components/navigation/brand-logo";
 import { DesktopNavigation } from "@/components/navigation/desktop-navigation";
 import { HeaderActions } from "@/components/navigation/header-actions";
 import { Container } from "@/components/layout/container";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import type { NavigationItem } from "@/types/navigation";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 
@@ -21,58 +19,6 @@ interface DesktopHeaderProps {
   onCart: () => void;
   onAccount: () => void;
   activeDialog: "search" | "cart" | "account" | null;
-}
-
-type HomeHeaderTheme = "day" | "night";
-
-function HomepageThemeToggle() {
-  const [theme, setTheme] = useState<HomeHeaderTheme>("day");
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem("ra.home-header-theme");
-    if (stored !== "night") return;
-
-    const frame = window.requestAnimationFrame(() => {
-      setTheme("night");
-      document.documentElement.dataset.homeTheme = "night";
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
-  function chooseTheme(nextTheme: HomeHeaderTheme) {
-    setTheme(nextTheme);
-    document.documentElement.dataset.homeTheme = nextTheme;
-    window.localStorage.setItem("ra.home-header-theme", nextTheme);
-  }
-
-  return (
-    <div
-      aria-label="Homepage appearance"
-      className="home-theme-toggle inline-flex h-8 items-center rounded-full border border-current/35 bg-[#101820] p-[2px]"
-      data-theme={theme}
-      role="group"
-    >
-      <button
-        aria-label="Use light navigation"
-        aria-pressed={theme === "day"}
-        className="grid size-7 place-items-center rounded-full transition-[background-color,color] duration-200 aria-pressed:bg-[#f6ead9] aria-pressed:text-[#171715]"
-        onClick={() => chooseTheme("day")}
-        type="button"
-      >
-        <Sun aria-hidden="true" size={15} strokeWidth={1.9} />
-      </button>
-      <button
-        aria-label="Use dark navigation"
-        aria-pressed={theme === "night"}
-        className="grid size-7 place-items-center rounded-full text-white transition-[background-color,color] duration-200 aria-pressed:bg-white aria-pressed:text-[#171715]"
-        onClick={() => chooseTheme("night")}
-        type="button"
-      >
-        <Moon aria-hidden="true" size={15} strokeWidth={1.9} />
-      </button>
-    </div>
-  );
 }
 
 export function DesktopHeader({
@@ -102,7 +48,7 @@ export function DesktopHeader({
         <DesktopNavigation items={navigation} />
 
         <div className="flex items-center justify-self-end gap-2">
-          <HomepageThemeToggle />
+          <LanguageSwitcher />
           <HeaderActions
             searchEnabled={searchEnabled}
             cartEnabled={cartEnabled}

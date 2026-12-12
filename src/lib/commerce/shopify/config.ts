@@ -43,7 +43,7 @@ export function getShopifyConfig(): ShopifyConfig | null {
     );
   }
   const countryCode = (
-    process.env.SHOPIFY_DEFAULT_COUNTRY?.trim() || "IN"
+    process.env.SHOPIFY_DEFAULT_COUNTRY?.trim() || "DE"
   ).toUpperCase();
   if (!/^[A-Z]{2}$/.test(countryCode)) {
     throw new Error("SHOPIFY_DEFAULT_COUNTRY must be a two-letter country code.");
