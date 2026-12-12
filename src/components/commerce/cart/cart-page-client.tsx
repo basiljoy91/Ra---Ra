@@ -109,7 +109,7 @@ function CartLineItem({
         <button aria-label={`Decrease ${line.product.title} quantity`} disabled={pending} onClick={() => onQuantity(line.id, line.quantity - 1)} type="button">
           <Minus aria-hidden="true" />
         </button>
-        <span aria-live="polite">{line.quantity}</span>
+        <span aria-live="polite" key={line.quantity}>{line.quantity}</span>
         <button aria-label={`Increase ${line.product.title} quantity`} disabled={pending || atMaximum} onClick={() => onQuantity(line.id, line.quantity + 1)} type="button">
           <Plus aria-hidden="true" />
         </button>
@@ -170,7 +170,7 @@ function OrderSummary({ cart, pending, onCheckout }: { cart: Cart; pending: bool
       </dl>
       <div className={styles.summaryTotal}>
         <span><strong>Total</strong><small>incl. VAT (if applicable)</small></span>
-        <strong>{formatMoney(cart.total)}</strong>
+        <strong key={cart.total.amount}>{formatMoney(cart.total)}</strong>
       </div>
       <button className={styles.checkout} disabled={pending || !cart.checkoutUrl} onClick={onCheckout} type="button">
         <LockKeyhole aria-hidden="true" />
