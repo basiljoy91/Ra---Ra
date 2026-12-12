@@ -392,6 +392,62 @@
 
 @keyframes pulse { 50% { opacity: 0.55; } }
 
+@keyframes premium-reveal {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cart-row-enter {
+  from { opacity: 0; transform: translateY(1.15rem) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes summary-enter {
+  from { opacity: 0; transform: translateX(1.25rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes count-tick {
+  from { opacity: 0.2; transform: translateY(0.35rem) scale(0.86); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes total-settle {
+  0% { opacity: 0.2; transform: translateY(0.3rem); }
+  60% { transform: translateY(-0.08rem); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-sky-drift {
+  from { transform: scale(1.035) translate3d(-0.4%, 0, 0); }
+  to { transform: scale(1.065) translate3d(0.7%, -0.7%, 0); }
+}
+
+@keyframes mountain-back-drift {
+  from { transform: translate3d(-0.3%, 0, 0) scaleX(1.005); }
+  to { transform: translate3d(0.5%, 0, 0) scaleX(1.012); }
+}
+
+@keyframes mountain-front-drift {
+  from { transform: translate3d(0.25%, 0, 0) scaleX(1.01); }
+  to { transform: translate3d(-0.45%, 0, 0) scaleX(1.018); }
+}
+
+@keyframes model-enter {
+  from { opacity: 0; transform: translate3d(1.4rem, 1.2rem, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes model-breathe {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-0.2rem, -0.25rem, 0) scale(1.006); }
+}
+
+@keyframes horizon-drift {
+  from { transform: scale(1.03) translateX(-0.35%); }
+  to { transform: scale(1.055) translateX(0.55%); }
+}
+
 @media (max-width: 79.999rem) {
   .cartShell,
   .heroCopy { width: min(100% - 3rem, 72rem); }
@@ -492,6 +548,38 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skeletonHero { animation: none; }
-  .checkout { transition: none; }
+  .heroSky,
+  .heroMountainBack,
+  .heroMountainFront,
+  .heroModel,
+  .heroCopy > p,
+  .heroCopy h1,
+  .cartHeading,
+  .lineItem,
+  .quantityControl span,
+  .promoArea,
+  .summary,
+  .summaryTotal > strong,
+  .benefits,
+  .horizon img,
+  .empty,
+  .skeletonHero {
+    animation: none;
+  }
+
+  .lineImage img,
+  .cartHeading > a,
+  .quantityControl,
+  .quantityControl button,
+  .removeLine,
+  .promoForm,
+  .promoForm button,
+  .summary,
+  .checkout,
+  .checkout::after,
+  .benefits > div,
+  .benefits svg,
+  .empty > a {
+    transition: none;
+  }
 }
