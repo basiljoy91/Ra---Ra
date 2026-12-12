@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { AccountPlaceholderDialog } from "@/components/navigation/account-placeholder-dialog";
 import { AnnouncementBar } from "@/components/navigation/announcement-bar";
-import { CartPlaceholderDialog } from "@/components/navigation/cart-placeholder-dialog";
 import { DesktopHeader } from "@/components/navigation/desktop-header";
 import { MobileHeader } from "@/components/navigation/mobile-header";
 import { MobileBottomNavigation } from "@/components/navigation/mobile-bottom-navigation";
@@ -16,7 +16,7 @@ import { CART_UPDATED_EVENT } from "@/lib/commerce/cart-events";
 import { cn } from "@/lib/utilities";
 import type { HeaderAppearance } from "@/types/navigation";
 
-type ActiveOverlay = "menu" | "search" | "cart" | "account" | null;
+type ActiveOverlay = "menu" | "search" | "account" | null;
 
 interface SiteHeaderProps {
   appearance?: HeaderAppearance;
@@ -25,6 +25,7 @@ interface SiteHeaderProps {
 export function SiteHeader({
   appearance = siteConfig.header.appearance,
 }: SiteHeaderProps) {
+  const router = useRouter();
   const [activeOverlay, setActiveOverlay] = useState<ActiveOverlay>(null);
   const [cartCount, setCartCount] = useState(0);
   const resolvedAppearance = appearance;
@@ -82,11 +83,10 @@ export function SiteHeader({
           accountEnabled={accountEnabled}
           cartCount={cartCount}
           onSearch={() => setActiveOverlay("search")}
-          onCart={() => setActiveOverlay("cart")}
+          onCart={() => router.push("/cart")}
           onAccount={() => setActiveOverlay("account")}
           activeDialog={
             activeOverlay === "search" ||
-            activeOverlay === "cart" ||
             activeOverlay === "account"
               ? activeOverlay
               : null
@@ -94,18 +94,14 @@ export function SiteHeader({
         />
         <MobileHeader
           menuOpen={activeOverlay === "menu"}
-          activeDialog={
-            activeOverlay === "search" || activeOverlay === "cart"
-              ? activeOverlay
-              : null
-          }
+          activeDialog={activeOverlay === "search" ? activeOverlay : null}
           searchEnabled={searchEnabled}
           cartEnabled={cartEnabled}
           accountEnabled={accountEnabled}
           cartCount={cartCount}
           onMenu={() => setActiveOverlay("menu")}
           onSearch={() => setActiveOverlay("search")}
-          onCart={() => setActiveOverlay("cart")}
+          onCart={() => router.push("/cart")}
           onAccount={() => setActiveOverlay("account")}
         />
       </header>
@@ -121,14 +117,10 @@ export function SiteHeader({
       <MobileBottomNavigation
         cartCount={cartCount}
         onSearch={() => setActiveOverlay("search")}
-        onCart={() => setActiveOverlay("cart")}
+        onCart={() => router.push("/cart")}
       />
       <SearchDialog
         open={activeOverlay === "search"}
-        onClose={() => setActiveOverlay(null)}
-      />
-      <CartPlaceholderDialog
-        open={activeOverlay === "cart"}
         onClose={() => setActiveOverlay(null)}
       />
       {accountEnabled ? (

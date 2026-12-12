@@ -79,9 +79,6 @@ export function HeaderActions({
         <button
           type="button"
           aria-label={translate(`Open bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`)}
-          aria-haspopup="dialog"
-          aria-controls="cart-placeholder-dialog"
-          aria-expanded={activeDialog === "cart"}
           onClick={onCart}
           className={actionClassName}
         >

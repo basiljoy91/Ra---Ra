@@ -11,7 +11,6 @@ import {
   Plus,
   RefreshCw,
   ShieldCheck,
-  ShoppingBag,
   Tag,
   Trash2,
   Truck,
@@ -102,7 +101,7 @@ function CartLineItem({
       <div className={styles.lineDetails}>
         <p className={styles.collectionLabel}>Beyond collection</p>
         <Link href={`/products/${line.product.handle}`}>{line.product.title}</Link>
-        <p>{line.variant.title !== "Default Title" ? line.variant.title : `Oversized T-Shirt${colour ? ` – ${colour}` : ""}`}</p>
+        <p>Oversized T-Shirt{colour ? ` – ${colour}` : ""}</p>
         {size ? <p className={styles.size}>Size: {size} <ChevronDown aria-hidden="true" /></p> : null}
       </div>
 
@@ -262,7 +261,28 @@ export function CartPageClient() {
     }
   }, []);
 
-  useEffect(() => { void loadCart(); }, [loadCart]);
+  useEffect(() => {
+    let active = true;
+    getCartAction()
+      .then((result) => {
+        if (!active) return;
+        if (result.status === "success") {
+          setConfigured(result.configured);
+          cartRef.current = result.cart;
+          setCart(result.cart);
+          publishCartUpdated(result.cart?.totalQuantity ?? 0);
+        } else {
+          setFeedback({ kind: "error", message: result.message });
+        }
+      })
+      .catch(() => {
+        if (active) setFeedback({ kind: "error", message: "Your cart could not be loaded. Try again." });
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     const handleExternalCartUpdate = (event: Event) => {
       const count = (event as CustomEvent<{ cartCount?: number }>).detail?.cartCount;
@@ -288,7 +308,8 @@ export function CartPageClient() {
   }
 
   if (loading) return <CartSkeleton />;
-  if (!cart || cart.lines.length === 0) return localize(<EmptyCart configured={configured} feedback={feedback} />);
+  const activeLines = cart?.lines.filter((line) => line.quantity > 0) ?? [];
+  if (!cart || activeLines.length === 0) return localize(<EmptyCart configured={configured} feedback={feedback} />);
 
   return localize(
     <>
@@ -302,7 +323,7 @@ export function CartPageClient() {
         <div className={styles.cartLayout}>
           <div className={styles.cartItems}>
             <ul role="list">
-              {cart.lines.map((line) => (
+              {activeLines.map((line) => (
                 <CartLineItem
                   key={line.id}
                   line={line}
