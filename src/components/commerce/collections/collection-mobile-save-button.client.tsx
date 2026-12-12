@@ -1,9 +1,32 @@
 "use client";
 
 import { Heart } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "ra.saved-products";
+const SAVED_EVENT = "ra:saved-products";
+
+function readSavedIds(): Set<string> {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]") as unknown;
+    return new Set(
+      Array.isArray(stored)
+        ? stored.filter((value): value is string => typeof value === "string")
+        : [],
+    );
+  } catch {
+    return new Set();
+  }
+}
+
+function subscribeToSavedProducts(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(SAVED_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(SAVED_EVENT, callback);
+  };
+}
 
 export function CollectionMobileSaveButton({
   productId,
@@ -12,31 +35,22 @@ export function CollectionMobileSaveButton({
   productId: string;
   productTitle: string;
 }) {
-  const [saved, setSaved] = useState(false);
-
-  useEffect(() => {
-    try {
-      const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]") as unknown;
-      if (Array.isArray(stored)) setSaved(stored.includes(productId));
-    } catch {
-      setSaved(false);
-    }
-  }, [productId]);
+  const saved = useSyncExternalStore(
+    subscribeToSavedProducts,
+    () => readSavedIds().has(productId),
+    () => false,
+  );
 
   function toggleSaved() {
-    setSaved((current) => {
-      const next = !current;
-      try {
-        const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]") as unknown;
-        const ids = new Set(Array.isArray(stored) ? stored.filter((value): value is string => typeof value === "string") : []);
-        if (next) ids.add(productId);
-        else ids.delete(productId);
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(ids)));
-      } catch {
-        // The visual state still works if storage is unavailable.
-      }
-      return next;
-    });
+    try {
+      const ids = readSavedIds();
+      if (saved) ids.delete(productId);
+      else ids.add(productId);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(ids)));
+      window.dispatchEvent(new Event(SAVED_EVENT));
+    } catch {
+      // Saving remains optional when browser storage is unavailable.
+    }
   }
 
   return (

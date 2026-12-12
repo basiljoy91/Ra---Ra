@@ -23,6 +23,10 @@ export function MobileBottomNavigation({
   const itemClass =
     "relative flex min-h-14 min-w-0 flex-1 items-center justify-center gap-0.5 px-1 pt-1 pb-0.5 text-[0.625rem] font-semibold no-underline transition-colors";
 
+  if (pathname.startsWith("/collections/")) {
+    return null;
+  }
+
   return (
     <nav
       aria-label={translate("Homepage shortcuts")}

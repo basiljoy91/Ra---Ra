@@ -24,11 +24,11 @@ export function createCollectionCatalogEntry(
         quote: "We create the design. You give it meaning.",
         heroMedia: {
           desktop: beyondCollectionHero.desktop,
-          mobile: beyondCollectionHero.mobile,
+          mobile: beyondCollectionHero.desktop,
           focalPoint: {
             desktop: "50% 50%",
             tablet: "50% 50%",
-            mobile: "50% 42%",
+            mobile: "18% 42%",
           },
         },
         editorialBlocks: [

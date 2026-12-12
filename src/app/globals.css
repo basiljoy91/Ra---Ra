@@ -707,6 +707,12 @@ body:has([data-editorial-homepage]) .home-header-actions > button:focus-visible 
   }
 }
 
+@media (max-width: 47.999rem) {
+  body:has([data-shop-collection]) > [data-site-footer] {
+    display: none;
+  }
+}
+
 body:has([data-brand-page]) {
   --background: #f4efe8;
   --surface: #f8f4ee;
