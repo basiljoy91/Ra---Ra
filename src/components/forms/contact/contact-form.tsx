@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useActionState, useId } from "react";
 import { useFormStatus } from "react-dom";
+import { ArrowRight, LockKeyhole } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utilities";
 import type { LegalContactAction, LegalContactField, LegalContactState } from "@/types/legal";
+import supportStyles from "./support-contact-form.module.css";
 
 const INITIAL_STATE: LegalContactState = { status: "idle", message: "", submissionCount: 0 };
 const fieldClass = "min-h-12 w-full rounded-[var(--radius-control)] border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground-muted hover:border-foreground-muted disabled:cursor-wait disabled:opacity-65";
@@ -77,4 +79,125 @@ function Field({ id, label, name, error, required = true, type = "text", autoCom
 
 function FieldError({ id, message }: { id: string; message?: string | undefined }) {
   return message ? <p className="mt-2 text-sm text-error" id={id} role="alert">{message}</p> : null;
+}
+
+function SupportSubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <button className={supportStyles.submit} disabled={pending} type="submit">
+      <span>{pending ? "Sending..." : "Send message"}</span>
+      <ArrowRight aria-hidden="true" />
+    </button>
+  );
+}
+
+export function SupportContactForm({ action }: { action: LegalContactAction }) {
+  const [state, formAction] = useActionState(action, INITIAL_STATE);
+  const id = useId();
+  const error = (field: LegalContactField) => state.fieldErrors?.[field];
+
+  return (
+    <form action={formAction} className={supportStyles.form} noValidate>
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor={`${id}-support-website`}>Website</label>
+        <input autoComplete="off" id={`${id}-support-website`} name="companyWebsite" tabIndex={-1} />
+      </div>
+
+      <div className={supportStyles.nameRow}>
+        <SupportField error={error("name")} id={`${id}-support-name`} label="Name *" name="name" />
+        <SupportField autoComplete="email" error={error("email")} id={`${id}-support-email`} label="Email *" name="email" type="email" />
+      </div>
+
+      <label className={supportStyles.control}>
+        <span className="sr-only">Topic</span>
+        <select
+          aria-describedby={error("topic") ? `${id}-support-topic-error` : undefined}
+          aria-invalid={Boolean(error("topic"))}
+          className={error("topic") ? supportStyles.invalid : undefined}
+          defaultValue=""
+          id={`${id}-support-topic`}
+          name="topic"
+          required
+        >
+          <option disabled value="">Topic *</option>
+          <option value="order">Order</option>
+          <option value="shipping">Shipping</option>
+          <option value="returns">Withdrawal or return</option>
+          <option value="product">Product or size</option>
+          <option value="other">Other</option>
+        </select>
+        <FieldError id={`${id}-support-topic-error`} message={error("topic")} />
+      </label>
+
+      <SupportField error={error("orderNumber")} id={`${id}-support-order`} label="Order number (optional)" name="orderNumber" required={false} />
+
+      <label className={supportStyles.control}>
+        <span className="sr-only">How can we help?</span>
+        <textarea
+          aria-describedby={error("message") ? `${id}-support-message-error` : undefined}
+          aria-invalid={Boolean(error("message"))}
+          className={error("message") ? supportStyles.invalid : undefined}
+          id={`${id}-support-message`}
+          maxLength={3000}
+          name="message"
+          placeholder="How can we help? *"
+          required
+        />
+        <FieldError id={`${id}-support-message-error`} message={error("message")} />
+      </label>
+
+      <SupportSubmitButton />
+
+      <p className={supportStyles.privacy}>
+        <LockKeyhole aria-hidden="true" />
+        <span>Your data is handled in accordance with our <Link href="/privacy">Privacy Policy</Link>.</span>
+      </p>
+      <p
+        aria-atomic="true"
+        aria-live="polite"
+        className={cn(supportStyles.status, state.status === "success" && supportStyles.success, state.status === "error" && supportStyles.error)}
+        role="status"
+      >
+        {state.message}{state.reference ? ` Reference: ${state.reference}` : ""}
+      </p>
+    </form>
+  );
+}
+
+function SupportField({
+  id,
+  label,
+  name,
+  error,
+  required = true,
+  type = "text",
+  autoComplete,
+}: {
+  id: string;
+  label: string;
+  name: "name" | "email" | "orderNumber";
+  error?: string | undefined;
+  required?: boolean;
+  type?: "text" | "email";
+  autoComplete?: string | undefined;
+}) {
+  const errorId = `${id}-error`;
+  return (
+    <label className={supportStyles.control}>
+      <span className="sr-only">{label}</span>
+      <input
+        aria-describedby={error ? errorId : undefined}
+        aria-invalid={Boolean(error)}
+        autoComplete={autoComplete}
+        className={error ? supportStyles.invalid : undefined}
+        id={id}
+        maxLength={name === "email" ? 254 : name === "orderNumber" ? 80 : 100}
+        name={name}
+        placeholder={label}
+        required={required}
+        type={type}
+      />
+      <FieldError id={errorId} message={error} />
+    </label>
+  );
 }

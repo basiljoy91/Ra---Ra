@@ -1,0 +1,335 @@
+.page {
+  --contact-ink: #171715;
+  --contact-paper: #f7f2eb;
+  --contact-line: rgb(23 23 21 / 18%);
+  overflow: clip;
+  background:
+    radial-gradient(circle at 14% 62%, rgb(255 255 255 / 72%), transparent 29rem),
+    radial-gradient(circle at 80% 60%, rgb(239 218 196 / 23%), transparent 32rem),
+    var(--contact-paper);
+  color: var(--contact-ink);
+}
+
+.hero {
+  position: relative;
+  min-height: clamp(12rem, 16.4vw, 15.5rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: #4d4338;
+}
+
+.heroImage {
+  z-index: -3;
+  object-fit: cover;
+  object-position: 71% 9%;
+  transform: scale(1.01);
+}
+
+.heroShade {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(22 18 15 / 78%) 0%, rgb(32 27 23 / 55%) 36%, transparent 63%),
+    linear-gradient(0deg, rgb(20 17 15 / 12%), rgb(20 17 15 / 4%));
+}
+
+.heroCopy {
+  display: flex;
+  width: min(79.5rem, calc(100% - 3rem));
+  min-height: inherit;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  color: #fffaf2;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.heroCopy h1 {
+  max-width: 29rem;
+  margin: 0.9rem 0 0.45rem;
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(1.65rem, 2.2vw, 2.35rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.heroCopy > p:last-child {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.content {
+  width: min(79.5rem, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
+.topicSection { padding-top: 1rem; }
+
+.topicSearch {
+  display: flex;
+  height: 2.4rem;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgb(23 23 21 / 42%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 22%);
+  padding: 0 1rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.topicSearch:focus-within {
+  border-color: var(--contact-ink);
+  background: rgb(255 255 255 / 58%);
+  box-shadow: 0 0 0 3px rgb(23 23 21 / 8%);
+}
+
+.topicSearch svg { width: 1.15rem; }
+
+.topicSearch input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 0.72rem/1 var(--font-body), sans-serif;
+  outline: 0;
+}
+
+.topicSearch input::placeholder { color: #55514c; opacity: 1; }
+
+.topicGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+  margin-top: 1.15rem;
+}
+
+.topicCard {
+  display: grid;
+  min-height: 4.4rem;
+  grid-template-columns: 2.2rem 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  border: 1px solid var(--contact-line);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 12%);
+  padding: 0.75rem 1rem;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.topicCard:hover,
+.topicCard:focus-visible {
+  border-color: rgb(23 23 21 / 38%);
+  background: rgb(255 255 255 / 52%);
+  box-shadow: 0 0.55rem 1.5rem rgb(49 38 28 / 8%);
+  transform: translateY(-2px);
+}
+
+.topicIcon { width: 1.9rem; height: 1.9rem; stroke-width: 1.4; }
+.topicArrow { width: 1rem; transition: transform 180ms ease; }
+.topicCard:hover .topicArrow { transform: translateX(0.2rem); }
+
+.topicText { display: flex; min-width: 0; flex-direction: column; gap: 0.18rem; }
+.topicText strong { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; line-height: 1.2; text-transform: uppercase; }
+.topicText small { color: #3e3a35; font-size: 0.62rem; line-height: 1.35; }
+
+.noResults {
+  margin: 1rem 0 0;
+  color: #58534d;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.withdrawal {
+  display: flex;
+  min-height: 3.15rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.35rem;
+  border-radius: 1rem;
+  background: rgb(223 213 201 / 52%);
+  color: inherit;
+  font-size: 0.72rem;
+  text-decoration: none;
+  transition: background 180ms ease;
+}
+
+.withdrawal:hover { background: rgb(220 207 193 / 78%); }
+.withdrawal > svg:first-child { width: 1.45rem; }
+.withdrawalDivider { width: 1px; height: 1.7rem; background: rgb(23 23 21 / 60%); }
+.withdrawalArrow { display: none; width: 1rem; }
+
+.contactSection {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.82fr) minmax(28rem, 1.22fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  padding: 1.55rem 1rem 1.2rem;
+}
+
+.contactIntro { padding-top: 0.6rem; }
+.contactIntro .eyebrow { font-size: 0.59rem; }
+
+.contactIntro h2,
+.formHeading h2 {
+  margin: 0;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.contactIntro h2 { margin-top: 1rem; font-size: clamp(1.25rem, 1.6vw, 1.65rem); }
+
+.contactIntro > p:not(.eyebrow) {
+  max-width: 25rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1.65;
+}
+
+.introRule {
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  margin-top: 1.7rem;
+  background: rgb(23 23 21 / 56%);
+}
+
+.formPanel {
+  border: 1px solid var(--contact-line);
+  border-radius: 0.85rem;
+  background: rgb(255 255 255 / 12%);
+  padding: 0.9rem 1.35rem 0.75rem;
+}
+
+.formHeading { margin-bottom: 0.65rem; }
+.formHeading h2 { font-size: 1rem; }
+.formHeading p { margin: 0.25rem 0 0; font-size: 0.68rem; }
+
+.quickContacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--contact-line);
+  padding: 0.85rem 8.8rem 0.95rem;
+}
+
+.quickContact {
+  display: flex;
+  min-height: 3.2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.quickContact + .quickContact { border-left: 1px solid var(--contact-line); }
+.quickContact > svg { width: 1.7rem; height: 1.7rem; stroke-width: 1.5; }
+.quickContact span { display: flex; flex-direction: column; gap: 0.2rem; }
+.quickContact strong { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.quickContact small { display: flex; align-items: center; gap: 0.45rem; font-size: 0.64rem; }
+.quickContact small svg { width: 0.85rem; }
+
+.horizon {
+  position: relative;
+  height: clamp(4rem, 6.5vw, 6.2rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.horizon img { z-index: -3; object-fit: cover; object-position: 50% 72%; filter: saturate(0.78) sepia(0.12); }
+.horizon::after { position: absolute; z-index: -2; inset: 0; background: linear-gradient(0deg, rgb(248 218 184 / 12%), rgb(255 246 234 / 20%)); content: ""; }
+
+.mountainBack,
+.mountainFront { position: absolute; right: -2%; bottom: -1px; left: -2%; display: block; transform-origin: bottom; }
+.mountainBack { z-index: -1; height: 57%; background: #665e54; clip-path: polygon(0 58%, 10% 77%, 17% 55%, 27% 74%, 39% 44%, 49% 78%, 59% 53%, 70% 77%, 81% 41%, 91% 70%, 100% 46%, 100% 100%, 0 100%); opacity: 0.76; }
+.mountainFront { height: 39%; background: #282724; clip-path: polygon(0 36%, 10% 81%, 22% 50%, 33% 84%, 46% 42%, 57% 72%, 68% 38%, 78% 75%, 89% 51%, 100% 73%, 100% 100%, 0 100%); opacity: 0.92; }
+
+@media (max-width: 63.999rem) {
+  .content,
+  .heroCopy { width: min(100% - 2rem, 48rem); }
+  .quickContacts { padding-inline: 2rem; }
+}
+
+@media (max-width: 47.999rem) {
+  .page { padding-bottom: 0; }
+  .hero { min-height: 18.3rem; }
+  .heroImage { object-position: 64% 8%; }
+  .heroShade { background: linear-gradient(90deg, rgb(28 23 19 / 72%) 0%, rgb(31 26 22 / 38%) 51%, transparent 85%); }
+  .heroCopy { width: auto; padding: 0 1.75rem; justify-content: center; }
+  .heroCopy h1 { max-width: 15rem; margin-top: 0.8rem; font-size: 1.65rem; letter-spacing: 0.16em; line-height: 1.4; }
+  .heroCopy > p:last-child { font-size: 0.68rem; }
+
+  .content { width: auto; padding: 0 1.25rem; }
+  .topicSection { padding-top: 1.9rem; }
+  .topicSearch { height: 3.55rem; gap: 1rem; padding-inline: 1.15rem; }
+  .topicSearch svg { width: 1.55rem; height: 1.55rem; }
+  .topicSearch input { font-size: 0.92rem; }
+
+  .topicGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-top: 2.1rem; }
+  .topicCard { min-height: 11.25rem; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; align-items: start; gap: 0.7rem; border-radius: 1rem; padding: 1.2rem; }
+  .topicIcon { width: 2.05rem; height: 2.05rem; }
+  .topicText { align-self: center; grid-column: 1 / -1; gap: 0.45rem; }
+  .topicText strong { max-width: 9rem; font-size: 0.88rem; letter-spacing: 0.18em; line-height: 1.35; }
+  .topicText small { max-width: 9.5rem; font-size: 0.7rem; line-height: 1.35; }
+  .topicArrow { align-self: center; width: 1.15rem; }
+
+  .withdrawal { min-height: 3.8rem; justify-content: flex-start; gap: 0.85rem; margin-top: 1.7rem; padding: 0.75rem 1.35rem; border-radius: 999px; font-size: 0.7rem; line-height: 1.3; }
+  .withdrawalDivider { height: 2rem; }
+
+  .contactSection { display: block; padding: 2rem 0 1rem; }
+  .contactIntro { display: none; }
+  .formPanel { border-radius: 1rem; padding: 1.15rem 1rem 0.7rem; }
+  .formHeading { margin-bottom: 1.1rem; }
+  .formHeading h2 { font-size: 1.15rem; }
+  .formHeading p { margin-top: 0.5rem; font-size: 0.7rem; line-height: 1.45; }
+
+  .quickContacts { gap: 0; padding: 1.2rem 0 1.5rem; }
+  .quickContact { min-height: 5.3rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  .quickContact > svg { width: 1.8rem; height: 1.8rem; }
+  .quickContact strong { font-size: 0.65rem; }
+  .quickContact small { justify-content: center; font-size: 0.68rem; }
+
+  .horizon { height: 6.5rem; }
+}
+
+@media (max-width: 25rem) {
+  .content { padding-inline: 0.85rem; }
+  .topicCard { min-height: 10.5rem; padding: 1rem; }
+  .topicText strong { font-size: 0.8rem; }
+  .topicText small { font-size: 0.65rem; }
+  .withdrawal { padding-inline: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topicCard,
+  .topicArrow { transition: none; }
+}

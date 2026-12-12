@@ -1,53 +1,90 @@
+import {
+  ArrowRight,
+  Box,
+  Mail,
+  Package,
+} from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
-import { ContactForm } from "@/components/forms/contact/contact-form";
-import { LegalCallout, LegalPageLayout, LegalSection, legalPageStyles } from "@/components/legal/legal-page-layout";
-import { legalConfig } from "@/config/legal";
+import { SupportContactForm } from "@/components/forms/contact/contact-form";
+import { SupportTopics } from "@/components/support/support-topics.client";
 import { submitLegalContact } from "@/features/legal/legal-submissions";
 import { createLegalMetadata } from "@/lib/legal/metadata";
 
+import styles from "./contact.module.css";
+
 export const metadata = createLegalMetadata(
   "/contact",
-  "Kontakt",
-  "Kontakt zu Ra & Ra für Bestellungen, Versand, Rücksendungen, Produkte und allgemeine Fragen.",
+  "Support & Kontakt",
+  "Hilfe zu Bestellungen, Versand, Rücksendungen, Größen, Produkten und Kundenkonto bei Ra & Ra.",
 );
 
-const toc = [
-  { id: "direkt", label: "Direkter Kontakt" },
-  { id: "formular", label: "Kontaktformular" },
-  { id: "widerruf", label: "Widerruf" },
-] as const;
-
 export default function ContactPage() {
-  const trader = legalConfig.trader;
   return (
-    <LegalPageLayout
-      intro="Du hast eine Frage zu deiner Bestellung, zu Größen und Passformen oder zu einer Rücksendung? Schreib uns – wir helfen dir gerne weiter."
-      title="Kontakt"
-      toc={toc}
-    >
-      <LegalSection id="direkt" title="So erreichst du uns">
-        <dl className={legalPageStyles.definitionList}>
-          <div><dt>E-Mail</dt><dd><a href={`mailto:${trader.email.value}`}>{trader.email.value}</a></dd></div>
-          <div><dt>Telefon</dt><dd><a href={trader.phoneHref.value ?? undefined}>{trader.phoneDisplay.value}</a></dd></div>
-        </dl>
-        <p>Wir veröffentlichen bewusst keine unbestätigten Servicezeiten oder Antwortfristen. Rechtliche Anbieterangaben findest du im <Link href="/impressum">Impressum</Link>.</p>
-      </LegalSection>
-
-      <LegalSection id="formular" title="Nachricht senden">
-        {!legalConfig.submissions.contactConfigured ? (
-          <LegalCallout tone="critical">
-            <p><strong>Online-Versand noch nicht betriebsbereit.</strong> Das Formular validiert Eingaben und zeigt ausschließlich einen echten Erfolg nach Bestätigung durch den konfigurierten Serverdienst. Solange dieser fehlt, nutze bitte <a href="mailto:contact@raundra.com">contact@raundra.com</a>.</p>
-          </LegalCallout>
-        ) : null}
-        <div className={legalPageStyles.formPanel}>
-          <ContactForm action={submitLegalContact} />
+    <div className={styles.page} data-contact-support-page>
+      <section className={styles.hero} aria-labelledby="contact-heading">
+        <Image
+          alt="A Ra & Ra model wearing a black Beyond Limits T-shirt"
+          className={styles.heroImage}
+          fill
+          priority
+          sizes="100vw"
+          src="/products/beyond-limits/female-concrete-editorial.png"
+        />
+        <div className={styles.heroShade} />
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>RA &amp; RA / SUPPORT <span aria-hidden="true" /></p>
+          <h1 id="contact-heading">How can we help?</h1>
+          <p>We&apos;re here for you.</p>
         </div>
-      </LegalSection>
+      </section>
 
-      <LegalSection id="widerruf" title="Vertrag widerrufen">
-        <p>Für einen Widerruf ist keine Begründung erforderlich. Nutze die hervorgehobene elektronische Funktion unter <Link href="/widerruf">Vertrag widerrufen</Link> oder sende eine eindeutige Erklärung per E-Mail. Hinweise zur Rücksendung findest du unter <Link href="/returns">Widerruf & Rücksendungen</Link>.</p>
-      </LegalSection>
-    </LegalPageLayout>
+      <div className={styles.content}>
+        <SupportTopics />
+
+        <Link className={styles.withdrawal} href="/widerruf">
+          <Package aria-hidden="true" />
+          <span aria-hidden="true" className={styles.withdrawalDivider} />
+          <span>Statutory withdrawal · Start online without a login or reason</span>
+          <ArrowRight aria-hidden="true" className={styles.withdrawalArrow} />
+        </Link>
+
+        <section className={styles.contactSection} aria-labelledby="request-heading">
+          <div className={styles.contactIntro}>
+            <p className={styles.eyebrow}>CONTACT <span aria-hidden="true" /></p>
+            <h2>We&apos;re happy to help</h2>
+            <p>Questions about your order, a return or your account? Our support team is here for you.</p>
+            <span aria-hidden="true" className={styles.introRule} />
+            <p>Browse the help topics above or send a request — we&apos;ll get back to you as soon as possible.</p>
+          </div>
+
+          <div className={styles.formPanel}>
+            <div className={styles.formHeading}>
+              <h2 id="request-heading">Send a request</h2>
+              <p>Can&apos;t find what you&apos;re looking for? Send us a message and we&apos;ll get back to you.</p>
+            </div>
+            <SupportContactForm action={submitLegalContact} />
+          </div>
+        </section>
+
+        <section className={styles.quickContacts} aria-label="Direct support links">
+          <a href="mailto:contact@raundra.com" className={styles.quickContact}>
+            <Mail aria-hidden="true" />
+            <span><strong>Contact us</strong><small>contact@raundra.com</small></span>
+          </a>
+          <Link href="/returns" className={styles.quickContact}>
+            <Box aria-hidden="true" />
+            <span><strong>Shipping &amp; returns</strong><small>View details <ArrowRight aria-hidden="true" /></small></span>
+          </Link>
+        </section>
+      </div>
+
+      <div className={styles.horizon} aria-hidden="true">
+        <Image alt="" fill sizes="100vw" src="/journal/journal-sky-v1.jpg" />
+        <i className={styles.mountainBack} />
+        <i className={styles.mountainFront} />
+      </div>
+    </div>
   );
 }
