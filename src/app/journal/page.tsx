@@ -1,145 +1,138 @@
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
-import { JournalCampaignBanner } from "@/components/editorial/journal-campaign-banner";
-import { JournalCategoryNavigation } from "@/components/editorial/journal-category-navigation";
-import { JournalFeaturedStories } from "@/components/editorial/journal-featured-stories";
-import { JournalGrid } from "@/components/editorial/journal-grid";
-import { JournalIndexHero } from "@/components/editorial/journal-index-hero";
 import { JournalIndexStructuredData } from "@/components/editorial/journal-index-structured-data";
-import { JournalNewsletter } from "@/components/editorial/journal-newsletter";
-import { JournalSearch } from "@/components/editorial/journal-search";
+import { NewsletterForm } from "@/components/forms/newsletter/newsletter-form";
 import { LocalizedContent } from "@/components/i18n/locale-provider.client";
 import { Container } from "@/components/layout/container";
-import { getNewsletterConfiguration } from "@/config/newsletter.server";
+import { editorialHomepage } from "@/config/editorial-homepage";
 import { siteConfig } from "@/config/site";
-import {
-  journalArticles,
-  journalIndexHero,
-  journalNewsletter,
-} from "@/data/development/editorial-content";
+import { journalArticles, journalIndexSlugs } from "@/data/journal-stories";
 import { submitNewsletterSignup } from "@/features/newsletter/newsletter-signup";
-import {
-  filterJournalArticles,
-  getJournalCategories,
-  resolveJournalQuery,
-  sortJournalArticles,
-} from "@/lib/journal";
 import { buildAbsoluteUrl } from "@/lib/utilities";
+import styles from "./journal.module.css";
 
-const title = "The Journal";
+const title = "Stories Beyond — The RA & RA Journal";
 const description =
-  "Read the definitive stories behind Beyond Time, Beyond Fear, Beyond Reality and Beyond Limits.";
+  "Explore considered stories about clothing design, cotton, material texture, creative process, visual perspective and the ideas behind the RA & RA BEYOND collection.";
 
-interface JournalIndexPageProps {
-  searchParams: Promise<Record<string, string | readonly string[] | undefined>>;
-}
+const categoryCards = [
+  { label: "Process", href: "/journal/process-of-meaning", image: "/journal/journal-cotton-v1.jpg" },
+  { label: "Perspective", href: "/journal/shift-in-perspective", image: "/journal/journal-fabric-v1.jpg" },
+  { label: "Materials", href: "/journal/materials-within", image: "/editorial/washed-cotton-macro.png" },
+  { label: "Atmosphere", href: "/journal/atmosphere-as-design", image: "/journal/journal-sky-v1.jpg" },
+  { label: "Beyond", href: "/journal/beyond-time", image: "/campaign/hero-beyond-time.png" },
+] as const;
 
-export async function generateMetadata({
-  searchParams,
-}: JournalIndexPageProps): Promise<Metadata> {
-  const resolved = await searchParams;
-  const faceted = Boolean(resolved.category || resolved.q);
-
-  return {
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: buildAbsoluteUrl("/journal", siteConfig.siteUrl) },
+  openGraph: {
     title,
     description,
-    alternates: { canonical: buildAbsoluteUrl("/journal", siteConfig.siteUrl) },
-    openGraph: {
-      title,
-      description,
-      url: buildAbsoluteUrl("/journal", siteConfig.siteUrl),
-      images: [
-        {
-          url: "/campaign/beyond-v2/desktop/collection.png",
-          width: 1672,
-          height: 941,
-          alt: "Models wearing black RA & RA BEYOND T-shirts in an urban landscape",
-        },
-      ],
-    },
-    robots: { index: !faceted, follow: true },
-  };
-}
+    url: buildAbsoluteUrl("/journal", siteConfig.siteUrl),
+    images: [{
+      url: "/journal/journal-sky-v1.jpg",
+      width: 2176,
+      height: 728,
+      alt: "Warm clouds opening across a pale blue sky",
+    }],
+  },
+};
 
-export default async function JournalIndexPage({
-  searchParams,
-}: JournalIndexPageProps) {
-  const resolved = await searchParams;
-  const categories = getJournalCategories(journalArticles);
-  const state = resolveJournalQuery(resolved.category, resolved.q, categories);
-  const filtered = sortJournalArticles(filterJournalArticles(journalArticles, state));
-  const primary = filtered.find((article) => article.featured) ?? filtered[0];
-  const remaining = primary
-    ? filtered.filter((article) => article.slug !== primary.slug)
-    : [];
-  const secondary = remaining.slice(0, 2);
-  const latest = remaining.slice(2);
-  const newsletterEnabled = getNewsletterConfiguration().enabled;
+export default function JournalIndexPage() {
+  const stories = journalIndexSlugs.flatMap((slug) => {
+    const article = journalArticles.find((candidate) => candidate.slug === slug);
+    return article ? [article] : [];
+  });
+  const featured = journalArticles.find((article) => article.slug === "process-of-meaning")!;
 
   return (
     <LocalizedContent>
-      <div
-        className="bg-[#f4eee7] text-[#171513] [--accent:#171513] [--background:#f4eee7] [--border:#cfc6bb] [--button:#171513] [--button-foreground:#fff] [--foreground:#171513] [--foreground-muted:#686057] [--surface-muted:#e8dfd5] [--surface:#faf7f2] [color-scheme:light]"
-        data-journal-index
-      >
-      <JournalIndexStructuredData articles={journalArticles} />
-      <JournalIndexHero config={journalIndexHero} />
-      <JournalCategoryNavigation
-        categories={categories}
-        state={state}
-        totalArticles={journalArticles.length}
-      />
+      <div className={styles.page} data-journal-index>
+        <JournalIndexStructuredData articles={journalArticles} />
 
-      <div className="py-9 md:py-12 lg:py-14" id="journal-stories">
-        <Container>
-          <JournalSearch
-            resultCount={filtered.length}
-            state={state}
-            totalArticles={journalArticles.length}
-          />
+        <section className={styles.hero} aria-labelledby="journal-heading">
+          <Image alt="Warm peach clouds across an open blue sky" className={styles.heroImage} fill priority sizes="100vw" src="/journal/journal-sky-v1.jpg" />
+          <div className={styles.heroShade} aria-hidden="true" />
+          <div className={styles.heroCopy}>
+            <p>Journal</p>
+            <h1 id="journal-heading">Stories Beyond.</h1>
+            <span>Ideas. Process. Materials. Perspective.</span>
+          </div>
+        </section>
 
-          {primary ? (
-            <>
-              <JournalFeaturedStories primary={primary} secondary={secondary} />
-              {latest.length > 0 ? (
-                <section aria-labelledby="latest-stories-heading" className="mt-14 md:mt-18">
-                  <div className="mb-6 flex items-end justify-between gap-5 border-b border-[#cfc6bb] pb-4">
-                    <h2 className="font-serif text-4xl font-semibold tracking-[-0.025em] text-[#171513] sm:text-5xl" id="latest-stories-heading">
-                      Latest stories
-                    </h2>
-                    <Link className="inline-flex min-h-11 items-center text-xs font-semibold tracking-[0.08em] text-[#171513] uppercase underline underline-offset-8" href="/journal">
-                      View all articles
+        <main className={styles.content} id="journal-stories">
+          <Container width="full" className={styles.inner}>
+            <article className={styles.featured}>
+              <Image alt={featured.heroImage?.alt ?? featured.title} className={styles.featuredImage} fill priority sizes="(min-width: 1280px) 92rem, 100vw" src={featured.heroImage!.url} />
+              <div className={styles.featuredShade} aria-hidden="true" />
+              <div className={styles.featuredCopy}>
+                <p>Featured story</p>
+                <span aria-hidden="true" />
+                <h2>The process<br />beyond.</h2>
+                <strong>From idea to form.</strong>
+                <Link href={`/journal/${featured.slug}`}>Read story <ArrowRight aria-hidden="true" size={16} /></Link>
+              </div>
+            </article>
+
+            <nav aria-label="Journal themes" className={styles.categories}>
+              {categoryCards.map((category) => (
+                <Link href={category.href} key={category.label}>
+                  <Image alt="" fill sizes="(min-width: 64rem) 20vw, 50vw" src={category.image} />
+                  <span aria-hidden="true" />
+                  <strong>{category.label}</strong>
+                  <ArrowRight aria-hidden="true" size={20} />
+                </Link>
+              ))}
+            </nav>
+
+            <section aria-labelledby="all-stories-heading" className={styles.storiesSection}>
+              <header className={styles.sectionHeader}>
+                <h2 id="all-stories-heading">All stories</h2>
+                <span aria-hidden="true" />
+                <a href="#all-stories-heading">View all <ArrowRight aria-hidden="true" size={15} /></a>
+              </header>
+
+              <div className={styles.storyGrid}>
+                {stories.map((article) => (
+                  <article className={styles.storyCard} key={article.slug}>
+                    <Link className={styles.storyImageLink} href={`/journal/${article.slug}`}>
+                      <Image alt={article.heroImage?.alt ?? article.title} fill sizes="(min-width: 64rem) 31vw, (min-width: 40rem) 48vw, 100vw" src={article.heroImage!.url} />
                     </Link>
-                  </div>
-                  <JournalGrid articles={latest} headingLevel={3} />
-                </section>
-              ) : null}
-            </>
-          ) : (
-            <section aria-labelledby="journal-no-results-heading" className="mt-10 border border-[#cfc6bb] bg-[#faf7f2] px-6 py-12 text-center" role="status">
-              <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-[#6a625a] uppercase">No results</p>
-              <h2 className="mt-3 font-serif text-3xl font-semibold text-[#171513]" id="journal-no-results-heading">
-                No Journal stories match this search.
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-[#686057]">
-                Try a different word or return to the complete Journal.
-              </p>
-              <Link className="mt-6 inline-flex min-h-11 items-center bg-[#171513] px-5 text-xs font-semibold tracking-[0.08em] text-white uppercase no-underline" href="/journal">
-                View all articles
-              </Link>
+                    <div className={styles.storyCardCopy}>
+                      <div>
+                        <h3><Link href={`/journal/${article.slug}`}>{article.title}.</Link></h3>
+                        <p>{article.excerpt}</p>
+                      </div>
+                      <Link aria-label={`Read ${article.title}`} href={`/journal/${article.slug}`}><ArrowRight aria-hidden="true" size={20} /></Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </section>
-          )}
-        </Container>
-      </div>
 
-      <JournalCampaignBanner />
-      {newsletterEnabled ? (
-        <JournalNewsletter
-          action={submitNewsletterSignup}
-          config={journalNewsletter}
-        />
-      ) : null}
+            <section className={styles.seriesBanner} aria-labelledby="series-heading">
+              <Image alt="Models wearing black RA & RA BEYOND T-shirts in an architectural setting" fill sizes="(min-width: 1280px) 92rem, 100vw" src="/campaign/beyond-v2/desktop/beyond-limits.png" />
+              <div aria-hidden="true" />
+              <div className={styles.seriesCopy}>
+                <p>The BEYOND series</p>
+                <h2 id="series-heading">One form.<br />Four meanings.</h2>
+                <Link href="/collections/beyond">Explore the series <ArrowRight aria-hidden="true" size={15} /></Link>
+              </div>
+            </section>
+          </Container>
+        </main>
+
+        <section className={styles.newsletter} aria-labelledby="journal-newsletter-heading">
+          <Container width="full" className={styles.newsletterInner}>
+            <h2 id="journal-newsletter-heading">Stay beyond.</h2>
+            <NewsletterForm action={submitNewsletterSignup} config={editorialHomepage.newsletter} variant="editorial" />
+          </Container>
+        </section>
       </div>
     </LocalizedContent>
   );

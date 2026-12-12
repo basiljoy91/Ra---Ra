@@ -1,45 +1,31 @@
 import type { Metadata } from "next";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ArticleMetadata } from "@/components/editorial/article-metadata";
 import { ArticleStructuredData } from "@/components/editorial/article-structured-data";
-import { ContentBreadcrumbs } from "@/components/editorial/content-breadcrumbs";
-import { EditorialCta } from "@/components/editorial/editorial-cta";
-import { EditorialHero } from "@/components/editorial/editorial-hero";
-import { JournalGrid } from "@/components/editorial/journal-grid";
 import { RichText } from "@/components/editorial/rich-text";
 import { LocalizedContent } from "@/components/i18n/locale-provider.client";
 import { Container } from "@/components/layout/container";
-import { Section } from "@/components/layout/section";
 import { siteConfig } from "@/config/site";
-import {
-  editorialCta,
-  getJournalArticle,
-  getRelatedJournalArticles,
-  journalArticles,
-} from "@/data/development/editorial-content";
+import { getJournalArticle, getRelatedJournalArticles, journalArticles } from "@/data/journal-stories";
 import { buildAbsoluteUrl } from "@/lib/utilities";
+import styles from "./article.module.css";
 
-interface JournalArticleRouteProps {
-  params: Promise<{ slug: string }>;
-}
+interface JournalArticleRouteProps { params: Promise<{ slug: string }>; }
 
 export function generateStaticParams() {
   return journalArticles.map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({ params }: JournalArticleRouteProps): Promise<Metadata> {
-  const { slug } = await params;
-  const article = getJournalArticle(slug);
-
-  if (!article) {
-    return {};
-  }
-
+  const article = getJournalArticle((await params).slug);
+  if (!article) return {};
   const canonicalUrl = buildAbsoluteUrl(`/journal/${article.slug}`, siteConfig.siteUrl);
-
   return {
-    title: article.title,
+    title: `${article.title} — RA & RA Journal`,
     description: article.excerpt,
     alternates: { canonical: canonicalUrl },
     openGraph: {
@@ -47,68 +33,63 @@ export async function generateMetadata({ params }: JournalArticleRouteProps): Pr
       description: article.excerpt,
       url: canonicalUrl,
       type: "article",
-      ...(article.publishedAt ? { publishedTime: article.publishedAt } : {}),
-      ...(article.updatedAt ? { modifiedTime: article.updatedAt } : {}),
-      ...(article.heroImage
-        ? {
-            images: [{
-              url: article.heroImage.url,
-              ...(article.heroImage.width ? { width: article.heroImage.width } : {}),
-              ...(article.heroImage.height ? { height: article.heroImage.height } : {}),
-              alt: article.heroImage.alt,
-            }],
-          }
-        : {}),
+      publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt,
+      images: article.heroImage ? [{ url: article.heroImage.url, width: article.heroImage.width, height: article.heroImage.height, alt: article.heroImage.alt }] : [],
     },
   };
 }
 
 export default async function JournalArticlePage({ params }: JournalArticleRouteProps) {
-  const { slug } = await params;
-  const article = getJournalArticle(slug);
-
-  if (!article) {
-    notFound();
-  }
-
-  const relatedArticles = getRelatedJournalArticles(article);
+  const article = getJournalArticle((await params).slug);
+  if (!article) notFound();
+  const related = getRelatedJournalArticles(article);
 
   return (
     <LocalizedContent>
-      <article>
-      <ArticleStructuredData article={article} />
-      <EditorialHero
-        config={{
-          eyebrow: article.category ?? "Journal",
-          title: article.title,
-          lead: article.excerpt,
-          developmentNotice: "Development article. No publication date or author is being claimed.",
-          ...(article.heroImage ? { image: article.heroImage } : {}),
-        }}
-      />
-      <Section spacing="lg">
-        <Container width="content">
-          <ContentBreadcrumbs current={article.title} parent={{ label: "Journal", href: "/journal" }} />
-          <div className="mt-8">
-            <ArticleMetadata article={article} />
-          </div>
-          <RichText blocks={article.content} className="mt-10" />
-        </Container>
-      </Section>
-      {relatedArticles.length > 0 ? (
-        <Section aria-labelledby="related-articles-heading" spacing="lg" tone="muted">
-          <Container>
-            <p className="type-label text-accent">Continue reading</p>
-            <h2 className="type-section-heading mt-3" id="related-articles-heading">
-              Related ideas
-            </h2>
-            <div className="mt-8">
-              <JournalGrid articles={relatedArticles} headingLevel={3} />
+      <article className={styles.page}>
+        <ArticleStructuredData article={article} />
+        <header className={styles.hero}>
+          {article.heroImage ? <Image alt={article.heroImage.alt} className={styles.heroImage} fill priority sizes="100vw" src={article.heroImage.url} /> : null}
+          <div className={styles.heroShade} aria-hidden="true" />
+          <Container width="full" className={styles.heroInner}>
+            <Link className={styles.backLink} href="/journal"><ArrowLeft aria-hidden="true" size={15} /> Journal</Link>
+            <div className={styles.heroCopy}>
+              <p>{article.category ?? "Journal"}</p>
+              <h1>{article.title}.</h1>
+              <span>{article.excerpt}</span>
             </div>
           </Container>
-        </Section>
-      ) : null}
-      <EditorialCta config={editorialCta} />
+        </header>
+
+        <section className={styles.body}>
+          <Container width="content" className={styles.bodyInner}>
+            <ArticleMetadata article={article} />
+            <RichText blocks={article.content} className={styles.prose!} />
+          </Container>
+        </section>
+
+        {related.length ? (
+          <section className={styles.related} aria-labelledby="related-heading">
+            <Container width="full" className={styles.relatedInner}>
+              <div className={styles.relatedHeader}>
+                <div><p>Continue reading</p><h2 id="related-heading">Related stories</h2></div>
+                <Link href="/journal">View all <ArrowRight aria-hidden="true" size={15} /></Link>
+              </div>
+              <div className={styles.relatedGrid}>
+                {related.map((item) => (
+                  <article key={item.slug}>
+                    <Link className={styles.relatedImage} href={`/journal/${item.slug}`}>
+                      <Image alt={item.heroImage?.alt ?? item.title} fill sizes="(min-width: 64rem) 31vw, 100vw" src={item.heroImage!.url} />
+                    </Link>
+                    <h3><Link href={`/journal/${item.slug}`}>{item.title}</Link></h3>
+                    <p>{item.excerpt}</p>
+                  </article>
+                ))}
+              </div>
+            </Container>
+          </section>
+        ) : null}
       </article>
     </LocalizedContent>
   );

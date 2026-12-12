@@ -31,6 +31,11 @@ type LocaleContextValue = {
 };
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
+const FALLBACK_LOCALE_CONTEXT: LocaleContextValue = {
+  locale: "en",
+  setLocale: () => undefined,
+  translate: (value) => value,
+};
 
 const TRANSLATABLE_PROPS = new Set([
   "alt",
@@ -180,8 +185,7 @@ export function LocaleProvider({
 
 export function useLocale(): LocaleContextValue {
   const value = useContext(LocaleContext);
-  if (!value) throw new Error("useLocale must be used inside LocaleProvider.");
-  return value;
+  return value ?? FALLBACK_LOCALE_CONTEXT;
 }
 
 export function useLocalizedContent(): (node: ReactNode) => ReactNode {

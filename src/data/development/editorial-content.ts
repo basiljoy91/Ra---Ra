@@ -9,7 +9,6 @@ import type {
   EditorialCtaConfig,
   EditorialHeroConfig,
   FaqCategoryData,
-  JournalArticle,
   SizeChartData,
 } from "@/types/editorial";
 
@@ -87,45 +86,11 @@ export const journalNewsletter = {
   privacyHref: "/privacy",
 } as const;
 
-export const journalArticles: readonly JournalArticle[] = beyondDesigns.map(
-  (design, index) => ({
-    slug: design.handle,
-    title: `${design.title}: ${design.collectionStoryHeading}`,
-    excerpt: design.shortDescription,
-    category: "BEYOND Story",
-    readingTime: "4 min read",
-    heroImage: design.images[2] ?? design.images[0]!,
-    featured: index === 0,
-    contentStatus: "production",
-    relatedSlugs: beyondDesigns
-      .filter((candidate) => candidate.handle !== design.handle)
-      .map((candidate) => candidate.handle),
-    content: [
-      {
-        type: "callout",
-        title: design.corePhilosophy,
-        body: design.shortDescription,
-        tone: "notice",
-      },
-      ...design.collectionStoryParagraphs.map(
-        (content) => ({ type: "paragraph", content }) as const,
-      ),
-      { type: "image", image: design.images[2] ?? design.images[0]! },
-      { type: "quote", quote: design.signatureStatement },
-    ],
-  }),
-);
-
-export function getJournalArticle(slug: string): JournalArticle | undefined {
-  return journalArticles.find((article) => article.slug === slug);
-}
-
-export function getRelatedJournalArticles(
-  article: JournalArticle,
-): readonly JournalArticle[] {
-  const related = new Set(article.relatedSlugs ?? []);
-  return journalArticles.filter((candidate) => related.has(candidate.slug));
-}
+export {
+  getJournalArticle,
+  getRelatedJournalArticles,
+  journalArticles,
+} from "@/data/journal-stories";
 
 export const contactHero = {
   eyebrow: "Contact",
