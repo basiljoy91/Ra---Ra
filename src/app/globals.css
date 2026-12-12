@@ -807,10 +807,14 @@ body:has([data-cart-page]) {
 .eclipse-text {
   --eclipse-glow: 0.22em;
   --eclipse-node: 0.16em;
-  --eclipse-shift: -0.035em;
-  --eclipse-size: 0.7em;
+  --eclipse-shift: -0.08em;
+  --eclipse-size: 0.82em;
   --eclipse-stroke: 1.5px;
   color: inherit;
+  white-space: nowrap;
+}
+
+.animated-eclipse-word {
   white-space: nowrap;
 }
 
@@ -819,7 +823,7 @@ body:has([data-cart-page]) {
   display: inline-block;
   width: var(--eclipse-size);
   height: var(--eclipse-size);
-  margin-inline: 0.015em;
+  margin-inline: 0;
   border-radius: 50%;
   vertical-align: var(--eclipse-shift);
 }
@@ -858,8 +862,8 @@ body:has([data-cart-page]) {
   content: "";
 }
 
-.animated-eclipse-o::before { top: 0.005em; right: 0.17em; }
-.animated-eclipse-o::after { bottom: 0.005em; left: 0.17em; }
+.animated-eclipse-o::before { top: 0.02em; right: 0.17em; }
+.animated-eclipse-o::after { bottom: 0.02em; left: 0.17em; }
 
 @keyframes inline-eclipse-drift {
   to { transform: rotate(360deg); }

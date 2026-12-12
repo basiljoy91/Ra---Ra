@@ -1399,11 +1399,11 @@
 }
 
 .chapterCopy strong :global(.eclipse-text) {
-  --eclipse-glow: 0.18em;
-  --eclipse-node: 0.14em;
-  --eclipse-shift: -0.025em;
-  --eclipse-size: 0.68em;
-  --eclipse-stroke: 1.35px;
+  --eclipse-glow: 0.22em;
+  --eclipse-node: 0.16em;
+  --eclipse-shift: -0.08em;
+  --eclipse-size: 0.82em;
+  --eclipse-stroke: 1.5px;
 }
 
 .chapterCopy small {
@@ -1543,6 +1543,7 @@
 }
 
 .editorialManifesto[data-story="beyond-time"] .manifestoCopy,
+.editorialManifesto[data-story="beyond-reality"] .manifestoCopy,
 .editorialManifesto[data-story="beyond-limits"] .manifestoCopy {
   top: auto;
   right: auto;
@@ -1705,11 +1706,11 @@
 }
 
 .journalCard strong :global(.eclipse-text) {
-  --eclipse-glow: 0.18em;
-  --eclipse-node: 0.14em;
-  --eclipse-shift: -0.025em;
-  --eclipse-size: 0.68em;
-  --eclipse-stroke: 1.25px;
+  --eclipse-glow: 0.22em;
+  --eclipse-node: 0.16em;
+  --eclipse-shift: -0.08em;
+  --eclipse-size: 0.82em;
+  --eclipse-stroke: 1.5px;
 }
 
 .journalCard > svg { align-self: end; transition: transform 220ms ease; }
@@ -1784,11 +1785,11 @@
 }
 
 .newsletterUnavailable h2 :global(.eclipse-text) {
-  --eclipse-glow: 0.32em;
+  --eclipse-glow: 0.22em;
   --eclipse-node: 0.16em;
-  --eclipse-shift: -0.025em;
-  --eclipse-size: 0.71em;
-  --eclipse-stroke: 2.15px;
+  --eclipse-shift: -0.08em;
+  --eclipse-size: 0.82em;
+  --eclipse-stroke: 1.5px;
 }
 
 .newsletterUnavailable > p {
@@ -1882,6 +1883,7 @@
   }
 
   .editorialManifesto[data-story="beyond-time"] .manifestoCopy,
+  .editorialManifesto[data-story="beyond-reality"] .manifestoCopy,
   .editorialManifesto[data-story="beyond-limits"] .manifestoCopy {
     top: auto;
     right: 1.25rem;
