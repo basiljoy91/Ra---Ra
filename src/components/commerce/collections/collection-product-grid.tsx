@@ -1,6 +1,7 @@
 import { ProductCard } from "@/components/commerce/product-card/product-card";
 import type { Product } from "@/lib/commerce";
 import type { ProductCardQuickAddHandler } from "@/types/product-card";
+import styles from "@/components/commerce/collections/collection-shop.module.css";
 
 interface CollectionProductGridProps {
   products: readonly Product[];
@@ -15,21 +16,38 @@ export function CollectionProductGrid({
 }: CollectionProductGridProps) {
   return (
     <ul
-      className="hidden gap-x-4 gap-y-10 md:grid md:grid-cols-2 lg:grid-cols-3 min-[80rem]:grid-cols-4"
+      className={styles.productGrid}
       role="list"
     >
-      {products.map((product) => (
-        <li className="min-w-0" key={product.id}>
-          <ProductCard
-            collectionLabel={collectionLabel}
-            headingLevel={3}
-            imageSizes="(min-width: 1280px) 18vw, (min-width: 1024px) 24vw, (min-width: 768px) 46vw, 1px"
-            priority={false}
-            product={product}
-            {...(quickAddAction ? { quickAddAction } : {})}
-          />
-        </li>
-      ))}
+      {products.map((product) => {
+        const artworkImage = product.images[2];
+        const collectionProduct = artworkImage
+          ? {
+              ...product,
+              images: [
+                artworkImage,
+                product.images[0] ?? artworkImage,
+                ...product.images.filter((image) => image !== artworkImage),
+              ],
+            }
+          : product;
+
+        return (
+          <li className="min-w-0" key={product.id}>
+            <ProductCard
+              collectionLabel={collectionLabel}
+              headingLevel={3}
+              imageSizes="(min-width: 1280px) 18vw, (min-width: 1024px) 24vw, (min-width: 768px) 46vw, 1px"
+              priority={false}
+              product={collectionProduct}
+              overlayQuickAdd
+              animateBeyondTitle
+              showColourOptions={false}
+              {...(quickAddAction ? { quickAddAction } : {})}
+            />
+          </li>
+        );
+      })}
     </ul>
   );
 }

@@ -30,6 +30,8 @@ export interface ProductCardProps {
   collectionLabel?: string;
   quickAddAction?: ProductCardQuickAddHandler;
   className?: string;
+  overlayQuickAdd?: boolean;
+  animateBeyondTitle?: boolean;
 }
 
 export function ProductCard({
@@ -47,6 +49,8 @@ export function ProductCard({
   collectionLabel,
   quickAddAction,
   className,
+  overlayQuickAdd = false,
+  animateBeyondTitle = false,
 }: ProductCardProps) {
   const productHref = `/products/${product.handle}`;
   const soldOut = isProductSoldOut(product);
@@ -62,6 +66,20 @@ export function ProductCard({
     showAlternateImage ?? variant === "standard";
   const resolvedShowColours = showColourOptions ?? variant === "standard";
   const resolvedShowQuickAdd = showQuickAdd ?? variant === "standard";
+  const cardActions = (
+    <ProductCardActions
+      colourOptions={colourOptions}
+      overlay={overlayQuickAdd}
+      productHref={productHref}
+      productId={product.id}
+      productTitle={product.title}
+      quickAddAction={quickAddAction}
+      showColourOptions={resolvedShowColours && !overlayQuickAdd}
+      showQuickAdd={resolvedShowQuickAdd && !product.priceIsPlaceholder}
+      soldOut={soldOut}
+      variants={actionVariants}
+    />
+  );
 
   return (
     <article
@@ -84,9 +102,11 @@ export function ProductCard({
         productTitle={product.title}
         showAlternateImage={resolvedShowAlternate}
         soldOut={soldOut}
+        overlayAction={overlayQuickAdd ? cardActions : undefined}
       />
       <ProductCardDetails
         collectionLabel={collectionLabel}
+        animateBeyondTitle={animateBeyondTitle}
         compareAtPrice={product.compareAtPrice}
         headingLevel={headingLevel}
         price={product.price}
@@ -96,17 +116,7 @@ export function ProductCard({
         title={product.title}
         variant={variant}
       >
-        <ProductCardActions
-          colourOptions={colourOptions}
-          productHref={productHref}
-          productId={product.id}
-          productTitle={product.title}
-          quickAddAction={quickAddAction}
-          showColourOptions={resolvedShowColours}
-          showQuickAdd={resolvedShowQuickAdd && !product.priceIsPlaceholder}
-          soldOut={soldOut}
-          variants={actionVariants}
-        />
+        {overlayQuickAdd ? null : cardActions}
       </ProductCardDetails>
     </article>
   );

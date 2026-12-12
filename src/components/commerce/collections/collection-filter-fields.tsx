@@ -20,7 +20,7 @@ export function CollectionFilterFields({
       {filters.map((filter) => {
         if (filter.type === "range") {
           return (
-            <details className="group border-b border-border lg:border-[#cfc6bb]" key={filter.id} open>
+            <details className="group border-b border-border lg:border-[#cfc6bb]" key={filter.id}>
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between py-3 text-xs font-semibold tracking-[0.12em] text-foreground uppercase focus-visible:outline-2 focus-visible:outline-offset-2">
                 {filter.label}
                 <span aria-hidden="true" className="text-base transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>
@@ -62,7 +62,7 @@ export function CollectionFilterFields({
         }
 
         return (
-          <details className="group border-b border-border lg:border-[#cfc6bb]" key={filter.id} open>
+          <details className="group border-b border-border lg:border-[#cfc6bb]" key={filter.id}>
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between py-3 text-xs font-semibold tracking-[0.12em] text-foreground uppercase focus-visible:outline-2 focus-visible:outline-offset-2">
               {filter.label}
               <span aria-hidden="true" className="text-base transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>

@@ -91,11 +91,14 @@ export function buildCollectionFilters(
     multiSelectFilter("colour", "Colour", colourOptions),
     categoryFilter(typeOptions),
     multiSelectFilter("placement", "Artwork Placement", placementOptions),
-    multiSelectFilter(
-      "availability",
-      "Availability",
-      availabilityOptions,
-    ),
+    availabilityOptions.length > 0
+      ? {
+          id: "availability",
+          label: "Availability",
+          type: "multi-select",
+          options: availabilityOptions,
+        }
+      : undefined,
   ];
 
   if (moneyRange && moneyRange.min.amount !== moneyRange.max.amount) {

@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { ProductColourOptions } from "@/components/commerce/product-card/product-colour-options.client";
 import { QuickAddDialog } from "@/components/commerce/product-card/quick-add-dialog.client";
 import { Button, buttonStyles } from "@/components/ui/button";
+import { ShoppingBag } from "lucide-react";
 import { publishCartUpdated } from "@/lib/commerce/cart-events";
 import { cn } from "@/lib/utilities";
 import type {
@@ -25,6 +26,7 @@ interface ProductCardActionsProps {
   showColourOptions: boolean;
   showQuickAdd: boolean;
   quickAddAction?: ProductCardQuickAddHandler | undefined;
+  overlay?: boolean;
 }
 
 interface DirectFeedback {
@@ -43,6 +45,7 @@ export function ProductCardActions({
   showColourOptions,
   showQuickAdd,
   quickAddAction,
+  overlay = false,
 }: ProductCardActionsProps) {
   const initialColour =
     colourOptions.length === 1 ? colourOptions[0]?.value ?? null : null;
@@ -95,7 +98,14 @@ export function ProductCardActions({
   }
 
   return (
-    <div className="mt-2 grid gap-3">
+    <div
+      className={cn(
+        overlay
+          ? "absolute right-3 bottom-3 z-20"
+          : "mt-2 grid gap-3",
+      )}
+      data-product-card-overlay-actions={overlay || undefined}
+    >
       {showColourOptions ? (
         <ProductColourOptions
           onChange={(value) => {
@@ -109,30 +119,50 @@ export function ProductCardActions({
 
       {showQuickAdd ? (
         soldOut ? (
-          <Button className="w-full" disabled size="md" variant="secondary">
-            Sold Out
+          <Button
+            aria-label={overlay ? `${productTitle} is sold out` : undefined}
+            className={overlay ? "size-11 min-h-0 min-w-0 rounded-full border-white/65 bg-[#f7f0e8]/94 p-0 text-[#111] shadow-lg backdrop-blur-sm" : "w-full"}
+            disabled
+            size="md"
+            variant="secondary"
+          >
+            {overlay ? <ShoppingBag aria-hidden="true" size={17} /> : "Sold Out"}
           </Button>
         ) : quickAddAction ? (
           <Button
             aria-haspopup={purchasableVariants.length > 1 ? "dialog" : undefined}
-            className="w-full"
+            aria-label={overlay ? `${actionLabel}: ${productTitle}` : undefined}
+            className={overlay ? "size-11 min-h-0 min-w-0 rounded-full border-white/65 bg-[#f7f0e8]/94 p-0 text-[#111] shadow-lg backdrop-blur-sm hover:scale-105" : "w-full"}
             disabled={isPending}
             onClick={handleQuickAdd}
             size="md"
             variant="secondary"
           >
-            {isPending ? "Adding…" : actionLabel}
+            {overlay ? (
+              <>
+                <ShoppingBag aria-hidden="true" size={17} />
+                <span className="sr-only">{isPending ? "Adding…" : actionLabel}</span>
+              </>
+            ) : isPending ? "Adding…" : actionLabel}
           </Button>
         ) : (
           <Link
             className={buttonStyles({
               variant: "secondary",
               size: "md",
-              className: "w-full",
+              className: overlay
+                ? "size-11 min-h-0 min-w-0 rounded-full border-white/65 bg-[#f7f0e8]/94 p-0 text-[#111] shadow-lg backdrop-blur-sm hover:scale-105"
+                : "w-full",
             })}
+            aria-label={overlay ? `Choose options: ${productTitle}` : undefined}
             href={productHref}
           >
-            Choose Options
+            {overlay ? (
+              <>
+                <ShoppingBag aria-hidden="true" size={17} />
+                <span className="sr-only">Choose Options</span>
+              </>
+            ) : "Choose Options"}
           </Link>
         )
       ) : null}
@@ -140,7 +170,7 @@ export function ProductCardActions({
       <p
         aria-live="polite"
         className={cn(
-          "type-caption min-h-5",
+          overlay ? "sr-only" : "type-caption min-h-5",
           feedback?.kind === "success" && "text-success",
           feedback?.kind === "error" && "text-error",
         )}

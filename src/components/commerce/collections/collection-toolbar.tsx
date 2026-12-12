@@ -4,6 +4,8 @@ import type {
   CollectionFilter,
   CollectionQueryState,
 } from "@/types/collection";
+import styles from "@/components/commerce/collections/collection-shop.module.css";
+import { AnimatedEclipseText } from "@/components/ui/animated-eclipse-text";
 
 interface CollectionToolbarProps {
   collectionHandle: string;
@@ -29,30 +31,28 @@ export function CollectionToolbar({
   hasActiveQuery,
 }: CollectionToolbarProps) {
   return (
-    <div className="grid gap-4 border-b border-border pb-6 sm:grid-cols-[minmax(0,1fr)_minmax(13rem,auto)] sm:items-end lg:border-[#cfc6bb] lg:pb-7">
+    <div className={styles.toolbar}>
       <div>
-        <p className="type-label text-accent lg:text-[0.62rem] lg:tracking-[0.18em] lg:text-[#71685f]">
-          <span className="lg:hidden">Shop / {collectionLabel}</span>
-          <span className="hidden lg:inline">Shop / {collectionLabel}</span>
+        <p className={styles.toolbarEyebrow}>
+          <AnimatedEclipseText text={`${collectionLabel} collection`} />
         </p>
         <h2
-          className="type-subheading mt-1 font-semibold text-[#171513] lg:mt-2 lg:font-serif lg:text-[clamp(2.25rem,3.2vw,3.75rem)] lg:font-normal lg:leading-none lg:tracking-[-0.035em]"
+          className={styles.toolbarTitle}
           id="collection-products-heading"
         >
-          <span className="lg:hidden">{collectionLabel} Collection</span>
-          <span className="hidden lg:inline">Shop {collectionLabel}</span>
+          All products
         </h2>
         <p
           aria-atomic="true"
           aria-live="polite"
-          className="type-small mt-2 text-foreground-muted lg:text-sm lg:text-[#686057]"
+          className={styles.resultCount}
           role="status"
         >
           {hasActiveQuery ? "Filtered to" : "Showing"} {filteredTotal} of {totalProducts}{" "}
           {totalProducts === 1 ? "product" : "products"}
         </p>
       </div>
-      <div className="grid grid-cols-2 items-end gap-3 sm:flex sm:justify-end">
+      <div className={styles.toolbarActions}>
         <div className="lg:hidden">
           <MobileFilterDrawer
             activeCount={activeCount}

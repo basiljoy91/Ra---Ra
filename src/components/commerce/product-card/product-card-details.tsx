@@ -8,6 +8,7 @@ import type {
   ProductCardHeadingLevel,
   ProductCardVariant,
 } from "@/types/product-card";
+import { AnimatedEclipseText } from "@/components/ui/animated-eclipse-text";
 
 interface ProductCardDetailsProps {
   title: string;
@@ -20,6 +21,7 @@ interface ProductCardDetailsProps {
   variant: ProductCardVariant;
   children?: ReactNode;
   pricePending?: boolean;
+  animateBeyondTitle?: boolean;
 }
 
 const titleClasses: Record<ProductCardVariant, string> = {
@@ -39,6 +41,7 @@ export function ProductCardDetails({
   variant,
   children,
   pricePending = false,
+  animateBeyondTitle = false,
 }: ProductCardDetailsProps) {
   const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
 
@@ -54,7 +57,7 @@ export function ProductCardDetails({
         )}
       >
         <Link className="no-underline hover:underline" href={productHref}>
-          {title}
+          {animateBeyondTitle ? <AnimatedEclipseText text={title} /> : title}
         </Link>
       </Heading>
       <ProductPrice

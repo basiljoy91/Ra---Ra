@@ -11,6 +11,7 @@ import type {
   CollectionFilter,
   CollectionQueryState,
 } from "@/types/collection";
+import styles from "@/components/commerce/collections/collection-shop.module.css";
 
 interface DesktopFilterPanelProps {
   filters: readonly CollectionFilter[];
@@ -48,10 +49,10 @@ export function DesktopFilterPanel({
   }
 
   return (
-    <aside aria-label="Product filters" className="hidden lg:block">
-      <div className="sticky top-[calc(var(--header-height-desktop)+1.5rem)] border-r border-[#cfc6bb] pr-6">
-        <div className="flex min-h-11 items-center justify-between gap-4 border-b border-[#cfc6bb] pb-4">
-          <h2 className="text-xs font-semibold tracking-[0.16em] text-[#171513] uppercase">
+    <aside aria-label="Product filters" className={styles.filterPanel}>
+      <div className={styles.filterPanelInner}>
+        <div className={styles.filterHeading}>
+          <h2>
             Filters
             {activeCount > 0 ? (
               <span className="ml-2 text-[#71685f]" aria-hidden="true">
@@ -61,7 +62,7 @@ export function DesktopFilterPanel({
           </h2>
           {activeCount > 0 ? (
             <Link
-              className="type-caption font-semibold text-[#4f4943] underline underline-offset-4"
+              className={styles.clearFilters}
               href={clearHref}
               scroll={false}
             >
@@ -80,7 +81,7 @@ export function DesktopFilterPanel({
             state={state}
           />
           <Button
-            className="mt-6 w-full rounded-none bg-[#171513] text-xs tracking-[0.08em] uppercase"
+            className={styles.applyFilters}
             disabled={isPending}
             type="submit"
           >

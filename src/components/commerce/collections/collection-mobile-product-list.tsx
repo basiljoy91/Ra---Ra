@@ -1,21 +1,19 @@
 import { CollectionMobileProductCard } from "@/components/commerce/collections/collection-mobile-product-card";
 import type { Product } from "@/lib/commerce";
-import type { ProductCardQuickAddHandler } from "@/types/product-card";
+import styles from "@/components/commerce/collections/collection-shop.module.css";
 
 export function CollectionMobileProductList({
   products,
-  quickAddAction,
 }: {
   products: readonly Product[];
-  quickAddAction?: ProductCardQuickAddHandler | undefined;
 }) {
   return (
-    <ul className="mt-6 md:hidden" role="list">
-      {products.map((product) => (
+    <ul className={styles.mobileProductGrid} role="list">
+      {products.map((product, index) => (
         <li key={product.id}>
           <CollectionMobileProductCard
+            index={index}
             product={product}
-            quickAddAction={quickAddAction}
           />
         </li>
       ))}

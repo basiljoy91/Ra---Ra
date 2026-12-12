@@ -1,8 +1,12 @@
-import { CollectionCategoryTabs } from "@/components/commerce/collections/collection-category-tabs";
 import { CollectionEmptyState } from "@/components/commerce/collections/collection-empty-state";
 import { CollectionHero } from "@/components/commerce/collections/collection-hero";
 import { CollectionMaterialBanner } from "@/components/commerce/collections/collection-material-banner";
+import { CollectionMobileJournalBanner } from "@/components/commerce/collections/collection-mobile-journal-banner";
+import { CollectionMobileSearch } from "@/components/commerce/collections/collection-mobile-search.client";
+import { CollectionNewsletter } from "@/components/commerce/collections/collection-newsletter";
 import { CollectionResults } from "@/components/commerce/collections/collection-results";
+import { CollectionServiceStrip } from "@/components/commerce/collections/collection-service-strip";
+import styles from "@/components/commerce/collections/collection-shop.module.css";
 import { LocalizedContent } from "@/components/i18n/locale-provider.client";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
@@ -33,17 +37,14 @@ export function CollectionPageTemplate({
 
   return (
     <LocalizedContent>
-      <CollectionHero
-        entry={entry}
-        {...(active ? { productCount: query.totalProducts } : {})}
-      />
-      <CollectionCategoryTabs
-        collectionHandle={entry.collection.handle}
-        products={entry.collection.products}
-        state={state}
-      />
-      {active ? (
-        <>
+      <div className={styles.page} data-shop-collection>
+        <CollectionMobileSearch />
+        <CollectionHero
+          entry={entry}
+          {...(active ? { productCount: query.totalProducts } : {})}
+        />
+        {active ? (
+          <>
           <CollectionResults
             collectionHandle={entry.collection.handle}
             collectionLabel={entry.collection.title}
@@ -53,17 +54,21 @@ export function CollectionPageTemplate({
             {...(quickAddAction ? { quickAddAction } : {})}
           />
           <CollectionMaterialBanner products={entry.collection.products} />
-        </>
-      ) : (
-        <Section spacing="md" tone="background">
-          <Container>
-            <CollectionEmptyState
-              collectionHref={`/collections/${entry.collection.handle}`}
-              kind="collection-empty"
-            />
-          </Container>
-        </Section>
-      )}
+            <CollectionMobileJournalBanner />
+            <CollectionServiceStrip />
+            <CollectionNewsletter />
+          </>
+        ) : (
+          <Section spacing="md" tone="background">
+            <Container>
+              <CollectionEmptyState
+                collectionHref={`/collections/${entry.collection.handle}`}
+                kind="collection-empty"
+              />
+            </Container>
+          </Section>
+        )}
+      </div>
     </LocalizedContent>
   );
 }

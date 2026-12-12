@@ -56,6 +56,12 @@ export function SiteHeader({
     };
   }, []);
 
+  useEffect(() => {
+    const openSearch = () => setActiveOverlay("search");
+    window.addEventListener("ra:open-search", openSearch);
+    return () => window.removeEventListener("ra:open-search", openSearch);
+  }, []);
+
   return (
     <>
       <AnnouncementBar config={siteConfig.header.announcementBar} />

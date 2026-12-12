@@ -7,6 +7,7 @@ import { CollectionToolbar } from "@/components/commerce/collections/collection-
 import { DesktopFilterPanel } from "@/components/commerce/collections/desktop-filter-panel.client";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import styles from "@/components/commerce/collections/collection-shop.module.css";
 import {
   buildCollectionHref,
   countActiveFilters,
@@ -37,8 +38,8 @@ export function CollectionResults({
   state,
 }: CollectionResultsProps) {
   const activeCount = countActiveFilters(state);
-  const sidebarActiveCount = activeCount - state.selected.type.length;
-  const visibleFilters = filters.filter((filter) => filter.id !== "type");
+  const sidebarActiveCount = activeCount;
+  const visibleFilters = filters;
   const clearHref = buildCollectionHref(collectionHandle, state, {
     selected: emptySelectedFilters(),
     priceMin: undefined,
@@ -50,7 +51,7 @@ export function CollectionResults({
   return (
     <Section
       aria-labelledby="collection-products-heading"
-      className="bg-[#f4efe8] py-8 [--accent:#171513] [--background:#f4efe8] [--border:#cfc6bb] [--button:#171513] [--button-foreground:#ffffff] [--foreground:#171513] [--foreground-muted:#686057] [--surface-muted:#e9e0d6] [--surface:#faf7f2] [color-scheme:light] md:py-10 lg:py-12"
+      className={styles.results}
       spacing="md"
       tone="background"
     >
@@ -66,7 +67,7 @@ export function CollectionResults({
           totalProducts={query.totalProducts}
           hasActiveQuery={activeCount > 0}
         />
-        <div className="mt-7 grid gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[15.5rem_minmax(0,1fr)] xl:gap-10">
+        <div className={styles.catalogueLayout}>
           <DesktopFilterPanel
             activeCount={sidebarActiveCount}
             clearHref={clearHref}
@@ -74,7 +75,7 @@ export function CollectionResults({
             key={`${state.sort}-${state.page}-${sidebarActiveCount}-${state.priceMin ?? ""}-${state.priceMax ?? ""}`}
             state={state}
           />
-          <div className="min-w-0">
+          <div className={styles.productsColumn}>
             <ActiveFilterSummary
               clearHref={clearHref}
               collectionHandle={collectionHandle}
@@ -90,7 +91,6 @@ export function CollectionResults({
                 />
                 <CollectionMobileProductList
                   products={query.products}
-                  quickAddAction={quickAddAction}
                 />
                 <CollectionPagination
                   collectionHandle={collectionHandle}

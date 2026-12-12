@@ -1,5 +1,8 @@
+"use client";
+
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { useLocale } from "@/components/i18n/locale-provider.client";
 import { Container } from "@/components/layout/container";
@@ -32,6 +35,33 @@ export function MobileHeader({
   onAccount,
 }: MobileHeaderProps) {
   const { translate } = useLocale();
+  const pathname = usePathname();
+
+  if (pathname.startsWith("/collections/")) {
+    return (
+      <Container className="grid h-[var(--header-height-mobile)] grid-cols-[1fr_auto] items-center gap-3 px-5 min-[64rem]:hidden">
+        <Link
+          className="justify-self-start font-sans text-[1.55rem] font-medium tracking-[0.14em] no-underline"
+          href="/"
+          aria-label={translate("Ra & Ra home")}
+        >
+          RA &amp; RA
+        </Link>
+        <HeaderActions
+          searchEnabled={searchEnabled}
+          cartEnabled={cartEnabled}
+          accountEnabled={false}
+          cartCount={cartCount}
+          onSearch={onSearch}
+          onCart={onCart}
+          onAccount={onAccount}
+          compact
+          activeDialog={activeDialog}
+          className="justify-self-end gap-1"
+        />
+      </Container>
+    );
+  }
 
   return (
     <Container className="grid h-[var(--header-height-mobile)] grid-cols-[1fr_auto_1fr] items-center gap-1 max-[47.999rem]:px-3 min-[64rem]:hidden">

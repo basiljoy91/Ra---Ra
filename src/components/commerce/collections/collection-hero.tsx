@@ -2,6 +2,8 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 
 import { Container } from "@/components/layout/container";
+import { AnimatedEclipseText } from "@/components/ui/animated-eclipse-text";
+import styles from "@/components/commerce/collections/collection-shop.module.css";
 import type { CollectionCatalogEntry } from "@/types/collection";
 
 interface CollectionHeroProps {
@@ -29,7 +31,7 @@ export function CollectionHero({ entry, productCount }: CollectionHeroProps) {
   return (
     <section
       aria-labelledby="collection-heading"
-      className="relative min-h-[21rem] overflow-hidden border-b border-white/10 bg-[#171513] text-white md:min-h-[23rem] lg:min-h-[25rem]"
+      className={styles.hero}
     >
       {media ? (
         <picture className="absolute inset-0">
@@ -47,32 +49,32 @@ export function CollectionHero({ entry, productCount }: CollectionHeroProps) {
           />
         </picture>
       ) : null}
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,9,8,0.88)_0%,rgba(10,9,8,0.64)_34%,rgba(10,9,8,0.1)_72%),linear-gradient(0deg,rgba(10,9,8,0.58)_0%,transparent_55%)]" />
-      <Container className="relative flex min-h-[21rem] items-end py-8 md:min-h-[23rem] md:items-center md:py-10 lg:min-h-[25rem]">
-        <div className="max-w-[27rem]">
+      <div className={styles.heroShade} />
+      <Container className={styles.heroInner}>
+        <div className={styles.heroCopy}>
           {story.eyebrow ? (
-            <p className="text-[0.65rem] font-semibold tracking-[0.18em] text-white/75 uppercase md:text-xs">
+            <p className={styles.heroEyebrow}>
               {story.eyebrow}
             </p>
           ) : null}
           <h1
-            className="mt-2 font-serif text-[clamp(3rem,12vw,5rem)] font-normal italic leading-[0.82] tracking-[-0.045em] text-white md:text-[clamp(4.5rem,7vw,7rem)]"
+            className={styles.heroTitle}
             id="collection-heading"
           >
-            {story.title}
+            <AnimatedEclipseText text={story.title} />
           </h1>
-          <p className="mt-3 max-w-[24rem] text-sm leading-6 text-white/82 md:text-base">
+          <p className={styles.heroIntroduction}>
             {story.introduction}
           </p>
-          <div className="mt-5 flex items-center gap-4">
+          <div className={styles.heroActions}>
             <a
-              className="inline-flex min-h-11 items-center border border-white/75 bg-white px-5 text-xs font-semibold tracking-[0.1em] text-[#171513] no-underline hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className={styles.heroCta}
               href="#collection-products-heading"
             >
-              Explore products
+              Explore collection <span aria-hidden="true">→</span>
             </a>
             {productCount !== undefined ? (
-              <span className="text-xs text-white/70">
+              <span className={styles.heroProductCount}>
                 {productCount} {productCount === 1 ? "product" : "products"}
               </span>
             ) : null}

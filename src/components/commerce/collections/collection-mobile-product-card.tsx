@@ -1,29 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
 
-import { ProductCardActions } from "@/components/commerce/product-card/product-card-actions.client";
-import { ProductCardMedia } from "@/components/commerce/product-card/product-card-media";
+import { CollectionMobileSaveButton } from "@/components/commerce/collections/collection-mobile-save-button.client";
+import styles from "@/components/commerce/collections/collection-shop.module.css";
 import { ProductPrice } from "@/components/commerce/product-card/product-price";
 import type { Product } from "@/lib/commerce";
-import {
-  getProductBadges,
-  getProductCardActionVariants,
-  getProductColourOptions,
-  isProductSoldOut,
-} from "@/lib/commerce";
 import { getMoneyRange } from "@/lib/utilities";
-import type { ProductCardQuickAddHandler } from "@/types/product-card";
+import { AnimatedEclipseText } from "@/components/ui/animated-eclipse-text";
 
 export function CollectionMobileProductCard({
   product,
-  quickAddAction,
+  index,
 }: {
   product: Product;
-  quickAddAction?: ProductCardQuickAddHandler | undefined;
+  index: number;
 }) {
   const productHref = `/products/${product.handle}`;
-  const soldOut = isProductSoldOut(product);
-  const colourOptions = getProductColourOptions(product);
-  const actionVariants = getProductCardActionVariants(product);
   const priceRange = getMoneyRange(
     product.variants
       .filter((variant) => variant.available)
@@ -31,31 +23,35 @@ export function CollectionMobileProductCard({
   );
 
   return (
-    <article className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 border-b border-[#d8d0c6] py-5 first:pt-0 min-[390px]:grid-cols-[8.5rem_minmax(0,1fr)]">
-      <ProductCardMedia
-        alternateImage={product.images[1]}
-        badges={getProductBadges(product, soldOut)}
-        imageRatio="portrait"
-        primaryImage={product.images[0]}
-        priority={false}
-        productHref={productHref}
-        productTitle={product.title}
-        showAlternateImage={false}
-        sizes="(max-width: 767px) 136px, 1px"
-        soldOut={soldOut}
-      />
-      <div className="flex min-w-0 flex-col">
-        <h3 className="font-serif text-lg font-semibold leading-tight text-[#171513]">
+    <article className={styles.mobileProductCard}>
+      <div className={styles.mobileProductMedia}>
+        <Link aria-label={`View ${product.title}`} href={productHref}>
+          {product.images[0] ? (
+            <Image
+              alt={product.images[0].alt}
+              fill
+              loading="lazy"
+              sizes="(max-width: 767px) 48vw, 1px"
+              src={product.images[0].url}
+            />
+          ) : null}
+        </Link>
+        {product.isNew ? <span className={styles.mobileProductBadge}>New</span> : null}
+        <div className={styles.mobileSaveButton}>
+          <CollectionMobileSaveButton productId={product.id} productTitle={product.title} />
+        </div>
+        <span className={styles.mobileStoryIndex} aria-hidden="true">
+          {String(index + 1).padStart(2, "0")} / 04
+        </span>
+      </div>
+      <div className={styles.mobileProductDetails}>
+        <p>RA &amp; RA</p>
+        <h3>
           <Link className="no-underline hover:underline" href={productHref}>
-            {product.title}
+            <AnimatedEclipseText text={product.title} />
           </Link>
         </h3>
-        {product.shortDescription ? (
-          <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#686057]">
-            {product.shortDescription}
-          </p>
-        ) : null}
-        <div className="mt-2">
+        <div className={styles.mobileProductPrice}>
           <ProductPrice
             compareAtPrice={product.compareAtPrice}
             pending={Boolean(product.priceIsPlaceholder)}
@@ -63,20 +59,7 @@ export function CollectionMobileProductCard({
             priceRange={priceRange}
           />
         </div>
-        <div className="mt-auto">
-          <ProductCardActions
-            actionLabel="Add to Cart"
-            colourOptions={colourOptions}
-            productHref={productHref}
-            productId={product.id}
-            productTitle={product.title}
-            quickAddAction={quickAddAction}
-            showColourOptions={colourOptions.length > 0}
-            showQuickAdd={!product.priceIsPlaceholder}
-            soldOut={soldOut}
-            variants={actionVariants}
-          />
-        </div>
+        <p className={styles.mobileProductNote}>{product.shortDescription ?? "BEYOND Collection"}</p>
       </div>
     </article>
   );

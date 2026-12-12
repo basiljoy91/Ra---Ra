@@ -15,10 +15,10 @@ export function createCollectionCatalogEntry(
       href: "/collections/beyond",
       heroLayout: "story-left",
       story: {
-        eyebrow: "RA & RA / COLLECTION 01",
+        eyebrow: "SHOP",
         title: "BEYOND",
         introduction:
-          "Four designs. Four human experiences. One way of making the invisible personal.",
+          "Four designs. One collection.",
         longDescriptionParagraphs: beyondCollectionPhilosophy,
         campaignLine: "THE THINGS WE CARRY.",
         quote: "We create the design. You give it meaning.",

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { ProductBadgeList } from "@/components/commerce/product-card/product-badge-list";
 import type { ProductImage } from "@/lib/commerce";
@@ -20,6 +21,7 @@ interface ProductCardMediaProps {
   showAlternateImage: boolean;
   priority: boolean;
   sizes: string;
+  overlayAction?: ReactNode;
 }
 
 const ratioClasses: Record<ProductCardImageRatio, string> = {
@@ -38,6 +40,7 @@ export function ProductCardMedia({
   showAlternateImage,
   priority,
   sizes,
+  overlayAction,
 }: ProductCardMediaProps) {
   return (
     <div
@@ -98,6 +101,7 @@ export function ProductCardMedia({
       </Link>
 
       <ProductBadgeList badges={badges} />
+      {overlayAction}
     </div>
   );
 }
