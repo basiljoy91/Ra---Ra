@@ -23,7 +23,7 @@ export const legalConfig = {
       "Pflichtangaben und betriebliche Abläufe sind noch nicht vollständig bestätigt. Diese Seiten sind eine transparente Arbeitsfassung und dürfen vor Freigabe nicht als endgültige Rechtstexte veröffentlicht werden.",
   },
   version: {
-    draftDate: "17. November 2026",
+    draftDate: "11. Dezember 2026",
     approvedDate: null,
   },
   trader: {
@@ -81,7 +81,7 @@ export const legalConfig = {
     ),
     returnPostage: verified(
       "Wir tragen die unmittelbaren Kosten der Rücksendung der Waren.",
-      "Vom Inhaber am 16. November 2026 bestätigt.",
+      "Vom Inhaber am 16. November 2026 bestätigt und am 11. Dezember 2026 erneut bestätigt.",
     ),
     returnMethod: pending(
       "Der für Kundinnen und Kunden kostenfreie Rücksendeablauf wird vor Verkaufsstart eingerichtet und getestet.",
@@ -107,6 +107,18 @@ export const legalConfig = {
         purpose: "Speichert das ausgewählte Lieferland für marktbezogene Shop-Anfragen.",
         duration: "1 Jahr",
         storage: "HTTP-only Cookie",
+      },
+      {
+        name: "ra_locale / ra.locale",
+        purpose: "Speichert die ausdrücklich ausgewählte Sprache der Storefront.",
+        duration: "1 Jahr",
+        storage: "Cookie und lokaler Browserspeicher",
+      },
+      {
+        name: "ra_analytics_consent",
+        purpose: "Speichert die Entscheidung zu optionaler Reichweitenmessung; der Eintrag entsteht nur, wenn ein Analysedienst konfiguriert ist und eine Auswahl getroffen wird.",
+        duration: "180 Tage",
+        storage: "Cookie",
       },
     ],
     hosting: pending(
@@ -146,12 +158,17 @@ export const legalRoutes = [
 ] as const;
 
 export const legalLaunchBlockers = [
+  "Finale Gesamtpreise und umsatzsteuerlich richtige Preisangaben; der derzeitige Nullpreis ist ausdrücklich nur ein Platzhalter",
   "Vollständige ladungsfähige Geschäftsanschrift",
   "Betriebliche Rücksendeanschrift und kostenfreier Rücksendeablauf",
   "Umsatzsteuerliche Behandlung und gegebenenfalls zu veröffentlichende Identifikationsnummern",
   "Shopify-Vertragsschluss, Versandtarif, Lieferzeit und Zahlungsarten",
   "Vollständiges Datenschutz-, Processor-, Cookie- und Shopify-Pixel-Audit",
   "Produktiver Submission-Backenddienst mit Speicherung und unmittelbarer E-Mail-Bestätigung für § 356a BGB",
+  "Newsletter-Anbieter mit Double-Opt-in-Nachweis oder weiterhin vollständig deaktivierter Newsletter",
+  "Produktiver Analytics-/Consent- und Shopify-Pixel-Audit oder weiterhin vollständig deaktivierte Analyse",
+  "Prüfung der BFSG-Kleinstunternehmerausnahme und gegebenenfalls Barrierefreiheitserklärung",
   "Erklärung zur Verbraucherstreitbeilegung und fachliche rechtliche Prüfung",
+  "Ausdrückliche Freigabe des Inhabers zur Aufhebung der globalen noindex/nofollow-Sperre",
 ] as const;
 

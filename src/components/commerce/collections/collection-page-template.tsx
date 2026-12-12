@@ -3,6 +3,7 @@ import { CollectionEmptyState } from "@/components/commerce/collections/collecti
 import { CollectionHero } from "@/components/commerce/collections/collection-hero";
 import { CollectionMaterialBanner } from "@/components/commerce/collections/collection-material-banner";
 import { CollectionResults } from "@/components/commerce/collections/collection-results";
+import { LocalizedContent } from "@/components/i18n/locale-provider.client";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import type {
@@ -31,7 +32,7 @@ export function CollectionPageTemplate({
   const active = entry.status === "active";
 
   return (
-    <>
+    <LocalizedContent>
       <CollectionHero
         entry={entry}
         {...(active ? { productCount: query.totalProducts } : {})}
@@ -63,6 +64,6 @@ export function CollectionPageTemplate({
           </Container>
         </Section>
       )}
-    </>
+    </LocalizedContent>
   );
 }

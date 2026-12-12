@@ -1,0 +1,20 @@
+RA—RA PRINT-READY ARTWORK PACKAGE
+
+Canvas: 6000 x 7200 pixels (5:6)
+Resolution metadata: 300 PPI
+Colour profile: RGB / embedded sRGB IEC61966-2.1-compatible profile
+Background: Transparent (RGBA)
+Format: PNG
+
+Files:
+- beyond-fear-print-6000x7200.png
+- beyond-time-clean-print-6000x7200.png
+- beyond-time-effects-print-6000x7200.png
+
+Production note:
+These PNGs were rasterized directly from the existing final SVG masters. No
+generative AI or AI vectorization was used in the print export process.
+
+Use beyond-time-clean-print-6000x7200.png for the crisp, glow-free version.
+Use beyond-time-effects-print-6000x7200.png only when the illuminated/glow
+version is intended.

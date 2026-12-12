@@ -1,5 +1,9 @@
-import Link from "next/link";
+"use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import { useLocale } from "@/components/i18n/locale-provider.client";
 import type { AnnouncementBarConfig } from "@/types/navigation";
 
 interface AnnouncementBarProps {
@@ -7,9 +11,11 @@ interface AnnouncementBarProps {
 }
 
 export function AnnouncementBar({ config }: AnnouncementBarProps) {
+  const { translate } = useLocale();
+  const pathname = usePathname();
   const message = config.messages[0];
 
-  if (!config.enabled || !message) {
+  if (pathname === "/" || !config.enabled || !message) {
     return null;
   }
 
@@ -26,7 +32,7 @@ export function AnnouncementBar({ config }: AnnouncementBarProps) {
 
   return (
     <aside
-      aria-label="Store announcement"
+      aria-label={translate("Store announcement")}
       className="relative z-[var(--z-sticky)] grid min-h-[var(--announcement-height)] grid-cols-[1fr_auto_1fr] items-center border-b border-white/10 bg-[#111] px-[var(--page-gutter)] py-1 text-center text-[0.5625rem] font-medium tracking-[0.16em] text-[#f6f1ea] uppercase max-[47.999rem]:hidden sm:text-[0.625rem]"
     >
       <span aria-hidden="true" />
@@ -45,9 +51,9 @@ export function AnnouncementBar({ config }: AnnouncementBarProps) {
         )}
       </span>
       <span className="hidden justify-self-end tracking-[0.14em] min-[64rem]:inline-flex">
-        <Link href="/shipping">Versand</Link>
+        <Link href="/shipping">{translate("Shipping")}</Link>
         <span aria-hidden="true" className="mx-3 opacity-50">·</span>
-        <Link href="/faq">Hilfe</Link>
+        <Link href="/faq">{translate("Help")}</Link>
       </span>
     </aside>
   );

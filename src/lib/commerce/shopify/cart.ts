@@ -18,7 +18,7 @@ import type {
 } from "@/lib/commerce/shopify/types";
 
 function countryCode(context: CommerceRequestContext): string {
-  return context.countryCode ?? getShopifyConfig()?.countryCode ?? "IN";
+  return context.countryCode ?? getShopifyConfig()?.countryCode ?? "DE";
 }
 
 function requireCart(payload: ShopifyCartPayload): Cart {

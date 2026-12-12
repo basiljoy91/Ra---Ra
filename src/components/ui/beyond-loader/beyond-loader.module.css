@@ -1,0 +1,551 @@
+.root {
+  --beyond-loader-width: 16rem;
+  --beyond-ink: #171513;
+  --beyond-muted: rgb(23 21 19 / 0.22);
+  --beyond-faint: rgb(23 21 19 / 0.1);
+  --beyond-accent: #765f47;
+  --beyond-glow: rgb(118 95 71 / 0.38);
+  display: grid;
+  inline-size: 100%;
+  place-items: center;
+  color: var(--beyond-ink);
+  isolation: isolate;
+}
+
+.root[data-size="small"] {
+  --beyond-loader-width: 9.5rem;
+}
+
+.root[data-size="medium"] {
+  --beyond-loader-width: 16rem;
+}
+
+.root[data-size="large"] {
+  --beyond-loader-width: 22rem;
+}
+
+.root[data-background="surface"] {
+  --beyond-ink: #f7f1e8;
+  --beyond-muted: rgb(247 241 232 / 0.28);
+  --beyond-faint: rgb(247 241 232 / 0.11);
+  --beyond-accent: #c6a87c;
+  --beyond-glow: rgb(238 211 169 / 0.44);
+  background: #080808;
+}
+
+.root[data-fullscreen="false"][data-background="surface"] {
+  min-block-size: 18rem;
+  border-radius: var(--radius-panel);
+  padding: var(--space-6);
+}
+
+.root[data-fullscreen="true"] {
+  position: fixed;
+  z-index: var(--z-loader);
+  inset: 0;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding:
+    max(var(--space-6), env(safe-area-inset-top))
+    max(var(--space-4), env(safe-area-inset-right))
+    max(var(--space-6), env(safe-area-inset-bottom))
+    max(var(--space-4), env(safe-area-inset-left));
+  overflow: hidden;
+  animation: loader-appearance-delay 160ms step-end both;
+}
+
+.root[data-fullscreen="true"]::before,
+.root[data-fullscreen="true"]::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid var(--beyond-faint);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.root[data-fullscreen="true"]::before {
+  inline-size: min(74vw, 54rem);
+  aspect-ratio: 1;
+  animation: ambient-orbit 24s linear infinite;
+}
+
+.root[data-fullscreen="true"]::after {
+  inline-size: min(48vw, 36rem);
+  aspect-ratio: 1;
+  border-color: rgb(198 168 124 / 0.08);
+  animation: ambient-orbit 18s linear infinite reverse;
+}
+
+html:has(.root[data-fullscreen="true"]),
+body:has(.root[data-fullscreen="true"]) {
+  overflow: hidden;
+}
+
+.artwork {
+  display: grid;
+  inline-size: min(var(--beyond-loader-width), calc(100vw - 2rem));
+  justify-items: center;
+}
+
+.illustration {
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.illustration path,
+.illustration line,
+.illustration circle,
+.illustration ellipse {
+  vector-effect: non-scaling-stroke;
+}
+
+.signature {
+  display: grid;
+  justify-items: center;
+  margin-block-start: -0.2rem;
+}
+
+.wordmark {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: clamp(0.68rem, calc(var(--beyond-loader-width) / 19), 1rem);
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  line-height: 1;
+}
+
+.slash {
+  display: inline-block;
+  color: var(--beyond-accent);
+  animation: slash-breathe 2.6s ease-in-out infinite;
+}
+
+.variantLabel {
+  margin-block-start: 0.52rem;
+  color: var(--beyond-muted);
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(0.48rem, calc(var(--beyond-loader-width) / 35), 0.66rem);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.portalOrbit,
+.portalGuide,
+.portalArc,
+.timeline,
+.threshold,
+.calibrationMarks,
+.timeGuide,
+.timeAxis,
+.infinityGuide,
+.infinityDraw,
+.infinityRunner,
+.infinityRunnerDelayed,
+.infinityThreshold,
+.infinityBrackets {
+  fill: none;
+  stroke: var(--beyond-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.portalOrbit {
+  stroke: var(--beyond-muted);
+  stroke-dasharray: 3 11;
+  stroke-width: 0.8;
+  transform-box: view-box;
+  transform-origin: 180px 112px;
+  animation: portal-orbit 9s linear infinite;
+}
+
+.orbitNode {
+  fill: var(--beyond-accent);
+  stroke: none;
+  filter: drop-shadow(0 0 5px var(--beyond-glow));
+}
+
+.orbitNodeMuted {
+  fill: var(--beyond-ink);
+  opacity: 0.48;
+  stroke: none;
+}
+
+.portalGuide,
+.timeGuide {
+  stroke: var(--beyond-faint);
+  stroke-width: 0.7;
+}
+
+.portalArc {
+  stroke-width: 1.25;
+  stroke-dasharray: 100;
+  animation: portal-arc 3.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.portalArcRight {
+  animation-delay: -1.7s;
+}
+
+.lunarFragment,
+.timeMoon {
+  fill: var(--beyond-ink);
+  opacity: 0.16;
+  stroke: var(--beyond-ink);
+  stroke-width: 0.55;
+}
+
+.lunarFragmentLeft,
+.lunarFragmentRight {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lunar-breathe 3.4s ease-in-out infinite;
+}
+
+.lunarFragmentRight {
+  animation-delay: -1.7s;
+}
+
+.surfaceMarks,
+.timeSurfaceMarks {
+  fill: none;
+  stroke: var(--beyond-ink);
+  stroke-width: 0.55;
+  opacity: 0.34;
+}
+
+.timelineBase {
+  stroke: var(--beyond-muted);
+  stroke-width: 0.75;
+}
+
+.timelineSweep,
+.timeSignalSweep {
+  stroke: var(--beyond-ink);
+  stroke-width: 1.15;
+  stroke-dasharray: 22 78;
+  animation: timeline-sweep 2.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.timelineTicks {
+  stroke: var(--beyond-ink);
+  stroke-width: 0.65;
+  opacity: 0.74;
+}
+
+.timelineMarker,
+.timelineMarkerDelayed {
+  fill: #080808;
+  stroke: var(--beyond-ink);
+  stroke-width: 1.1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: marker-pulse 2.9s ease-in-out infinite;
+}
+
+.root[data-background="transparent"] .timelineMarker,
+.root[data-background="transparent"] .timelineMarkerDelayed {
+  fill: var(--background);
+}
+
+.timelineMarkerDelayed {
+  animation-delay: -1.45s;
+}
+
+.threshold {
+  stroke: var(--beyond-accent);
+  stroke-width: 0.8;
+  filter: drop-shadow(0 0 4px var(--beyond-glow));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: threshold-pulse 2.6s ease-in-out infinite;
+}
+
+.thresholdCore {
+  fill: var(--beyond-ink);
+  stroke: var(--beyond-accent);
+}
+
+.calibrationMarks {
+  stroke: var(--beyond-muted);
+  stroke-width: 0.75;
+}
+
+.timeMoon {
+  opacity: 0.24;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: time-moon 4.4s ease-in-out infinite;
+}
+
+.timeMoonRight {
+  animation-delay: -2.2s;
+}
+
+.timeSignalSweep {
+  stroke: var(--beyond-accent);
+  filter: drop-shadow(0 0 4px var(--beyond-glow));
+}
+
+.timeAxis {
+  stroke: var(--beyond-ink);
+  stroke-dasharray: 2 5;
+  stroke-width: 0.7;
+  opacity: 0.72;
+}
+
+.trailingSignal {
+  fill: var(--beyond-ink);
+}
+
+.trailingSignal circle {
+  animation: trailing-signal 1.8s ease-in-out infinite;
+}
+
+.trailingSignal circle:nth-child(2) {
+  animation-delay: -0.6s;
+}
+
+.trailingSignal circle:nth-child(3) {
+  animation-delay: -1.2s;
+}
+
+.infinityGuide {
+  stroke: var(--beyond-faint);
+  stroke-width: 7;
+}
+
+.infinityDraw {
+  stroke-width: 1.1;
+  stroke-dasharray: 100;
+  animation: infinity-draw 4.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.infinityRunner,
+.infinityRunnerDelayed {
+  stroke: var(--beyond-accent);
+  stroke-dasharray: 1 99;
+  stroke-linecap: round;
+  stroke-width: 4;
+  filter: drop-shadow(0 0 5px var(--beyond-glow));
+  animation: infinity-runner 3.3s linear infinite;
+}
+
+.infinityRunnerDelayed {
+  animation-delay: -1.65s;
+}
+
+.infinityThreshold {
+  stroke: var(--beyond-accent);
+  stroke-width: 0.9;
+  filter: drop-shadow(0 0 4px var(--beyond-glow));
+  animation: threshold-pulse 2.6s ease-in-out infinite;
+}
+
+.infinityThreshold circle {
+  fill: #080808;
+}
+
+.root[data-background="transparent"] .infinityThreshold circle {
+  fill: var(--background);
+}
+
+.infinityBrackets {
+  stroke: var(--beyond-muted);
+  stroke-width: 0.75;
+}
+
+.infinityNodes {
+  fill: var(--beyond-ink);
+  stroke: none;
+  animation: node-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes loader-appearance-delay {
+  0%,
+  99% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ambient-orbit {
+  to {
+    transform: rotate(360deg) scaleX(0.72);
+  }
+}
+
+@keyframes portal-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portal-arc {
+  0%,
+  100% {
+    opacity: 0.32;
+    stroke-dashoffset: 100;
+  }
+
+  45%,
+  60% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lunar-breathe {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.985);
+  }
+
+  50% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+}
+
+@keyframes timeline-sweep {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes marker-pulse {
+  0%,
+  100% {
+    opacity: 0.46;
+    transform: scale(0.82);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes threshold-pulse {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scaleY(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes time-moon {
+  0%,
+  100% {
+    opacity: 0.13;
+    transform: translateY(1.5px);
+  }
+
+  50% {
+    opacity: 0.34;
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes trailing-signal {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes infinity-draw {
+  0%,
+  100% {
+    opacity: 0.36;
+    stroke-dashoffset: 100;
+  }
+
+  45%,
+  70% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes infinity-runner {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes slash-breathe {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .root::before,
+  .root::after,
+  .portalOrbit,
+  .portalArc,
+  .lunarFragment,
+  .timelineSweep,
+  .timeSignalSweep,
+  .timelineMarker,
+  .timelineMarkerDelayed,
+  .threshold,
+  .timeMoon,
+  .trailingSignal circle,
+  .infinityDraw,
+  .infinityRunner,
+  .infinityRunnerDelayed,
+  .infinityThreshold,
+  .infinityNodes,
+  .slash {
+    animation: none;
+  }
+
+  .portalArc,
+  .infinityDraw {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .timelineSweep,
+  .timeSignalSweep {
+    stroke-dasharray: none;
+  }
+
+  .infinityRunner,
+  .infinityRunnerDelayed {
+    display: none;
+  }
+}

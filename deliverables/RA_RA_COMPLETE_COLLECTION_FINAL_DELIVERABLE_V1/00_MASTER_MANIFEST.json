@@ -1,0 +1,71 @@
+{
+  "package": "RA & RA Complete Collection Final Deliverable V1",
+  "original_source_file_count": 79,
+  "final_placement_count": 9,
+  "indexed_file_count": 194,
+  "indexed_bytes": 359512832,
+  "authoritative_readme": "00_READ_ME_FIRST.txt",
+  "production_root": "02_FINAL_PRINT_READY",
+  "placements": [
+    {
+      "collection": "BEYOND FEAR",
+      "placement": "FRONT",
+      "spec": "300 PPI",
+      "preview_source": "02_FINAL_PRINT_READY/01_Beyond_Fear/01_Print_PNG/RA_RA_Beyond_Fear_Front_Gradient_50x60cm_300PPI.png"
+    },
+    {
+      "collection": "BEYOND FEAR",
+      "placement": "BACK",
+      "spec": "300 PPI",
+      "preview_source": "02_FINAL_PRINT_READY/01_Beyond_Fear/01_Print_PNG/RA_RA_Beyond_Fear_Back_Gradient_50x60cm_300PPI.png"
+    },
+    {
+      "collection": "BEYOND LIMITS",
+      "placement": "FRONT",
+      "spec": "300 PPI",
+      "preview_source": "02_FINAL_PRINT_READY/02_Beyond_Limits/01_Print_PNG/RA_RA_Beyond_Limits_Front_50x60cm_300PPI.png"
+    },
+    {
+      "collection": "BEYOND LIMITS",
+      "placement": "LEFT SHOULDER",
+      "spec": "300 PPI",
+      "preview_source": "02_FINAL_PRINT_READY/02_Beyond_Limits/01_Print_PNG/RA_RA_Beyond_Limits_Shoulder_50x60cm_300PPI.png"
+    },
+    {
+      "collection": "BEYOND LIMITS",
+      "placement": "BACK NECK",
+      "spec": "300 PPI",
+      "preview_source": "02_FINAL_PRINT_READY/02_Beyond_Limits/01_Print_PNG/RA_RA_Beyond_Limits_Back_50x60cm_300PPI.png"
+    },
+    {
+      "collection": "BEYOND REALITY",
+      "placement": "FRONT / ULTRA CLEAR V3",
+      "spec": "600 PPI",
+      "preview_source": "02_FINAL_PRINT_READY/03_Beyond_Reality/Front_FINAL_UltraClear_600PPI/01_Print_PNG/RA_RA_Beyond_Reality_Front_UltraClear_V3_ArtCrop_600PPI.png"
+    },
+    {
+      "collection": "BEYOND REALITY",
+      "placement": "BACK",
+      "spec": "300 PPI",
+      "preview_source": "02_FINAL_PRINT_READY/03_Beyond_Reality/Back_FINAL_300PPI/01_Print_PNG/RA_RA_Beyond_Reality_Back_50x60cm_300PPI.png"
+    },
+    {
+      "collection": "BEYOND TIME",
+      "placement": "FRONT",
+      "spec": "300 PPI",
+      "preview_source": "02_FINAL_PRINT_READY/04_Beyond_Time/Front_FINAL_300PPI/01_Print_PNG/RA_RA_Beyond_Time_Front_50x60cm_300PPI.png"
+    },
+    {
+      "collection": "BEYOND TIME",
+      "placement": "BACK / ULTRA CLEAR V7",
+      "spec": "600 PPI",
+      "preview_source": "02_FINAL_PRINT_READY/04_Beyond_Time/Back_FINAL_UltraClear_600PPI/01_Print_PNG/RA_RA_Beyond_Time_Back_UltraClear_V7_ArtCrop_600PPI.png"
+    }
+  ],
+  "validation": {
+    "all_preview_sources_exist": true,
+    "overview_created": true,
+    "original_source_files_preserved": 79
+  },
+  "file_index_sha256": "f33018b3096e9a926e7e9362eebc603395f6139e6907cf8051bf40a6371c5044"
+}

@@ -144,7 +144,7 @@ const shopifyProvider: CommerceProvider = {
       variables: {
         first: Math.min(query.limit ?? 50, 250),
         query: query.search?.trim() || null,
-        country: context.countryCode ?? config?.countryCode ?? "IN",
+        country: context.countryCode ?? config?.countryCode ?? "DE",
       },
       buyerIp: context.buyerIp,
     });
@@ -161,7 +161,7 @@ const shopifyProvider: CommerceProvider = {
       revalidate: 60,
       variables: {
         handle,
-        country: context.countryCode ?? config?.countryCode ?? "IN",
+        country: context.countryCode ?? config?.countryCode ?? "DE",
       },
       buyerIp: context.buyerIp,
     });
@@ -191,7 +191,7 @@ const shopifyProvider: CommerceProvider = {
       revalidate: 60,
       variables: {
         first: 50,
-        country: context.countryCode ?? config?.countryCode ?? "IN",
+        country: context.countryCode ?? config?.countryCode ?? "DE",
       },
       buyerIp: context.buyerIp,
     });
@@ -207,7 +207,7 @@ const shopifyProvider: CommerceProvider = {
       variables: {
         handle,
         first: 250,
-        country: context.countryCode ?? config?.countryCode ?? "IN",
+        country: context.countryCode ?? config?.countryCode ?? "DE",
       },
       buyerIp: context.buyerIp,
     });

@@ -8,6 +8,7 @@ import { EditorialCta } from "@/components/editorial/editorial-cta";
 import { EditorialHero } from "@/components/editorial/editorial-hero";
 import { JournalGrid } from "@/components/editorial/journal-grid";
 import { RichText } from "@/components/editorial/rich-text";
+import { LocalizedContent } from "@/components/i18n/locale-provider.client";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { siteConfig } from "@/config/site";
@@ -73,7 +74,8 @@ export default async function JournalArticlePage({ params }: JournalArticleRoute
   const relatedArticles = getRelatedJournalArticles(article);
 
   return (
-    <article>
+    <LocalizedContent>
+      <article>
       <ArticleStructuredData article={article} />
       <EditorialHero
         config={{
@@ -107,6 +109,7 @@ export default async function JournalArticlePage({ params }: JournalArticleRoute
         </Section>
       ) : null}
       <EditorialCta config={editorialCta} />
-    </article>
+      </article>
+    </LocalizedContent>
   );
 }

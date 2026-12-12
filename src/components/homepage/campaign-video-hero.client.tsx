@@ -40,13 +40,16 @@ export function CampaignVideoHero() {
   const [playbackState, setPlaybackState] = useState<PlaybackState>("poster");
   const [hasDecodedFrame, setHasDecodedFrame] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [meaningRevealed, setMeaningRevealed] = useState(false);
 
   const copy = locale === "de"
     ? {
-        eyebrow: "RA & RA / COLLECTION 01",
-        title: "BEYOND",
-        description: "Vier Perspektiven. Eine Kollektion.",
-        cta: "Kollektion entdecken",
+        eyebrow: "KOLLEKTION 01",
+        title: "THE THINGS WE CARRY.",
+        description: "WIR GESTALTEN DAS DESIGN. DU GIBST IHM BEDEUTUNG.",
+        cta: "BEYOND ENTDECKEN",
+        reveal: "Die verborgene Bedeutung zeigen",
+        secret: "Was du siehst, ist nie die ganze Geschichte.",
         play: "Kampagnenfilm abspielen",
         pause: "Kampagnenfilm pausieren",
         unmute: "Ton einschalten",
@@ -55,10 +58,12 @@ export function CampaignVideoHero() {
         unavailable: "Kampagnenfilm nicht verfügbar. Kampagnenbild wird angezeigt.",
       }
     : {
-        eyebrow: "RA & RA / COLLECTION 01",
-        title: "BEYOND",
-        description: "Four perspectives. One collection.",
-        cta: "Discover the collection",
+        eyebrow: "COLLECTION 01",
+        title: "THE THINGS WE CARRY.",
+        description: "WE CREATE THE DESIGN. YOU GIVE IT MEANING.",
+        cta: "EXPLORE BEYOND",
+        reveal: "Reveal the hidden meaning",
+        secret: "What you see is never the whole story.",
         play: "Play campaign film",
         pause: "Pause campaign film",
         unmute: "Turn sound on",
@@ -199,6 +204,7 @@ export function CampaignVideoHero() {
       aria-labelledby="homepage-video-hero-title"
       className={styles.hero}
       data-has-frame={hasDecodedFrame}
+      data-meaning-revealed={meaningRevealed}
     >
       <Image
         alt={posterAsset.alt}
@@ -242,14 +248,39 @@ export function CampaignVideoHero() {
 
       <div aria-hidden="true" className={styles.shade} />
 
+      <div aria-hidden="true" className={styles.hiddenSky}>
+        {Array.from({ length: 14 }, (_, index) => <i key={index} />)}
+      </div>
+
       <div className={styles.copy}>
-        <p className={styles.eyebrow}>{copy.eyebrow}</p>
+        <p className={styles.eyebrow}>
+          <span>{copy.eyebrow}</span>
+          <span aria-hidden="true">·</span>
+          <span className={styles.beyondWord}>
+            <span className={styles.wordSegment}>BEY</span>
+            <button
+              aria-label={copy.reveal}
+              aria-pressed={meaningRevealed}
+              className={styles.eclipseButton}
+              onClick={() => setMeaningRevealed((value) => !value)}
+              title={copy.reveal}
+              type="button"
+            >
+              <span aria-hidden="true" />
+            </button>
+            <span className={styles.wordSegment}>ND</span>
+          </span>
+        </p>
         <h1 id="homepage-video-hero-title">{copy.title}</h1>
         <p className={styles.description}>{copy.description}</p>
-        <Link className={styles.cta} href="#designs-title">
-          {copy.cta}
+        <Link className={styles.cta} href="/collections/beyond">
+          {copy.cta} <span aria-hidden="true">→</span>
         </Link>
       </div>
+
+      <p className={styles.secretMessage} aria-live="polite">
+        {meaningRevealed ? copy.secret : ""}
+      </p>
 
       <div className={styles.mediaControls}>
         <button

@@ -1,5 +1,6 @@
 import { Search, ShoppingBag, UserRound } from "lucide-react";
 
+import { useLocale } from "@/components/i18n/locale-provider.client";
 import { cn } from "@/lib/utilities";
 
 interface HeaderActionsProps {
@@ -30,6 +31,8 @@ export function HeaderActions({
   activeDialog = null,
   className,
 }: HeaderActionsProps) {
+  const { translate } = useLocale();
+
   if (!searchEnabled && !cartEnabled && !accountEnabled) {
     return null;
   }
@@ -37,7 +40,7 @@ export function HeaderActions({
   return (
     <div
       role="group"
-      aria-label="Header actions"
+      aria-label={translate("Header actions")}
       className={cn(
         "flex items-center",
         compact ? "gap-0" : "gap-1",
@@ -47,7 +50,7 @@ export function HeaderActions({
       {searchEnabled ? (
         <button
           type="button"
-          aria-label="Open search"
+          aria-label={translate("Open search")}
           aria-haspopup="dialog"
           aria-controls="site-search-dialog"
           aria-expanded={activeDialog === "search"}
@@ -61,7 +64,7 @@ export function HeaderActions({
       {accountEnabled ? (
         <button
           type="button"
-          aria-label="Open account"
+          aria-label={translate("Open account")}
           aria-haspopup="dialog"
           aria-controls="account-placeholder-dialog"
           aria-expanded={activeDialog === "account"}
@@ -75,7 +78,7 @@ export function HeaderActions({
       {cartEnabled ? (
         <button
           type="button"
-          aria-label={`Open bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+          aria-label={translate(`Open bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`)}
           aria-haspopup="dialog"
           aria-controls="cart-placeholder-dialog"
           aria-expanded={activeDialog === "cart"}

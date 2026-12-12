@@ -19,7 +19,7 @@ function marketMode(): "DE" | "IN" | "EU" {
     getShopifyConfig()?.countryCode;
   if (defaultCountry === "IN") return "IN";
   if (defaultCountry === "DE") return "DE";
-  return "EU";
+  return "DE";
 }
 
 export function getAvailableStorefrontMarkets(): readonly StorefrontMarketOption[] {
