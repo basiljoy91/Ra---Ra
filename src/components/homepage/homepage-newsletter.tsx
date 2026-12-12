@@ -19,7 +19,6 @@ export function HomepageNewsletter({
     <section className={styles.newsletter} aria-labelledby={`${config.id}-title`}>
       <Container className={styles.newsletterInner}>
         <div>
-          <p className={styles.eyebrow}>{config.eyebrow}</p>
           <h2 id={`${config.id}-title`} className={styles.newsletterTitle}>
             {config.heading}
           </h2>

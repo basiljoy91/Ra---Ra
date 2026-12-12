@@ -1718,51 +1718,107 @@
 .journalCard:focus-visible > svg { transform: translateX(0.25rem); }
 
 .bluePage .newsletter {
+  position: relative;
   display: block;
-  min-height: auto;
+  height: 7.25rem;
+  min-height: 7.25rem;
   margin: 0;
-  padding: clamp(2rem, 4vw, 3.5rem) 1rem;
-  background: var(--blue-deep);
+  border-top: 2px solid rgb(248 244 236 / 0.88);
+  border-bottom: 2px solid rgb(248 244 236 / 0.88);
+  background:
+    linear-gradient(90deg, rgb(3 17 29 / 0.52), rgb(5 20 33 / 0.2) 55%, rgb(3 15 26 / 0.45)),
+    url("/homepage/newsletter-fabric-navy-v1.jpg") center 56% / cover no-repeat;
+  padding: 0 1rem;
   color: var(--warm-white);
+  isolation: isolate;
 }
 
 .newsletterInner {
   display: grid;
-  width: min(100%, 94rem);
-  grid-template-columns: minmax(20rem, 0.85fr) minmax(24rem, 1.15fr);
-  gap: clamp(2rem, 7vw, 7rem);
+  width: min(100%, 73rem);
+  height: 100%;
+  grid-template-columns: minmax(20rem, 1fr) 28.25rem;
+  gap: clamp(3rem, 6vw, 6rem);
   align-items: center;
   padding: 0 !important;
 }
 
 .newsletterTitle {
-  margin-top: 0.45rem;
-  font-size: clamp(2rem, 3.5vw, 3.7rem) !important;
-  letter-spacing: 0.06em !important;
+  margin: 0;
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 1.55rem !important;
+  font-weight: 600;
+  letter-spacing: 0.14em !important;
   line-height: 1 !important;
+  text-transform: uppercase;
 }
 
 .newsletterDescription {
-  margin-top: 0.75rem;
-  color: rgb(248 244 236 / 0.7);
+  margin-top: 0.7rem;
+  color: rgb(248 244 236 / 0.88);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+}
+
+.bluePage .newsletter form {
+  position: relative;
+  width: 100%;
+}
+
+.bluePage .newsletter form > div:not([aria-hidden="true"]) > div {
+  gap: 1rem;
+  align-items: center;
 }
 
 .bluePage .newsletter form input {
-  min-height: 3.15rem !important;
-  border: 1px solid rgb(248 244 236 / 0.55) !important;
+  min-height: 2.65rem !important;
+  border: 1px solid rgb(248 244 236 / 0.64) !important;
   border-radius: 999px !important;
-  background: transparent !important;
+  background: rgb(8 24 36 / 0.26) !important;
+  padding-inline: 1.4rem !important;
   color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(0.3rem);
 }
+
+.bluePage .newsletter form input::placeholder { color: rgb(248 244 236 / 0.8) !important; }
 
 .bluePage .newsletter form button {
-  min-height: 3.15rem !important;
+  min-width: 10rem !important;
+  min-height: 2.65rem !important;
   border-radius: 999px !important;
-  background: var(--warm-white) !important;
+  border-color: transparent !important;
+  background: #f4e3cf !important;
   color: var(--blue-ink) !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 180ms ease, transform 180ms ease;
 }
 
-.bluePage .newsletter form p { color: rgb(248 244 236 / 0.64); }
+.bluePage .newsletter form button::after {
+  margin-left: 0.75rem;
+  content: "→";
+  font-size: 1rem;
+  line-height: 0;
+}
+
+.bluePage .newsletter form button:hover,
+.bluePage .newsletter form button:focus-visible {
+  background: #fff5e8 !important;
+  transform: translateY(-1px);
+}
+
+.bluePage .newsletter form > p {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .newsletterUnavailable {
   display: grid;
@@ -1814,7 +1870,12 @@
   .chapterGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chapterCard { min-height: 34rem; }
   .manifestoCopy { width: min(33rem, 48vw); }
-  .newsletterInner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .bluePage .newsletter {
+    height: auto;
+    min-height: 9.5rem;
+    padding-block: 1.5rem;
+  }
+  .newsletterInner { grid-template-columns: minmax(16rem, 0.8fr) minmax(24rem, 1.2fr); gap: 2rem; }
   .newsletterUnavailable { grid-template-columns: 1fr 1fr; }
   .newsletterUnavailable .creamButton { grid-column: 1 / -1; justify-self: start; }
 }
@@ -1920,9 +1981,14 @@
   .journalGrid::-webkit-scrollbar { display: none; }
   .journalCard { scroll-snap-align: start; }
 
-  .bluePage .newsletter { padding: 2.5rem 1rem; }
-  .newsletterInner { min-width: 0; grid-template-columns: 1fr; }
+  .bluePage .newsletter {
+    min-height: 0;
+    background-size: auto, auto 130%;
+    padding: 2rem 1.25rem;
+  }
+  .newsletterInner { min-width: 0; grid-template-columns: 1fr; gap: 1.35rem; }
   .newsletterTitle { white-space: normal !important; }
+  .newsletterDescription { margin-top: 0.6rem; }
 
   .newsletterUnavailable {
     grid-template-columns: 1fr;

@@ -76,10 +76,10 @@ export const editorialHomepage = {
   newsletter: {
     id: "ra-ra-newsletter",
     eyebrow: "Letters from the studio",
-    heading: "Collection stories and release updates.",
-    description: "We write only when there is something worth sharing.",
+    heading: "Stay beyond.",
+    description: "New releases. New perspectives.",
     emailLabel: "Email address",
-    emailPlaceholder: "Your email address",
+    emailPlaceholder: "Your email",
     submitLabel: "Subscribe",
     pendingLabel: "Sending…",
     consentText:
