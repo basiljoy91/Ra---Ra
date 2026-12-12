@@ -1,0 +1,80 @@
+[
+  {
+    "placement": "Front",
+    "letter_colour": "#FFFFFF",
+    "core_colour": "#FFFFFF",
+    "inner_glow": "#F0C17F",
+    "outer_glow": "#B98B55",
+    "canvas_mm": [
+      500,
+      600
+    ],
+    "pixels": [
+      5906,
+      7087
+    ],
+    "ppi": 300,
+    "artwork_reference_box_mm": [
+      240,
+      163.04
+    ],
+    "alpha_bbox_px": [
+      1602,
+      2668,
+      4302,
+      4421
+    ],
+    "meaningful_bbox_alpha_ge_16_px": [
+      1602,
+      2678,
+      4301,
+      4407
+    ],
+    "meaningful_ink_mm": [
+      228.52,
+      146.39
+    ],
+    "png": "RA_RA_Beyond_Fear_Front_Gradient_50x60cm_300PPI.png",
+    "tiff": "RA_RA_Beyond_Fear_Front_Gradient_50x60cm_300PPI.tif",
+    "svg": "RA_RA_Beyond_Fear_Front_Gradient_50x60cm.svg"
+  },
+  {
+    "placement": "Back",
+    "letter_colour": "#FFFFFF",
+    "core_colour": "#FFFFFF",
+    "inner_glow": "#F0C17F",
+    "outer_glow": "#B98B55",
+    "canvas_mm": [
+      500,
+      600
+    ],
+    "pixels": [
+      5906,
+      7087
+    ],
+    "ppi": 300,
+    "artwork_reference_box_mm": [
+      251.11,
+      400.0
+    ],
+    "alpha_bbox_px": [
+      1538,
+      1238,
+      4368,
+      5832
+    ],
+    "meaningful_bbox_alpha_ge_16_px": [
+      1538,
+      1262,
+      4367,
+      5798
+    ],
+    "meaningful_ink_mm": [
+      239.52,
+      384.05
+    ],
+    "png": "RA_RA_Beyond_Fear_Back_Gradient_50x60cm_300PPI.png",
+    "tiff": "RA_RA_Beyond_Fear_Back_Gradient_50x60cm_300PPI.tif",
+    "svg": "RA_RA_Beyond_Fear_Back_Gradient_50x60cm.svg"
+  }
+]

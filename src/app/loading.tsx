@@ -1,5 +1,12 @@
-import { JourneyLoader } from "@/components/ui/journey-loader";
+import { BeyondLoader } from "@/components/ui/beyond-loader";
 
 export default function Loading() {
-  return <JourneyLoader fullscreen label="Loading ra&ra" size="large" />;
+  return (
+    <BeyondLoader
+      fullscreen
+      label="Loading RA & RA"
+      size="large"
+      variant="portal"
+    />
+  );
 }

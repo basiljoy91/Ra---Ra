@@ -1,0 +1,58 @@
+{
+  "Front": {
+    "canvas_px": [
+      5906,
+      7087
+    ],
+    "canvas_cm": [
+      50,
+      60
+    ],
+    "ppi": 300,
+    "icc": "sRGB",
+    "alpha": "straight RGBA",
+    "inked_bbox_alpha_ge_16_px": [
+      1722,
+      3142,
+      4203,
+      3965
+    ],
+    "inked_size_cm": [
+      21.01,
+      6.97
+    ],
+    "provisional_artwork_box_cm": [
+      22,
+      8.354
+    ],
+    "png_tiff_pixels_identical": true
+  },
+  "Back": {
+    "canvas_px": [
+      5906,
+      7087
+    ],
+    "canvas_cm": [
+      50,
+      60
+    ],
+    "ppi": 300,
+    "icc": "sRGB",
+    "alpha": "straight RGBA",
+    "inked_bbox_alpha_ge_16_px": [
+      1425,
+      1001,
+      4477,
+      6113
+    ],
+    "inked_size_cm": [
+      25.84,
+      43.28
+    ],
+    "provisional_artwork_box_cm": [
+      27,
+      45
+    ],
+    "png_tiff_pixels_identical": true
+  }
+}

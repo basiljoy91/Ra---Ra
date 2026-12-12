@@ -1,0 +1,101 @@
+{
+  "Front": {
+    "canvas_px": [
+      5906,
+      7087
+    ],
+    "ppi": 300,
+    "nominal_canvas_mm": [
+      500,
+      600
+    ],
+    "nominal_ink_mm": [
+      240,
+      29.209
+    ],
+    "ink_bbox_px": [
+      1535,
+      3371,
+      4371,
+      3717
+    ],
+    "actual_ink_bbox_mm": [
+      240.115,
+      29.295
+    ],
+    "alpha": "straight; PNG/TIFF identical pixels",
+    "colour": "white #FFFFFF; embedded sRGB",
+    "placement": "Upper centre chest, centred.",
+    "dot_count": 11,
+    "film_positive_px": [
+      5906,
+      926
+    ]
+  },
+  "Back": {
+    "canvas_px": [
+      5906,
+      7087
+    ],
+    "ppi": 300,
+    "nominal_canvas_mm": [
+      500,
+      600
+    ],
+    "nominal_ink_mm": [
+      40,
+      15.863
+    ],
+    "ink_bbox_px": [
+      2716,
+      3449,
+      3190,
+      3638
+    ],
+    "actual_ink_bbox_mm": [
+      40.132,
+      16.002
+    ],
+    "alpha": "straight; PNG/TIFF identical pixels",
+    "colour": "white #FFFFFF; embedded sRGB",
+    "placement": "Centre back neck below collar; infinity only.",
+    "dot_count": 0,
+    "film_positive_px": [
+      1181,
+      611
+    ]
+  },
+  "Shoulder": {
+    "canvas_px": [
+      5906,
+      7087
+    ],
+    "ppi": 300,
+    "nominal_canvas_mm": [
+      500,
+      600
+    ],
+    "nominal_ink_mm": [
+      240,
+      49.945
+    ],
+    "ink_bbox_px": [
+      1535,
+      3248,
+      4371,
+      3839
+    ],
+    "actual_ink_bbox_mm": [
+      240.115,
+      50.038
+    ],
+    "alpha": "straight; PNG/TIFF identical pixels",
+    "colour": "white #FFFFFF; embedded sRGB",
+    "placement": "Wearer’s left shoulder, along dropped shoulder region; confirm panel and seam fit, do not mirror or duplicate without approval.",
+    "dot_count": 35,
+    "film_positive_px": [
+      5906,
+      1416
+    ]
+  }
+}

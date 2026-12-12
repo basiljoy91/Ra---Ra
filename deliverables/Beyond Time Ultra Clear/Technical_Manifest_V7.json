@@ -1,0 +1,49 @@
+{
+  "version": "Ultra Clear V7",
+  "canvas_mm": [
+    500,
+    600
+  ],
+  "canvas_px": [
+    11811,
+    14173
+  ],
+  "ppi": 600,
+  "art_crop_px": [
+    8504,
+    5956
+  ],
+  "art_crop_mm": [
+    360.0,
+    252.14
+  ],
+  "color": "embedded sRGB",
+  "alpha": "straight RGBA",
+  "texture_master_px": [
+    16000,
+    10360
+  ],
+  "tiff_bit_depth": 8,
+  "tiff_note": "Lossless 8-bit RGBA because the supplied and generated raster sources are 8-bit; no false 16-bit precision was manufactured.",
+  "separate_moon_boxes": {
+    "left_bbox_in_16k_field": [
+      185,
+      1037,
+      3791,
+      9936
+    ],
+    "right_bbox_in_16k_field": [
+      8135,
+      347,
+      15985,
+      9474
+    ]
+  },
+  "sha256": {
+    "RA_RA_Beyond_Time_Back_UltraClear_V7_50x60cm_600PPI.png": "0507df866d880eaf6320f3d2ddd86a0cdbd8b24b31973960fb8c3be57edbc063",
+    "RA_RA_Beyond_Time_Back_UltraClear_V7_ArtCrop_600PPI.png": "0cffa474f36283298e31a870f5b0d1ce2a638268d15b1536202a0a1c59b2a28b",
+    "RA_RA_Beyond_Time_Back_UltraClear_V7_50x60cm_600PPI_8bit.tif": "0133c1d8f3d8fc8b841b36a17e4cafbafe9a6d081b21684caebc8ce7145cde83",
+    "RA_RA_Beyond_Time_Back_UltraClear_V7_ArtCrop_600PPI_8bit.tif": "57a921c19f1d67fe3ce92b414ae93d5bbd4b9f2e7837b39d713f5fee4009371b",
+    "Moon_Surface_UltraClear_V7_16K.png": "deb76322fcf8cd3972c76629a32d68b1f7545cd7b3b7c636584038dc3460ef2d"
+  }
+}

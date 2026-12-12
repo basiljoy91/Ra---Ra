@@ -1,0 +1,45 @@
+{
+  "version": "V6",
+  "canvas_cm": [
+    50,
+    60
+  ],
+  "canvas_px": [
+    5906,
+    7087
+  ],
+  "ppi": 300,
+  "color": "sRGB ICC, RGBA",
+  "source": "Original source restoration at 7308 x 4732, with limited high-pass procedural microdetail. Major crater positions retained; added microdetail is synthetic, not recovered photographic data. No new generative AI.",
+  "placements": {
+    "Front": {
+      "artwork_box_cm": [
+        9.0,
+        12.103
+      ],
+      "inked_alpha16_cm": [
+        8.78,
+        11.904
+      ],
+      "artwork_render_px": [
+        1063,
+        1430
+      ]
+    },
+    "Back": {
+      "artwork_box_cm": [
+        36.0,
+        25.214
+      ],
+      "inked_alpha16_cm": [
+        35.467,
+        24.689
+      ],
+      "artwork_render_px": [
+        4252,
+        2978
+      ]
+    }
+  },
+  "validation": "PNG/TIFF dimensions, density, ICC, alpha extrema verified."
+}

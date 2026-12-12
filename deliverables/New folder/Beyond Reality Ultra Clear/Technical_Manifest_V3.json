@@ -1,0 +1,36 @@
+{
+  "version": "Beyond Reality Ultra Clear V3",
+  "placement": "Front",
+  "canvas_mm": [
+    500,
+    600
+  ],
+  "canvas_px": [
+    11811,
+    14173
+  ],
+  "ppi": 600,
+  "art_crop_px": [
+    5197,
+    1973
+  ],
+  "art_box_mm": [
+    220.0,
+    83.54
+  ],
+  "texture_master_px": [
+    12000,
+    5193
+  ],
+  "color": "embedded sRGB",
+  "alpha": "straight RGBA",
+  "tiff_bit_depth": 8,
+  "tiff_note": "Lossless 8-bit RGBA because supplied and generated raster sources are 8-bit.",
+  "sha256": {
+    "RA_RA_Beyond_Reality_Front_UltraClear_V3_50x60cm_600PPI.png": "e06b0ab915a4dd5f6692b2df68d5deb11ef1c59290e9d58d03220d52c049e9b8",
+    "RA_RA_Beyond_Reality_Front_UltraClear_V3_ArtCrop_600PPI.png": "854753a5d3b854a45ae4ff9678770ec7497ffc8d4b55d19530513561beed3251",
+    "RA_RA_Beyond_Reality_Front_UltraClear_V3_50x60cm_600PPI_8bit.tif": "222867253cc0278942af56c222fd8ecb4936d8daeab333b0dfc958c2708521fb",
+    "RA_RA_Beyond_Reality_Front_UltraClear_V3_ArtCrop_600PPI_8bit.tif": "bfbd6772ec5071ccd5c8f09e2d661bbf8ed0238b35e631dfdf7c2c969f85e6d5",
+    "Front_Eclipse_UltraClear_V3_12K.png": "fb8f2f8c356cfb4a0ecb262dae99d0f17f756dc6bb9d773f9114b36697785ca6"
+  }
+}
