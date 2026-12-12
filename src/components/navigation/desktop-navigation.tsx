@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { NavigationDropdown } from "@/components/navigation/navigation-dropdown";
+import { useLocale } from "@/components/i18n/locale-provider.client";
 import { cn, isNavigationHrefCurrent } from "@/lib/utilities";
 import type { NavigationItem } from "@/types/navigation";
 
@@ -13,10 +14,11 @@ interface DesktopNavigationProps {
 
 export function DesktopNavigation({ items }: DesktopNavigationProps) {
   const pathname = usePathname();
+  const { translate } = useLocale();
   const enabledItems = items.filter((item) => item.enabled !== false);
 
   return (
-    <nav aria-label="Primary navigation" className="h-full">
+    <nav aria-label={translate("Primary navigation")} className="h-full">
       <ul role="list" className="m-0 flex h-full list-none items-center gap-1 p-0">
         {enabledItems.map((item) => (
           <li key={item.id} className="flex h-full items-center">
@@ -35,7 +37,7 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
                   isNavigationHrefCurrent(pathname, item.href) && "text-accent",
                 )}
               >
-                {item.label}
+                {translate(item.label)}
               </Link>
             ) : null}
           </li>

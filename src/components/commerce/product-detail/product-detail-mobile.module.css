@@ -442,7 +442,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    font-family: var(--font-display), Georgia, serif;
+    font-family: var(--font-body), system-ui, sans-serif;
     font-size: 1.05rem;
     font-weight: 600;
     letter-spacing: 0.035em;
@@ -523,7 +523,7 @@
   }
 
   .relatedHeading {
-    font-family: var(--font-display), Georgia, serif !important;
+    font-family: var(--font-body), system-ui, sans-serif !important;
     font-size: 1.65rem !important;
     font-weight: 600 !important;
     letter-spacing: 0.05em !important;

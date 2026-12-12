@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { LegalCallout, LegalPageLayout, LegalSection, legalPageStyles } from "@/components/legal/legal-page-layout";
+import { AnalyticsConsentControls } from "@/components/privacy/analytics-consent.client";
+import { getAnalyticsConfiguration } from "@/config/analytics.server";
 import { legalConfig } from "@/config/legal";
 import { createLegalMetadata } from "@/lib/legal/metadata";
 
@@ -18,6 +20,7 @@ const toc = [
 ] as const;
 
 export default function CookieSettingsPage() {
+  const analytics = getAnalyticsConfiguration();
   return (
     <LegalPageLayout
       intro="Diese Seite zeigt den im Quellcode festgestellten Einsatz von Cookies und ähnlichen Technologien. Sie erfindet keine Auswahlmöglichkeiten für Dienste, die derzeit nicht eingebunden sind."
@@ -44,7 +47,12 @@ export default function CookieSettingsPage() {
       </LegalSection>
 
       <LegalSection id="optional" title="Statistik, Marketing und weitere optionale Dienste">
-        <p>Im aktuellen Next.js-Quellcode sind keine Analyse-, Marketing- oder Werbe-Pixel eingebunden. Deshalb zeigen wir hier keine inaktiven „Akzeptieren“- oder „Ablehnen“-Schalter, die tatsächlich nichts steuern würden.</p>
+        {analytics.enabled ? (
+          <p>{analytics.providerName} ist als optionaler Analysedienst konfiguriert. Das zugehörige Skript wird erst geladen, nachdem du zugestimmt hast.</p>
+        ) : (
+          <p>Im aktuellen produktiven Frontend ist kein optionaler Analysedienst konfiguriert.</p>
+        )}
+        <AnalyticsConsentControls />
         <p>Bevor optionale Dienste aktiviert werden, müssen sie inventarisiert, in der <Link href="/privacy">Datenschutzerklärung</Link> beschrieben und technisch an eine echte vorherige Einwilligung sowie deren Widerruf gekoppelt werden. Das gilt getrennt für den eigenen Storefront-Code und für Shopify Checkout, Apps und Pixels.</p>
       </LegalSection>
 

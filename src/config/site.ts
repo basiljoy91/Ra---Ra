@@ -30,33 +30,8 @@ const primaryNavigation = [
   {
     id: "shop",
     label: "Shop",
+    href: "/collections/beyond",
     enabled: true,
-    children: [
-      {
-        id: "beyond-time",
-        label: "Beyond Time",
-        href: "/products/beyond-time",
-        enabled: true,
-      },
-      {
-        id: "beyond-fear",
-        label: "Beyond Fear",
-        href: "/products/beyond-fear",
-        enabled: true,
-      },
-      {
-        id: "beyond-reality",
-        label: "Beyond Reality",
-        href: "/products/beyond-reality",
-        enabled: true,
-      },
-      {
-        id: "beyond-limits",
-        label: "Beyond Limits",
-        href: "/products/beyond-limits",
-        enabled: true,
-      },
-    ],
   },
   { id: "about", label: "About", href: "/about", enabled: true },
   { id: "journal", label: "Journal", href: "/journal", enabled: true },
@@ -110,7 +85,7 @@ export const siteConfig = {
   accountEnabled: false,
   wishlistEnabled: false,
   reviewsEnabled: false,
-  newsletterEnabled: true,
+  newsletterEnabled: false,
   communityEnabled: false,
   header: headerConfig,
   usesPlaceholderContactDetails: false,

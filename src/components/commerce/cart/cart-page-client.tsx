@@ -17,6 +17,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ProductCard } from "@/components/commerce/product-card/product-card";
+import { useLocalizedContent } from "@/components/i18n/locale-provider.client";
 import { Button, buttonStyles } from "@/components/ui/button";
 import {
   getCartAction,
@@ -54,7 +55,8 @@ function quantityWithoutService(cart: Cart, giftVariantId?: string): number {
 }
 
 function CartHero({ quantity }: { quantity: number }) {
-  return (
+  const localize = useLocalizedContent();
+  return localize(
     <section className="relative isolate h-[12rem] overflow-hidden bg-[#171512] text-white sm:h-[14rem] lg:h-[17rem]" aria-labelledby="cart-page-title">
       <Image
         alt="Models wearing black RA & RA BEYOND T-shirts in an urban landscape"
@@ -87,7 +89,8 @@ function CartHero({ quantity }: { quantity: number }) {
 }
 
 function CartSkeleton() {
-  return (
+  const localize = useLocalizedContent();
+  return localize(
     <div className="mx-auto max-w-[96rem] px-5 py-10 sm:px-8 lg:px-12" aria-label="Loading cart" role="status">
       <div className="animate-pulse space-y-6">
         <div className="h-8 w-44 rounded bg-black/10" />
@@ -104,12 +107,13 @@ function CartSkeleton() {
 }
 
 function BenefitStrip() {
+  const localize = useLocalizedContent();
   const benefits = [
     { icon: ShieldCheck, label: "Secure Shopify checkout", href: "/faq" },
     { icon: Truck, label: "Shipping calculated at checkout", href: "/faq" },
     { icon: Ruler, label: "Provisional size guidance", href: "/size-guide" },
   ] as const;
-  return (
+  return localize(
     <div className="grid border-y border-black/15 sm:grid-cols-3">
       {benefits.map(({ icon: Icon, label, href }) => (
         <Link className="flex min-h-20 items-center justify-center gap-3 border-black/15 px-4 text-center text-xs font-semibold uppercase tracking-[0.12em] no-underline sm:border-r sm:last:border-r-0" href={href} key={label}>
@@ -134,13 +138,14 @@ function Recommendations({
   giftWrapService?: GiftWrapService | undefined;
   title?: string | undefined;
 }) {
+  const localize = useLocalizedContent();
   const handles = new Set(cart?.lines.map((line) => line.product.handle) ?? []);
   const visible = products
     .filter((product) => product.handle !== giftWrapService?.productHandle && !handles.has(product.handle))
     .filter((product) => product.variants.some((variant) => variant.available))
     .slice(0, 4);
   if (visible.length === 0) return null;
-  return (
+  return localize(
     <section className="mx-auto w-full max-w-[96rem] px-5 py-12 sm:px-8 lg:px-12 lg:py-16" aria-labelledby="cart-recommendations-title">
       <div className="mb-6 flex items-end justify-between gap-5">
         <div>
@@ -179,7 +184,8 @@ function EmptyCart({
   quickAddAction: ProductCardQuickAddHandler;
   feedback: Feedback;
 }) {
-  return (
+  const localize = useLocalizedContent();
+  return localize(
     <>
       <section className="mx-auto grid min-h-[33rem] max-w-[96rem] bg-[#eee5dd] lg:grid-cols-2" aria-labelledby="cart-page-title">
         <div className="flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-16">
@@ -214,9 +220,10 @@ function CartLineItem({
   pending: boolean;
   onQuantity: (lineId: string, quantity: number) => void;
 }) {
+  const localize = useLocalizedContent();
   const maximum = line.variant.quantityAvailable;
   const atMaximum = maximum !== undefined && line.quantity >= maximum;
-  return (
+  return localize(
     <li className="grid grid-cols-[7.25rem_minmax(0,1fr)] gap-4 border-t border-black/15 py-5 first:border-t-0 sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[10rem_minmax(0,1fr)_9rem_7rem] lg:items-center lg:gap-6" key={line.id}>
       <Link className="relative aspect-[4/5] overflow-hidden bg-[#e8dfd7]" href={`/products/${line.product.handle}`}>
         {line.variant.image ? <Image alt={line.variant.image.alt} className="object-cover" fill sizes="(min-width: 1024px) 160px, (min-width: 640px) 144px, 116px" src={line.variant.image.url} /> : null}
@@ -258,6 +265,7 @@ function GiftOptions({
   onGiftWrap: (enabled: boolean) => void;
   onGiftMessage: (enabled: boolean, message: string) => Promise<boolean>;
 }) {
+  const localize = useLocalizedContent();
   const savedMessage = cart.attributes.find((attribute) => attribute.key === "_ra_gift_message")?.value ?? "";
   const savedEnabled = cart.attributes.some((attribute) => attribute.key === "_ra_is_gift" && attribute.value === "true");
   const wrapped = Boolean(giftWrapService && cart.lines.some((line) => line.variant.id === giftWrapService.variantId));
@@ -265,7 +273,7 @@ function GiftOptions({
   const [message, setMessage] = useState(savedMessage);
   const [dirty, setDirty] = useState(false);
 
-  return (
+  return localize(
     <section className="mt-8 border border-black/15 bg-white/28 p-5 sm:p-7" aria-labelledby="gift-options-title">
       <div className="flex items-center gap-3"><Gift aria-hidden="true" className="size-5" strokeWidth={1.5} /><h2 className="font-serif text-2xl italic" id="gift-options-title">Make it a gift</h2></div>
       <div className="mt-6 space-y-5">
@@ -298,13 +306,14 @@ function GiftOptions({
 }
 
 function FreeShippingProgress({ current, config }: { current: Money; config?: FreeShippingThreshold | undefined }) {
+  const localize = useLocalizedContent();
   if (!config || current.currencyCode !== config.threshold.currencyCode) return null;
   const progress = getMoneyProgress(current, config.threshold);
   const comparison = compareMoney(current, config.threshold);
   if (progress === null || comparison === null) return null;
   const unlocked = comparison >= 0;
   const remaining = unlocked ? null : subtractMoney(config.threshold, current);
-  return (
+  return localize(
     <section className="mt-6 border border-black/15 bg-white/30 p-4" aria-label="Free shipping progress">
       <div className="flex items-center justify-between gap-4 text-xs font-semibold"><span className="flex items-center gap-2"><Truck aria-hidden="true" className="size-4" />{unlocked ? "You’ve unlocked free shipping" : remaining ? `Add ${formatMoney(remaining)} more for free shipping` : "Free shipping progress"}</span><span>{Math.round(progress)}%</span></div>
       <progress aria-label="Progress toward the configured free-shipping threshold" className="mt-3 h-1.5 w-full accent-black" max={100} value={progress}>{progress}%</progress>
@@ -330,11 +339,12 @@ function OrderSummary({
   onDiscount: (code: string, mode: "add" | "remove") => void;
   onCheckout: () => void;
 }) {
+  const localize = useLocalizedContent();
   const [code, setCode] = useState("");
   const eligibleSubtotal = freeShippingThreshold?.basis === "merchandise-excluding-gift-wrap" && giftLine
     ? subtractMoney(cart.subtotal, giftLine.total) ?? cart.subtotal
     : cart.subtotal;
-  return (
+  return localize(
     <aside className="border border-black/15 bg-[#efe7df] p-5 sm:p-7 lg:sticky lg:top-28" aria-labelledby="cart-summary-title">
       <h2 className="font-serif text-3xl italic" id="cart-summary-title">Order summary</h2>
       <dl className="mt-6 space-y-3 border-b border-black/15 pb-5 text-sm">
@@ -363,6 +373,7 @@ function OrderSummary({
 }
 
 export function CartPageClient({ recommendations, quickAddAction, giftWrapService, freeShippingThreshold }: CartPageClientProps) {
+  const localize = useLocalizedContent();
   const [cart, setCart] = useState<Cart | null>(null);
   const cartRef = useRef<Cart | null>(null);
   const [configured, setConfigured] = useState(true);
@@ -452,7 +463,7 @@ export function CartPageClient({ recommendations, quickAddAction, giftWrapServic
   if (loading) return <CartSkeleton />;
   if (!cart || merchandiseLines.length === 0) return <EmptyCart configured={configured} feedback={feedback} quickAddAction={quickAddAction} recommendations={recommendations} />;
 
-  return (
+  return localize(
     <>
       <CartHero quantity={merchandiseQuantity} />
       <div className="mx-auto max-w-[96rem] px-5 py-9 sm:px-8 lg:px-12 lg:py-12">

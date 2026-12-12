@@ -18,17 +18,17 @@ export const footerConfig = {
     },
     {
       id: "service",
-      label: "Service",
+      label: "Support",
       links: [
-        { id: "contact", label: "Kontakt", href: "/contact" },
-        { id: "shipping", label: "Versand & Lieferung", href: "/shipping" },
-        { id: "returns", label: "Widerruf & Rücksendungen", href: "/returns" },
+        { id: "contact", label: "Contact", href: "/contact" },
+        { id: "shipping", label: "Shipping & Delivery", href: "/shipping" },
+        { id: "returns", label: "Returns & Withdrawal", href: "/returns" },
         { id: "faq", label: "FAQ", href: "/faq" },
       ],
     },
     {
       id: "about",
-      label: "Über Ra & Ra",
+      label: "About Ra & Ra",
       links: [
         { id: "story", label: "Our Story", href: "/about" },
         { id: "journal", label: "Journal", href: "/journal" },
@@ -38,13 +38,13 @@ export const footerConfig = {
     },
     {
       id: "legal",
-      label: "Rechtliches",
+      label: "Legal",
       links: [
-        { id: "impressum", label: "Impressum", href: "/impressum" },
-        { id: "privacy", label: "Datenschutzerklärung", href: "/privacy" },
-        { id: "terms", label: "AGB", href: "/terms" },
-        { id: "cookies", label: "Cookie-Einstellungen", href: "/cookie-einstellungen" },
-        { id: "withdrawal", label: "Vertrag widerrufen", href: "/widerruf" },
+        { id: "impressum", label: "Legal notice", href: "/impressum" },
+        { id: "privacy", label: "Privacy policy", href: "/privacy" },
+        { id: "terms", label: "Terms", href: "/terms" },
+        { id: "cookies", label: "Cookie settings", href: "/cookie-einstellungen" },
+        { id: "withdrawal", label: "Declare withdrawal", href: "/widerruf" },
       ],
     },
   ],

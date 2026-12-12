@@ -32,6 +32,8 @@ function MobileLink({
   onClose: () => void;
   quiet?: boolean;
 }) {
+  const { translate } = useLocale();
+
   if (!item.href) {
     return (
       <span
@@ -40,7 +42,7 @@ function MobileLink({
           quiet ? "text-sm" : "text-base",
         )}
       >
-        <span>{item.label}</span>
+        <span>{translate(item.label)}</span>
         {item.badge ? (
           <span className="rounded-full bg-surface-muted px-2 py-1 text-[0.625rem] font-bold tracking-[0.06em] uppercase">
             {item.badge}
@@ -65,7 +67,7 @@ function MobileLink({
         current && "text-accent",
       )}
     >
-      <span>{item.label}</span>
+      <span>{translate(item.label)}</span>
       {item.badge ? (
         <span className="rounded-full bg-surface-muted px-2 py-1 text-[0.625rem] font-bold tracking-[0.06em] text-foreground-muted uppercase">
           {item.badge}
@@ -84,7 +86,7 @@ export function MobileNavigationDrawer({
   market,
 }: MobileNavigationDrawerProps) {
   const pathname = usePathname();
-  const { locale } = useLocale();
+  const { locale, translate } = useLocale();
   const enabledPrimaryItems = primaryNavigation.filter(
     (item) => item.enabled !== false,
   );
@@ -108,7 +110,7 @@ export function MobileNavigationDrawer({
         <BrandLogo compact onClick={onClose} />
         <button
           type="button"
-          aria-label="Close navigation menu"
+          aria-label={translate("Close navigation menu")}
           onClick={onClose}
           data-autofocus
           className="inline-flex size-11 items-center justify-center rounded-full border border-transparent transition-colors duration-[var(--duration-fast)] hover:border-border hover:bg-surface-muted"
@@ -119,10 +121,10 @@ export function MobileNavigationDrawer({
 
       <div className="flex flex-1 flex-col px-[var(--page-gutter)] py-7">
         <h2 id="mobile-navigation-title" className="sr-only">
-          Site navigation
+          {translate("Site navigation")}
         </h2>
 
-        <nav aria-label="Mobile primary navigation">
+        <nav aria-label={translate("Mobile primary navigation")}>
           <ul role="list" className="m-0 list-none p-0">
             {enabledPrimaryItems.map((item) => {
               const enabledChildren = item.children?.filter(
@@ -133,7 +135,7 @@ export function MobileNavigationDrawer({
                 return (
                   <li key={item.id} className="border-b border-border py-5 first:pt-0">
                     <p className="type-label mb-2 text-foreground-muted">
-                      {item.label}
+                      {translate(item.label)}
                     </p>
                     <ul role="list" className="m-0 list-none p-0">
                       {enabledChildren.map((child) => (
@@ -164,8 +166,8 @@ export function MobileNavigationDrawer({
         </nav>
 
         {enabledSecondaryLinks.length ? (
-          <nav aria-label="Customer support" className="mt-8">
-            <p className="type-label mb-2 text-foreground-muted">Support</p>
+          <nav aria-label={translate("Customer support")} className="mt-8">
+            <p className="type-label mb-2 text-foreground-muted">{translate("Support")}</p>
             <ul role="list" className="m-0 grid list-none grid-cols-2 gap-x-5 p-0">
               {enabledSecondaryLinks.map((item) => (
                 <li key={item.id}>
@@ -182,8 +184,8 @@ export function MobileNavigationDrawer({
         ) : null}
 
         {configuredSocialLinks.length ? (
-          <nav aria-label="Social media" className="mt-8">
-            <p className="type-label mb-2 text-foreground-muted">Follow</p>
+          <nav aria-label={translate("Social media")} className="mt-8">
+            <p className="type-label mb-2 text-foreground-muted">{translate("Follow")}</p>
             <ul role="list" className="m-0 flex list-none flex-wrap gap-5 p-0">
               {configuredSocialLinks.map(([label, href]) => (
                 <li key={label}>

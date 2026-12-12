@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/layout/container";
+import { LocalizedContent } from "@/components/i18n/locale-provider.client";
 import { legalConfig } from "@/config/legal";
 import { LegalLanguageNotice } from "@/components/legal/legal-language-notice.client";
 
@@ -20,7 +21,8 @@ type LegalPageLayoutProps = {
 
 export function LegalPageLayout({ title, intro, toc, children }: LegalPageLayoutProps) {
   return (
-    <article className={styles.page} data-brand-page data-legal-page>
+    <LocalizedContent>
+      <article className={styles.page} data-brand-page data-legal-page>
       <header className={styles.header}>
         <Container className={styles.headerInner}>
           <p className={styles.eyebrow}>Ra &amp; Ra / Rechtliches &amp; Service</p>
@@ -50,7 +52,8 @@ export function LegalPageLayout({ title, intro, toc, children }: LegalPageLayout
           {children}
         </div>
       </Container>
-    </article>
+      </article>
+    </LocalizedContent>
   );
 }
 

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 
 import { CartPageClient } from "@/components/commerce/cart/cart-page-client";
 import { NewsletterSection } from "@/components/forms/newsletter/newsletter-section";
+import { LocalizedContent } from "@/components/i18n/locale-provider.client";
 import { getCartServiceConfiguration, getFreeShippingThreshold } from "@/config/cart.server";
 import { editorialHomepage } from "@/config/editorial-homepage";
+import { getNewsletterConfiguration } from "@/config/newsletter.server";
 import { commerceQuickAdd } from "@/features/cart/commerce-cart";
-import { submitDevelopmentNewsletter } from "@/features/newsletter/development-newsletter-signup";
+import { submitNewsletterSignup } from "@/features/newsletter/newsletter-signup";
 import { getProductByHandle, getProducts } from "@/lib/commerce/shopify/provider";
 import { getCommerceRequestContext } from "@/lib/commerce/shopify/request-context";
 import type { GiftWrapService } from "@/types/cart";
@@ -41,9 +43,11 @@ export default async function CartPage() {
           available: giftVariant.available,
         }
       : undefined;
+  const newsletterEnabled = getNewsletterConfiguration().enabled;
 
   return (
-    <div data-cart-page className="bg-[#f6f0ea] text-[#181512]">
+    <LocalizedContent>
+      <div data-cart-page className="bg-[#f6f0ea] text-[#181512]">
       <CartPageClient
         freeShippingThreshold={getFreeShippingThreshold(context.countryCode)}
         giftWrapService={giftWrapService}
@@ -52,11 +56,14 @@ export default async function CartPage() {
           (product) => product.handle !== services.giftWrapProductHandle,
         )}
       />
-      <NewsletterSection
-        action={submitDevelopmentNewsletter}
-        config={editorialHomepage.newsletter}
-      />
-    </div>
+      {newsletterEnabled ? (
+        <NewsletterSection
+          action={submitNewsletterSignup}
+          config={editorialHomepage.newsletter}
+        />
+      ) : null}
+      </div>
+    </LocalizedContent>
   );
 }
 

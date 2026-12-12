@@ -108,7 +108,7 @@ body:has(.root[data-fullscreen="true"]) {
 }
 
 .wordmark {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-body), system-ui, sans-serif;
   font-size: clamp(0.68rem, calc(var(--beyond-loader-width) / 19), 1rem);
   font-weight: 500;
   letter-spacing: 0.32em;

@@ -1,232 +1,129 @@
-import { ArrowRight, Cloud, Layers3, Ruler, Shirt } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { NewsletterForm } from "@/components/forms/newsletter/newsletter-form";
-import { FavoriteButton } from "@/components/homepage/favorite-button.client";
 import { CampaignVideoHero } from "@/components/homepage/campaign-video-hero.client";
-import {
-  MobileEditorialStorefront,
-  MobileHomepageShortcuts,
-} from "@/components/homepage/mobile-editorial-storefront";
+import { HomepageNewsletter } from "@/components/homepage/homepage-newsletter";
+import { MovingManifesto } from "@/components/homepage/moving-manifesto.client";
+import { RevealOnScroll } from "@/components/homepage/reveal-on-scroll.client";
+import { LocalizedContent } from "@/components/i18n/locale-provider.client";
+import { AnimatedEclipseText } from "@/components/ui/animated-eclipse-text";
 import styles from "@/components/homepage/homepage.module.css";
-import { beyondCollectionHero, beyondDesigns } from "@/data/beyond-collection";
 import { editorialHomepage } from "@/config/editorial-homepage";
-import type { Product } from "@/lib/commerce";
-import { formatMoney } from "@/lib/utilities";
-import type { NewsletterFormAction } from "@/types/newsletter";
+import { siteConfig } from "@/config/site";
+import { beyondDesigns } from "@/data/beyond-collection";
+import { submitNewsletterSignup } from "@/features/newsletter/newsletter-signup";
 
-const benefits = [
-  { value: "100%", label: "Supima cotton", Icon: Cloud },
-  { value: "280", label: "GSM fabric weight", Icon: Ruler },
-  { value: "One", label: "Boxy oversized unisex fit", Icon: Shirt },
-  { value: "Four", label: "Connected stories", Icon: Layers3 },
+const atmosphere = [
+  { src: "/products/beyond-time/back-artwork-detail.png", alt: "Lunar artwork detail from Beyond Time" },
+  { src: "/products/beyond-fear/front-artwork-detail.png", alt: "Fine line artwork detail from Beyond Fear" },
+  { src: "/products/beyond-reality/front-artwork-detail.png", alt: "Eclipse artwork detail from Beyond Reality" },
+  { src: "/products/beyond-limits/artwork-detail.png", alt: "Boundary artwork detail from Beyond Limits" },
 ] as const;
 
-function ProductRail({ products }: { products: readonly Product[] }) {
+const journalNotes = [
+  { title: "Beyond routine", number: "Field note 01", href: "/journal/beyond-time", image: "/campaign/beyond-v2/desktop/beyond-time.png" },
+  { title: "Beyond places", number: "Field note 02", href: "/journal/beyond-reality", image: "/campaign/beyond-v2/desktop/beyond-reality.png" },
+  { title: "Beyond perspective", number: "Field note 03", href: "/journal/beyond-limits", image: "/campaign/beyond-v2/desktop/beyond-limits.png" },
+] as const;
+
+export function EditorialStorefront() {
   return (
-    <section className={styles.productRailSection} aria-labelledby="beyond-products">
-      <div className={styles.sectionHeadingRow}>
-        <h2 id="beyond-products">The four designs</h2>
-        <Link href="/about">
-          Read the philosophy <ArrowRight aria-hidden="true" size={14} />
-        </Link>
-      </div>
-      <div className={styles.productRail}>
-        {products.slice(0, 4).map((product) => {
-          const image = product.images[0];
+    <LocalizedContent>
+      <div className={styles.bluePage} data-editorial-homepage>
+        <CampaignVideoHero />
 
-          return (
-            <article className={styles.productTile} key={product.id}>
-              <Link className={styles.productMedia} href={`/products/${product.handle}`}>
-                {image ? (
-                  <Image
-                    alt={image.alt}
-                    className={styles.productImage}
-                    fill
-                    sizes="(min-width: 900px) 24vw, 58vw"
-                    src={image.url}
-                  />
-                ) : null}
-              </Link>
-              <FavoriteButton productName={product.title} />
-              <Link className={styles.productMeta} href={`/products/${product.handle}`}>
-                <span>{product.title}</span>
-                <span className={styles.priceHolder}>
-                  {product.priceIsPlaceholder ? "Price pending" : formatMoney(product.price)}
-                </span>
-              </Link>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-export function EditorialStorefront({
-  newsletterAction,
-  products,
-}: {
-  newsletterAction: NewsletterFormAction;
-  products: readonly Product[];
-}) {
-  return (
-    <div className={styles.page} data-editorial-homepage>
-      <div className={styles.mobileExperience}>
-        <MobileHomepageShortcuts />
-      </div>
-
-      <CampaignVideoHero />
-
-      <div className={styles.mobileExperience}>
-        <MobileEditorialStorefront
-          newsletterAction={newsletterAction}
-          products={products}
-        />
-      </div>
-
-      <div className={styles.desktopExperience}>
-        <section className={styles.storyStrip} aria-label="BEYOND stories">
-          {beyondDesigns.map((story) => (
-            <article className={styles.storyCard} key={story.handle}>
-              <div className={styles.storyImageWrap}>
-                <Image
-                  alt={story.images[2]?.alt ?? story.title}
-                  className={styles.storyImage}
-                  fill
-                  sizes="(min-width: 900px) 12vw, 28vw"
-                  src={story.images[2]?.url ?? story.images[0]!.url}
-                />
+        <RevealOnScroll>
+          <section className={styles.atmosphere} aria-label="Details from the BEYOND collection">
+            {atmosphere.map((item, index) => (
+              <div className={styles.atmosphereFrame} key={item.src}>
+                <Image alt={item.alt} className={styles.atmosphereImage} fill sizes="(max-width: 48rem) 50vw, 25vw" src={item.src} />
+                <span aria-hidden="true">0{index + 1}</span>
               </div>
+            ))}
+          </section>
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <section className={styles.chapterSection} id="beyond-collection" aria-labelledby="chapters-title">
+            <div className={styles.sectionIntro}>
               <div>
-                <h2>{story.title}</h2>
-                <p>{story.corePhilosophy}</p>
-                <Link href={`/products/${story.handle}`}>
-                  Explore <ArrowRight aria-hidden="true" size={14} />
-                </Link>
+                <p className={styles.blueEyebrow}>Collection 01 / four perspectives</p>
+                <h2 id="chapters-title">The things we carry.</h2>
               </div>
-            </article>
-          ))}
-        </section>
+              <p>
+                Time, Fear, Reality and Limits—four human experiences translated
+                into a quiet visual language. The artwork is intentional. The
+                interpretation is yours.
+              </p>
+            </div>
 
-        <section className={styles.collectionIntro} aria-labelledby="intro-title">
-          <div className={styles.collectionIntroCopy}>
-            <p className={styles.eyebrow}>RA &amp; RA / COLLECTION 01</p>
-            <h2 id="intro-title">THE THINGS<br />WE CARRY.</h2>
-            <span aria-hidden="true" />
-            <p>
-              Not everything that shapes us can be seen. BEYOND translates
-              Time, Fear, Reality and Limits into a visual language of lines,
-              forms, light and space.
-            </p>
-            <Link className={styles.darkButton} href="/about">
-              Read the collection philosophy
-            </Link>
-          </div>
-          <div className={styles.collectionIntroImage}>
-            <Image
-              alt={beyondCollectionHero.desktop.alt}
-              fill
-              sizes="(min-width: 900px) 66vw, 100vw"
-              src={beyondCollectionHero.desktop.url}
-            />
-          </div>
-        </section>
-
-        <ul className={styles.benefitStrip} role="list" aria-label="BEYOND garment specification">
-          {benefits.map(({ value, label, Icon }) => (
-            <li key={label}>
-              <Icon aria-hidden="true" size={25} strokeWidth={1.2} />
-              <span><strong>{value}</strong>{label}</span>
-            </li>
-          ))}
-        </ul>
-
-        <ProductRail products={products} />
-
-        <section className={styles.qualityMosaic} aria-labelledby="quality-title">
-          <div className={styles.qualityCopy}>
-            <p className={styles.eyebrow}>The shared garment</p>
-            <h2 id="quality-title">One form.<br />Four meanings.</h2>
-            <span aria-hidden="true" />
-            <p>
-              Solid deep black. 280 GSM Supima cotton in a double-jersey knit.
-              A boxy oversized unisex shape with dropped shoulders, wide
-              straight sleeves and a dense, smooth, matte surface.
-            </p>
-          </div>
-          <div className={styles.qualityImage}>
-            <Image alt={beyondDesigns[0]!.images[10]!.alt} fill sizes="33vw" src={beyondDesigns[0]!.images[10]!.url} />
-          </div>
-          <div className={styles.qualityImage}>
-            <Image alt={beyondDesigns[3]!.images[8]!.alt} fill sizes="34vw" src={beyondDesigns[3]!.images[8]!.url} />
-          </div>
-        </section>
-
-        <section className={styles.fieldNotes} aria-labelledby="field-notes-title">
-          <div className={styles.fieldNotesHeading}>
-            <p className={styles.eyebrow}>The four stories</p>
-            <h2 id="field-notes-title">What do you carry?</h2>
-            <p>The artwork is intentional. The interpretation is personal.</p>
-          </div>
-          <div className={styles.fieldNotesGrid}>
-            {beyondDesigns.map((story) => (
-              <article key={story.handle}>
-                <p>{story.number} / 04</p>
-                <h3>{story.collectionStoryHeading}</h3>
-                <p>{story.shortDescription}</p>
-                <Link href={`/journal/${story.handle}`}>
-                  Read the story <ArrowRight aria-hidden="true" size={14} />
+            <div className={styles.chapterGrid}>
+              {beyondDesigns.map((story) => (
+                <Link className={styles.chapterCard} href={`/journal/${story.handle}`} key={story.handle}>
+                  <Image alt={story.images[2]!.alt} className={styles.chapterImage} fill sizes="(max-width: 48rem) 85vw, (max-width: 64rem) 50vw, 25vw" src={story.images[2]!.url} />
+                  <span className={styles.chapterShade} aria-hidden="true" />
+                  <span className={styles.chapterNumber}>{story.number}</span>
+                  <span className={styles.chapterCopy}>
+                    <strong><AnimatedEclipseText text={story.title} /></strong>
+                    <small>{story.corePhilosophy}</small>
+                  </span>
+                  <ArrowRight className={styles.chapterArrow} aria-hidden="true" size={20} />
                 </Link>
-              </article>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
 
-        <section className={styles.meaningBanner} aria-labelledby="meaning-title">
-          <Image
-            alt={beyondDesigns[2]!.hero.desktop.alt}
-            fill
-            sizes="100vw"
-            src={beyondDesigns[2]!.hero.desktop.url}
-          />
-          <div className={styles.meaningShade} />
-          <div className={styles.meaningCopy}>
-            <h2 id="meaning-title">We create the design.<br />You give it meaning.</h2>
-            <p>You do not have to explain what it means to you—or see it the way we do.</p>
-            <Link className={styles.lightButton} href="/about">
-              About BEYOND <ArrowRight aria-hidden="true" size={14} />
-            </Link>
-          </div>
-        </section>
+            <div className={styles.collectionAction}>
+              <Link className={styles.blueOutlineButton} href="/collections/beyond">
+                Explore the collection <ArrowRight aria-hidden="true" size={15} />
+              </Link>
+            </div>
+          </section>
+        </RevealOnScroll>
 
-        <section className={styles.worldSection} aria-labelledby="world-title">
-          <div className={styles.worldHeading}>
-            <h2 id="world-title">A closer look</h2>
-            <p>Four designs, one deep-black garment, photographed from front, back and detail views.</p>
-          </div>
-          <div className={styles.worldGrid}>
-            {beyondDesigns.map((design) => (
-              <div className={styles.worldImage} key={design.handle}>
-                <Image alt={design.images[2]!.alt} fill sizes="25vw" src={design.images[2]!.url} />
+        <RevealOnScroll>
+          <MovingManifesto />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <section className={styles.journalSection} aria-labelledby="journal-title">
+            <div className={styles.journalHeading}>
+              <div>
+                <p className={styles.blueEyebrow}>Notes on what stays with us</p>
+                <h2 id="journal-title">Journal</h2>
               </div>
-            ))}
-          </div>
-        </section>
+              <Link href="/journal">View all <ArrowRight aria-hidden="true" size={15} /></Link>
+            </div>
+            <div className={styles.journalGrid}>
+              {journalNotes.map((note) => (
+                <Link className={styles.journalCard} href={note.href} key={note.href}>
+                  <span className={styles.journalImageWrap}>
+                    <Image alt="" className={styles.journalImage} fill sizes="(max-width: 48rem) 88vw, 33vw" src={note.image} />
+                  </span>
+                  <span className={styles.journalMeta}>{note.number}</span>
+                  <strong><AnimatedEclipseText text={note.title} /></strong>
+                  <ArrowRight aria-hidden="true" size={17} />
+                </Link>
+              ))}
+            </div>
+          </section>
+        </RevealOnScroll>
 
-        <section className={styles.newsletter} aria-labelledby="newsletter-title">
-          <h2 id="newsletter-title">Letters from the studio</h2>
-          <p>Collection stories and release updates—sent only when there is something worth sharing.</p>
-          <div className={styles.newsletterForm}>
-            <NewsletterForm
-              action={newsletterAction}
-              config={editorialHomepage.newsletter}
-              variant="editorial"
-            />
-          </div>
-        </section>
+        {siteConfig.newsletterEnabled ? (
+          <HomepageNewsletter action={submitNewsletterSignup} config={editorialHomepage.newsletter} />
+        ) : (
+          <section className={styles.newsletterUnavailable} aria-labelledby="studio-letters-title">
+            <div>
+              <p className={styles.lightEyebrow}>Letters from the studio</p>
+              <h2 id="studio-letters-title"><AnimatedEclipseText text="Stay beyond." /></h2>
+            </div>
+            <p>Collection stories, studio notes, and the ideas behind what we make.</p>
+            <Link className={styles.creamButton} href="/journal">
+              Read the journal <ArrowRight aria-hidden="true" size={15} />
+            </Link>
+          </section>
+        )}
       </div>
-    </div>
+    </LocalizedContent>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { LegalCallout, LegalPageLayout, LegalSection, legalPageStyles } from "@/components/legal/legal-page-layout";
+import { getAnalyticsConfiguration } from "@/config/analytics.server";
 import { legalConfig } from "@/config/legal";
 import { createLegalMetadata } from "@/lib/legal/metadata";
 
@@ -24,6 +25,7 @@ const toc = [
 
 export default function PrivacyPage() {
   const trader = legalConfig.trader;
+  const analytics = getAnalyticsConfiguration();
   return (
     <LegalPageLayout
       intro="Diese Datenschutzerklärung beschreibt die im Repository nachweisbaren Verarbeitungen und kennzeichnet alles, was erst nach Prüfung der produktiven Hosting- und Shopify-Konfiguration ergänzt werden kann."
@@ -76,7 +78,11 @@ export default function PrivacyPage() {
 
       <LegalSection id="cookies" title="6. Cookies und ähnliche Technologien">
         <p>Im Repository wurden die notwendigen HTTP-only Cookies <code>ra_shopify_cart</code> (Warenkorb; 30 Tage) und <code>ra_storefront_country</code> (ausgewähltes Lieferland; 1 Jahr) festgestellt. Sie unterstützen ausdrücklich angeforderte Shop-Funktionen.</p>
-        <p>Im Next.js-Quellcode wurden keine Analyse-, Marketing- oder Werbe-Pixel gefunden. Das ist noch kein Nachweis dafür, dass im produktiven Shopify-Checkout oder über Shopify Apps keine weiteren Technologien aktiv sind.</p>
+        {analytics.enabled ? (
+          <p>{analytics.providerName} kann zur Reichweitenmessung geladen werden. Das Skript wird ausschließlich nach ausdrücklicher Einwilligung aktiviert; die Einwilligung kann jederzeit in den Cookie-Einstellungen für die Zukunft widerrufen werden. Anbieter, Vertragsunterlagen, Datenumfang, Speicherdauer und mögliche Drittlandübermittlungen müssen vor produktiver Aktivierung abschließend dokumentiert und rechtlich geprüft werden.</p>
+        ) : (
+          <p>Im Next.js-Frontend ist derzeit kein optionaler Analysedienst konfiguriert. Das ist noch kein Nachweis dafür, dass im produktiven Shopify-Checkout oder über Shopify Apps keine weiteren Technologien aktiv sind.</p>
+        )}
         <p>Der jeweils dokumentierte Status und spätere echte Wahlmöglichkeiten sind unter <Link href="/cookie-einstellungen">Cookie-Einstellungen</Link> erreichbar. Nicht notwendige Technologien dürfen erst nach erforderlicher Einwilligung geladen werden.</p>
       </LegalSection>
 

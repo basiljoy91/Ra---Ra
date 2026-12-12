@@ -9,14 +9,16 @@ import { JournalIndexHero } from "@/components/editorial/journal-index-hero";
 import { JournalIndexStructuredData } from "@/components/editorial/journal-index-structured-data";
 import { JournalNewsletter } from "@/components/editorial/journal-newsletter";
 import { JournalSearch } from "@/components/editorial/journal-search";
+import { LocalizedContent } from "@/components/i18n/locale-provider.client";
 import { Container } from "@/components/layout/container";
+import { getNewsletterConfiguration } from "@/config/newsletter.server";
 import { siteConfig } from "@/config/site";
 import {
   journalArticles,
   journalIndexHero,
   journalNewsletter,
 } from "@/data/development/editorial-content";
-import { submitDevelopmentNewsletter } from "@/features/newsletter/development-newsletter-signup";
+import { submitNewsletterSignup } from "@/features/newsletter/newsletter-signup";
 import {
   filterJournalArticles,
   getJournalCategories,
@@ -73,12 +75,14 @@ export default async function JournalIndexPage({
     : [];
   const secondary = remaining.slice(0, 2);
   const latest = remaining.slice(2);
+  const newsletterEnabled = getNewsletterConfiguration().enabled;
 
   return (
-    <div
-      className="bg-[#f4eee7] text-[#171513] [--accent:#171513] [--background:#f4eee7] [--border:#cfc6bb] [--button:#171513] [--button-foreground:#fff] [--foreground:#171513] [--foreground-muted:#686057] [--surface-muted:#e8dfd5] [--surface:#faf7f2] [color-scheme:light]"
-      data-journal-index
-    >
+    <LocalizedContent>
+      <div
+        className="bg-[#f4eee7] text-[#171513] [--accent:#171513] [--background:#f4eee7] [--border:#cfc6bb] [--button:#171513] [--button-foreground:#fff] [--foreground:#171513] [--foreground-muted:#686057] [--surface-muted:#e8dfd5] [--surface:#faf7f2] [color-scheme:light]"
+        data-journal-index
+      >
       <JournalIndexStructuredData articles={journalArticles} />
       <JournalIndexHero config={journalIndexHero} />
       <JournalCategoryNavigation
@@ -130,12 +134,13 @@ export default async function JournalIndexPage({
       </div>
 
       <JournalCampaignBanner />
-      {siteConfig.newsletterEnabled ? (
+      {newsletterEnabled ? (
         <JournalNewsletter
-          action={submitDevelopmentNewsletter}
+          action={submitNewsletterSignup}
           config={journalNewsletter}
         />
       ) : null}
-    </div>
+      </div>
+    </LocalizedContent>
   );
 }

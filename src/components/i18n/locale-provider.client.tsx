@@ -1,14 +1,19 @@
 "use client";
 
 import {
+  Children,
+  cloneElement,
   createContext,
+  isValidElement,
   useCallback,
   useContext,
   useEffect,
   useMemo,
   useState,
+  type ReactElement,
   type ReactNode,
 } from "react";
+import { useRouter } from "next/navigation";
 
 import { LanguageChoiceDialog } from "@/components/i18n/language-choice-dialog";
 import {
@@ -22,69 +27,89 @@ import { translateCustomerText } from "@/i18n/catalog";
 type LocaleContextValue = {
   locale: AppLocale;
   setLocale: (locale: AppLocale) => void;
+  translate: (value: string) => string;
 };
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
-const TRANSLATABLE_ATTRIBUTES = [
+const TRANSLATABLE_PROPS = new Set([
   "alt",
+  "answer",
   "aria-description",
   "aria-label",
+  "caption",
+  "category",
+  "consentText",
+  "content",
+  "description",
+  "emailLabel",
+  "emailPlaceholder",
+  "error",
+  "eyebrow",
+  "heading",
+  "intro",
+  "label",
+  "lead",
+  "message",
+  "pendingLabel",
   "placeholder",
+  "privacyLabel",
+  "question",
+  "quote",
+  "shortDescription",
+  "submitLabel",
+  "subtitle",
+  "text",
   "title",
-] as const;
+]);
 
-const TRANSLATABLE_META_SELECTORS = [
-  'meta[name="description"]',
-  'meta[property="og:title"]',
-  'meta[property="og:description"]',
-  'meta[name="twitter:title"]',
-  'meta[name="twitter:description"]',
-] as const;
+const NON_TRANSLATED_ELEMENTS = new Set(["code", "noscript", "pre", "script", "style"]);
 
-function translateElement(root: ParentNode, locale: AppLocale) {
-  const ownerDocument = root instanceof Document ? root : root.ownerDocument;
-  if (!ownerDocument) return;
+type LocalizableElementProps = Record<string, unknown> & { children?: ReactNode };
 
-  const walker = ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  let textNode = walker.nextNode();
+export function localizeReactNode(node: ReactNode, locale: AppLocale): ReactNode {
+  if (typeof node === "string") return translateCustomerText(node, locale);
 
-  while (textNode) {
-    const parent = textNode.parentElement;
-    if (
-      parent &&
-      !parent.closest("script, style, noscript, code, pre, [data-no-translate]")
-    ) {
-      const current = textNode.nodeValue ?? "";
-      const translated = translateCustomerText(current, locale);
-      if (translated !== current) textNode.nodeValue = translated;
+  if (!isValidElement<LocalizableElementProps>(node)) {
+    if (Array.isArray(node)) {
+      return Children.map(node, (child) => localizeReactNode(child, locale));
     }
-    textNode = walker.nextNode();
+    return node;
   }
 
-  const elements = root instanceof Element
-    ? [root, ...root.querySelectorAll<HTMLElement>("*")]
-    : [...root.querySelectorAll<HTMLElement>("*")];
+  const element = node as ReactElement<LocalizableElementProps>;
+  const props = element.props;
+  if (props["data-no-translate"] !== undefined) return element;
+  if (typeof element.type === "string" && NON_TRANSLATED_ELEMENTS.has(element.type)) {
+    return element;
+  }
 
-  for (const element of elements) {
-    if (element.closest("[data-no-translate]")) continue;
-    for (const attribute of TRANSLATABLE_ATTRIBUTES) {
-      const current = element.getAttribute(attribute);
-      if (!current) continue;
-      const translated = translateCustomerText(current, locale);
-      if (translated !== current) element.setAttribute(attribute, translated);
+  const localizedProps: LocalizableElementProps = {};
+  let changed = false;
+
+  if (props.children !== undefined) {
+    const children = localizeReactNode(props.children, locale);
+    if (children !== props.children) {
+      localizedProps.children = children;
+      changed = true;
     }
   }
 
-  if (root instanceof Document) {
-    for (const selector of TRANSLATABLE_META_SELECTORS) {
-      const meta = root.querySelector<HTMLMetaElement>(selector);
-      const current = meta?.content;
-      if (!meta || !current) continue;
-      const translated = translateCustomerText(current, locale);
-      if (translated !== current) meta.content = translated;
+  for (const [name, value] of Object.entries(props)) {
+    if (!TRANSLATABLE_PROPS.has(name) || typeof value !== "string") continue;
+    const translated = translateCustomerText(value, locale);
+    if (translated !== value) {
+      localizedProps[name] = translated;
+      changed = true;
     }
   }
+
+  return changed ? cloneElement(element, localizedProps) : element;
+}
+
+export function LocalizedContent({ children }: { children: ReactNode }) {
+  const { locale } = useLocale();
+  return localizeReactNode(children, locale);
 }
 
 export function LocaleProvider({
@@ -96,6 +121,7 @@ export function LocaleProvider({
   initialLocale: AppLocale;
   hasStoredPreference: boolean;
 }) {
+  const router = useRouter();
   const [locale, setLocaleState] = useState<AppLocale>(initialLocale);
   const [preferenceResolved, setPreferenceResolved] = useState(hasStoredPreference);
 
@@ -104,7 +130,8 @@ export function LocaleProvider({
     setPreferenceResolved(true);
     document.cookie = `${localeCookieName}=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
     window.localStorage.setItem(localeStorageKey, nextLocale);
-  }, []);
+    router.refresh();
+  }, [router]);
 
   useEffect(() => {
     if (hasStoredPreference) return;
@@ -116,45 +143,33 @@ export function LocaleProvider({
     const frame = window.requestAnimationFrame(() => {
       setLocaleState(storedLocale);
       setPreferenceResolved(true);
+      router.refresh();
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [hasStoredPreference]);
+  }, [hasStoredPreference, router]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dataset.locale = locale;
-    translateElement(document, locale);
     document.title = document.title
       .split(" · ")
       .map((part) => translateCustomerText(part, locale))
       .join(" · ");
-
-    const observer = new MutationObserver((mutations) => {
-      for (const mutation of mutations) {
-        if (mutation.type === "characterData" && mutation.target.parentNode) {
-          translateElement(mutation.target.parentNode, locale);
-          continue;
-        }
-        for (const node of mutation.addedNodes) {
-          if (node instanceof Element || node instanceof DocumentFragment) {
-            translateElement(node, locale);
-          } else if (node.parentNode) {
-            translateElement(node.parentNode, locale);
-          }
-        }
-      }
-    });
-
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-    return () => observer.disconnect();
   }, [locale]);
 
-  const value = useMemo(() => ({ locale, setLocale }), [locale, setLocale]);
+  const translate = useCallback(
+    (value: string) => translateCustomerText(value, locale),
+    [locale],
+  );
+  const value = useMemo(
+    () => ({ locale, setLocale, translate }),
+    [locale, setLocale, translate],
+  );
 
   return (
     <LocaleContext.Provider value={value}>
-      {children}
+      <LocalizedContent>{children}</LocalizedContent>
       <LanguageChoiceDialog
         onChoose={setLocale}
         open={!preferenceResolved}
@@ -167,4 +182,12 @@ export function useLocale(): LocaleContextValue {
   const value = useContext(LocaleContext);
   if (!value) throw new Error("useLocale must be used inside LocaleProvider.");
   return value;
+}
+
+export function useLocalizedContent(): (node: ReactNode) => ReactNode {
+  const { locale } = useLocale();
+  return useCallback(
+    (node: ReactNode) => localizeReactNode(node, locale),
+    [locale],
+  );
 }

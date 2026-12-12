@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Heart } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { ProductPrice } from "@/components/commerce/product-card/product-price";
 import styles from "@/components/commerce/product-detail/product-detail-mobile.module.css";
@@ -55,7 +55,7 @@ export function RelatedProducts({ products }: RelatedProductsProps) {
                       />
                     ) : null}
                   </Link>
-                  <div className={`grid grid-cols-[minmax(0,1fr)_2.75rem] gap-2 p-3 ${styles.relatedMeta}`}>
+                  <div className={`p-3 ${styles.relatedMeta}`}>
                     <div className="min-w-0">
                       <h3 className="truncate text-sm font-medium">
                         <Link className="no-underline" href={`/products/${product.handle}`}>
@@ -70,9 +70,6 @@ export function RelatedProducts({ products }: RelatedProductsProps) {
                         />
                       </div>
                     </div>
-                    <button aria-label={`Save ${product.title}`} className="grid size-11 place-items-center rounded-full" type="button">
-                      <Heart aria-hidden="true" className="size-4" strokeWidth={1.7} />
-                    </button>
                   </div>
                 </article>
               </li>

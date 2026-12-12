@@ -1,6 +1,7 @@
 import { Menu } from "lucide-react";
 import Link from "next/link";
 
+import { useLocale } from "@/components/i18n/locale-provider.client";
 import { Container } from "@/components/layout/container";
 import { BrandLogo } from "@/components/navigation/brand-logo";
 import { HeaderActions } from "@/components/navigation/header-actions";
@@ -30,11 +31,13 @@ export function MobileHeader({
   onCart,
   onAccount,
 }: MobileHeaderProps) {
+  const { translate } = useLocale();
+
   return (
     <Container className="grid h-[var(--header-height-mobile)] grid-cols-[1fr_auto_1fr] items-center gap-1 max-[47.999rem]:px-3 min-[64rem]:hidden">
       <button
         type="button"
-        aria-label="Open navigation menu"
+        aria-label={translate("Open navigation menu")}
         aria-haspopup="dialog"
         aria-expanded={menuOpen}
         aria-controls="mobile-navigation-drawer"
@@ -47,7 +50,7 @@ export function MobileHeader({
       <Link
         className="hidden justify-self-center font-serif text-[1.9rem] font-bold leading-none tracking-[-0.045em] no-underline max-[47.999rem]:block"
         href="/"
-        aria-label="Ra & Ra home"
+        aria-label={translate("Ra & Ra home")}
       >
         Ra &amp; Ra
       </Link>

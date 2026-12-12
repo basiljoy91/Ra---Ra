@@ -4,6 +4,7 @@ import { House, Search, ShoppingBag, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { useLocale } from "@/components/i18n/locale-provider.client";
 import { cn } from "@/lib/utilities";
 
 export function MobileBottomNavigation({
@@ -16,26 +17,29 @@ export function MobileBottomNavigation({
   onCart: () => void;
 }) {
   const pathname = usePathname();
+  const { translate } = useLocale();
+  const shopActive =
+    pathname.startsWith("/collections") || pathname.startsWith("/products");
   const itemClass =
     "relative flex min-h-14 min-w-0 flex-1 items-center justify-center gap-0.5 px-1 pt-1 pb-0.5 text-[0.625rem] font-semibold no-underline transition-colors";
 
   return (
     <nav
-      aria-label="Mobile quick navigation"
-      className="fixed inset-x-0 bottom-0 z-[30] hidden min-h-[var(--mobile-bottom-nav-height)] items-stretch border-t border-[#cfc5bc] bg-[#f7f0e9]/97 px-1 pb-[env(safe-area-inset-bottom)] text-[#111] shadow-[0_-0.5rem_1.5rem_rgb(32_24_19_/_0.06)] backdrop-blur-md max-[47.999rem]:flex"
+      aria-label={translate("Homepage shortcuts")}
+      className="fixed inset-x-0 bottom-0 z-[30] hidden min-h-[var(--mobile-bottom-nav-height)] items-stretch border-t border-[#c7c0b7] bg-[#f2eee7]/97 px-1 pb-[env(safe-area-inset-bottom)] text-[#171715] shadow-[0_-0.5rem_1.5rem_rgb(23_23_21_/_0.08)] backdrop-blur-md max-[47.999rem]:flex"
     >
       <Link aria-current={pathname === "/" ? "page" : undefined} className={cn(itemClass, pathname === "/" && "font-bold")} href="/">
-        <span className="flex flex-col items-center gap-0.5"><House aria-hidden="true" fill={pathname === "/" ? "currentColor" : "none"} size={20} strokeWidth={1.6} />Home</span>
+        <span className="flex flex-col items-center gap-0.5"><House aria-hidden="true" fill={pathname === "/" ? "currentColor" : "none"} size={20} strokeWidth={1.6} />{translate("Home")}</span>
       </Link>
-      <Link aria-current={pathname.startsWith("/products") ? "page" : undefined} className={cn(itemClass, pathname.startsWith("/products") && "font-bold")} href="/#designs-title">
-        <span className="flex flex-col items-center gap-0.5"><ShoppingBag aria-hidden="true" size={20} strokeWidth={1.6} />Shop</span>
+      <Link aria-current={shopActive ? "page" : undefined} className={cn(itemClass, shopActive && "font-bold")} href="/collections/beyond">
+        <span className="flex flex-col items-center gap-0.5"><ShoppingBag aria-hidden="true" size={20} strokeWidth={1.6} />{translate("Shop")}</span>
       </Link>
-      <button className={itemClass} type="button" onClick={onSearch} aria-label="Open search">
-        <span className="flex flex-col items-center gap-0.5"><Search aria-hidden="true" size={20} strokeWidth={1.6} />Search</span>
+      <button className={itemClass} type="button" onClick={onSearch} aria-label={translate("Open search")}>
+        <span className="flex flex-col items-center gap-0.5"><Search aria-hidden="true" size={20} strokeWidth={1.6} />{translate("Search")}</span>
       </button>
-      <button className={itemClass} type="button" onClick={onCart} aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}>
+      <button className={itemClass} type="button" onClick={onCart} aria-label={translate(`Open cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`)}>
         <span className="relative flex flex-col items-center gap-0.5">
-          <ShoppingCart aria-hidden="true" size={21} strokeWidth={1.6} />Cart
+          <ShoppingCart aria-hidden="true" size={21} strokeWidth={1.6} />{translate("Cart")}
           {cartCount > 0 ? (
             <span aria-hidden="true" className="absolute -top-1 left-[calc(50%+0.2rem)] grid min-h-4 min-w-4 place-items-center rounded-full bg-[#111] px-1 text-[0.5625rem] leading-none text-white">
               {cartCount > 99 ? "99+" : cartCount}

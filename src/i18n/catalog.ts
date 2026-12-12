@@ -5,6 +5,8 @@ type TranslationPair = Readonly<{ en: string; de: string }>;
 // This catalogue deliberately contains customer-facing copy rather than route or
 // commerce data. Product names, prices, codes and customer input are never altered.
 export const translationPairs: readonly TranslationPair[] = [
+  { en: "RA", de: "RA" },
+  { en: "Loading RA & RA", de: "RA & RA wird geladen" },
   { en: "Skip to main content", de: "Zum Hauptinhalt springen" },
   { en: "Shop", de: "Shop" },
   { en: "About", de: "Über uns" },
@@ -1093,6 +1095,25 @@ export const translationPairs: readonly TranslationPair[] = [
   { en: "Four perspectives. One collection.", de: "Vier Perspektiven. Eine Kollektion." },
   { en: "Discover the collection", de: "Kollektion entdecken" },
   { en: "RA & RA / COLLECTION 01", de: "RA & RA / COLLECTION 01" },
+  { en: "Shop BEYOND", de: "BEYOND shoppen" },
+  { en: "Read our philosophy", de: "Unsere Philosophie lesen" },
+  { en: "Four perspectives", de: "Vier Perspektiven" },
+  { en: "BEYOND Journal stories", de: "BEYOND Journal-Geschichten" },
+  { en: "BEYOND translates Time, Fear, Reality and Limits into a visual language. The artwork is intentional. The interpretation is personal.", de: "BEYOND übersetzt Zeit, Angst, Realität und Grenzen in eine visuelle Sprache. Das Motiv ist bewusst gestaltet. Die Interpretation ist persönlich." },
+  { en: "Company website", de: "Unternehmenswebsite" },
+  { en: "I would like to receive the RA & RA newsletter. After submitting, I must confirm my subscription by email. I can withdraw my consent at any time.", de: "Ich möchte den RA-&-RA-Newsletter erhalten. Nach dem Absenden muss ich meine Anmeldung per E-Mail bestätigen. Meine Einwilligung kann ich jederzeit widerrufen." },
+  { en: "May we measure site usage?", de: "Dürfen wir die Nutzung anonymisiert messen?" },
+  { en: "Optional analytics helps us improve the experience. It loads only after your consent and can be disabled at any time in Cookie Settings.", de: "Optionale Analyse hilft uns, die Nutzerführung zu verbessern. Sie wird nur nach deiner Einwilligung geladen und kann jederzeit in den Cookie-Einstellungen deaktiviert werden." },
+  { en: "No optional analytics service is currently configured in the production frontend.", de: "Im aktuellen produktiven Frontend ist kein optionaler Analysedienst konfiguriert." },
+  { en: "is configured as an optional analytics service. Its script is loaded only after you have consented.", de: "ist als optionaler Analysedienst konfiguriert. Das zugehörige Skript wird erst geladen, nachdem du zugestimmt hast." },
+  { en: "can be loaded for audience measurement. The script is activated only after explicit consent; consent can be withdrawn at any time for the future in Cookie Settings. Provider, contracts, data scope, retention and possible international transfers must be fully documented and legally reviewed before production activation.", de: "kann zur Reichweitenmessung geladen werden. Das Skript wird ausschließlich nach ausdrücklicher Einwilligung aktiviert; die Einwilligung kann jederzeit in den Cookie-Einstellungen für die Zukunft widerrufen werden. Anbieter, Vertragsunterlagen, Datenumfang, Speicherdauer und mögliche Drittlandübermittlungen müssen vor produktiver Aktivierung abschließend dokumentiert und rechtlich geprüft werden." },
+  { en: "No optional analytics service is currently configured in the Next.js frontend. This does not prove that no further technologies are active in the production Shopify checkout or through Shopify apps.", de: "Im Next.js-Frontend ist derzeit kein optionaler Analysedienst konfiguriert. Das ist noch kein Nachweis dafür, dass im produktiven Shopify-Checkout oder über Shopify Apps keine weiteren Technologien aktiv sind." },
+  { en: "Stores the explicitly selected storefront language.", de: "Speichert die ausdrücklich ausgewählte Sprache der Storefront." },
+  { en: "Cookie and local browser storage", de: "Cookie und lokaler Browserspeicher" },
+  { en: "Stores the decision on optional audience measurement; the entry is created only when an analytics service is configured and a choice is made.", de: "Speichert die Entscheidung zu optionaler Reichweitenmessung; der Eintrag entsteht nur, wenn ein Analysedienst konfiguriert ist und eine Auswahl getroffen wird." },
+  { en: "180 days", de: "180 Tage" },
+  { en: "Cookie", de: "Cookie" },
+  { en: "Confirmed by the proprietor on 16 November 2026 and reconfirmed on 11 December 2026.", de: "Vom Inhaber am 16. November 2026 bestätigt und am 11. Dezember 2026 erneut bestätigt." },
 ] as const;
 
 const byEnglish = new Map(translationPairs.map((pair) => [pair.en, pair]));

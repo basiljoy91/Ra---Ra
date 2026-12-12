@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Heart,
   CreditCard,
   LoaderCircle,
   Ruler,
@@ -20,6 +19,7 @@ import {
 } from "react";
 
 import { MobileStickyPurchaseAction } from "@/components/commerce/product-detail/mobile-sticky-purchase-action.client";
+import { useLocalizedContent } from "@/components/i18n/locale-provider.client";
 import styles from "@/components/commerce/product-detail/product-detail-mobile.module.css";
 import { ProductGallery } from "@/components/commerce/product-detail/product-gallery.client";
 import { ProductOptionSelector } from "@/components/commerce/product-detail/product-option-selector";
@@ -114,6 +114,7 @@ function ProductFamilySelector({
   currentProduct: Product;
   familyProducts: ProductPrimaryExperienceProps["familyProducts"];
 }) {
+  const localize = useLocalizedContent();
   const router = useRouter();
   const [pendingProductHandle, setPendingProductHandle] = useState<
     string | null
@@ -180,7 +181,7 @@ function ProductFamilySelector({
 
   if (artworkProducts.length < 2 && fitProducts.length < 2) return null;
 
-  return (
+  return localize(
     <div
       aria-busy={isNavigating}
       className={cn(
@@ -343,6 +344,7 @@ export function ProductPrimaryExperience({
   addToCartAction,
   buyNowAction,
 }: ProductPrimaryExperienceProps) {
+  const localize = useLocalizedContent();
   const initialSelections = useMemo(
     () => getInitialProductSelections(product),
     [product],
@@ -517,7 +519,7 @@ export function ProductPrimaryExperience({
       ? resolution.variant.compareAtPrice
       : product.compareAtPrice;
 
-  return (
+  return localize(
     <>
       <div className={`grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.8fr)] lg:items-start lg:gap-10 xl:gap-14 ${styles.primaryLayout}`}>
         <ProductGallery
@@ -592,7 +594,7 @@ export function ProductPrimaryExperience({
               </button>
             ) : null}
 
-            <div className={`grid grid-cols-[minmax(0,1fr)_3.5rem] gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_3.5rem] ${styles.purchaseButtons}`}>
+            <div className={`grid gap-3 sm:grid-cols-2 ${styles.purchaseButtons}`}>
               <Button
                 aria-describedby="product-purchase-status"
                 className="w-full"
@@ -612,7 +614,7 @@ export function ProductPrimaryExperience({
               </Button>
               <Button
                 aria-describedby="product-purchase-status"
-                className="col-span-2 row-start-2 w-full sm:col-span-1 sm:row-start-auto"
+                className="w-full"
                 disabled={commercePending || soldOut || isPending}
                 onClick={handleBuyNow}
                 size="lg"
@@ -624,14 +626,6 @@ export function ProductPrimaryExperience({
                   : pendingAction === "buy"
                     ? "Opening checkout…"
                     : "Buy now"}
-              </Button>
-              <Button
-                aria-label="Save product"
-                className="col-start-2 row-start-1 px-0 sm:col-start-auto sm:row-start-auto"
-                size="lg"
-                variant="secondary"
-              >
-                <Heart aria-hidden="true" className="size-5" strokeWidth={1.6} />
               </Button>
             </div>
             <p

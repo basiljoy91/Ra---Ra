@@ -70,6 +70,16 @@ export function NewsletterForm({
       }}
       noValidate
     >
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={`${fieldId}-company`}>Company website</label>
+        <input
+          autoComplete="off"
+          id={`${fieldId}-company`}
+          name="companyWebsite"
+          tabIndex={-1}
+          type="text"
+        />
+      </div>
       <div>
         <label
           htmlFor={fieldId}

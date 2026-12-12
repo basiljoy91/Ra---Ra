@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { EditorialHero } from "@/components/editorial/editorial-hero";
+import { LocalizedContent } from "@/components/i18n/locale-provider.client";
 import type { EditorialHeroConfig } from "@/types/editorial";
 
 interface EditorialLayoutProps {
@@ -15,9 +16,11 @@ export function EditorialLayout({
   as: Element = "div",
 }: EditorialLayoutProps) {
   return (
-    <Element data-brand-page>
-      <EditorialHero config={hero} />
-      {children}
-    </Element>
+    <LocalizedContent>
+      <Element data-brand-page>
+        <EditorialHero config={hero} />
+        {children}
+      </Element>
+    </LocalizedContent>
   );
 }

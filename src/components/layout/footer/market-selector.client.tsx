@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
+import { useLocale } from "@/components/i18n/locale-provider.client";
 import { updateMarketAction } from "@/features/cart/commerce-cart";
 import type { StorefrontMarketOption } from "@/config/storefront-markets";
 import { publishCartUpdated } from "@/lib/commerce/cart-events";
@@ -15,6 +16,7 @@ export function MarketSelector({
   markets: readonly StorefrontMarketOption[];
 }) {
   const router = useRouter();
+  const { translate } = useLocale();
   const [countryCode, setCountryCode] = useState(initialCountryCode);
   const [message, setMessage] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -38,7 +40,7 @@ export function MarketSelector({
   return (
     <div>
       <label className="sr-only" htmlFor="storefront-market">
-        Shopping country
+        {translate("Shopping country")}
       </label>
       <select
         className="min-h-9 max-w-full rounded-full border border-foreground/50 bg-background px-3 text-[0.625rem] font-medium tracking-[0.08em] uppercase"

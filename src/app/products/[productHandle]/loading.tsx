@@ -1,3 +1,4 @@
+import { LocalizedContent } from "@/components/i18n/locale-provider.client";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 
@@ -12,7 +13,8 @@ function Skeleton({ className }: { className: string }) {
 
 export default function ProductLoading() {
   return (
-    <article aria-busy="true" aria-label="Loading product">
+    <LocalizedContent>
+      <article aria-busy="true" aria-label="Loading product">
       <Section as="div" className="pb-6 pt-5 sm:pb-8 sm:pt-7" spacing="sm">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.8fr)] lg:items-start lg:gap-10 xl:gap-14">
@@ -55,6 +57,7 @@ export default function ProductLoading() {
           </div>
         </Container>
       </Section>
-    </article>
+      </article>
+    </LocalizedContent>
   );
 }

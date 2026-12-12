@@ -83,8 +83,8 @@ export const editorialHomepage = {
     submitLabel: "Subscribe",
     pendingLabel: "Sending…",
     consentText:
-      "Email delivery is not yet connected. Development submissions are validated but not stored.",
-    privacyLabel: "Datenschutzerklärung lesen.",
+      "I would like to receive the RA & RA newsletter. After submitting, I must confirm my subscription by email. I can withdraw my consent at any time.",
+    privacyLabel: "Read the privacy policy.",
     privacyHref: "/privacy",
   },
 } as const;

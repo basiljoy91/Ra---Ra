@@ -641,3 +641,15 @@ The `/journal` index is now a server-rendered editorial landing page built exclu
 
 The current source contains four BEYOND articles, one real category (`BEYOND Story`), one featured article, and no publication dates or authors. The page therefore renders only those truthful fields: three articles form the featured composition and the fourth appears under Latest Stories. Article-detail metadata, structured data, related-story logic, global navigation, footer, product search, and mobile bottom navigation remain intact.
 
+## 31. December 2026 — Short homepage and prelaunch service foundations
+
+The homepage is intentionally no longer a second catalogue. It contains the campaign film with image fallback, a concise BEYOND introduction, the approved Beyond Reality lake campaign image, four Journal story links and the existing global footer. Product grids and direct product merchandising belong to `/collections/beyond`. The global Shop navigation now links to that collection rather than exposing every product in every page header.
+
+Wishlist remains disabled and its customer-facing controls are removed for the initial launch. Product prices remain unchanged at zero by explicit owner instruction because pricing is undecided; this is a launch blocker, not an approved free offer. Global `noindex,nofollow` remains active until the owner gives a later instruction after prices, legal facts and operations are approved.
+
+The interim bilingual strategy remains server-rendered locale selection stored in `ra_locale`, with an initial language-choice dialog and later header toggle. Dedicated `/de/...` and `/en/...` routes are recommended for the pre-indexing migration, when translated metadata, canonicals and hreflang can be validated without changing public indexed URLs twice.
+
+Production newsletter submission now uses a server-only provider adapter that requires a double-opt-in receipt. Newsletter forms remain hidden until that provider is configured. Optional Plausible analytics support is consent-gated and disabled by default; no analytics script renders without both a complete configuration and explicit visitor consent. Contact and electronic withdrawal continue to use the durable submission adapter, which must be connected to and end-to-end tested against an external persistence and acknowledgement service before launch.
+
+The source-based legal-readiness review is recorded in `docs/LEGAL_READINESS_REVIEW_2026-12-11.md`. It is not a lawyer's approval and preserves the legal pages' draft status.
+

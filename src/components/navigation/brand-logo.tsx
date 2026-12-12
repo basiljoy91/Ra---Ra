@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 
+import { useLocale } from "@/components/i18n/locale-provider.client";
 import { cn } from "@/lib/utilities";
 
 interface BrandLogoProps {
@@ -17,11 +20,12 @@ export function BrandLogo({
   onClick,
 }: BrandLogoProps) {
   const isLockup = large;
+  const { translate } = useLocale();
 
   return (
     <Link
       href="/"
-      aria-label="Ra & Ra home"
+      aria-label={translate("Ra & Ra home")}
       {...(onClick ? { onClick } : {})}
       className={cn(
         "brand-logo inline-flex min-h-11 items-center justify-center no-underline",
