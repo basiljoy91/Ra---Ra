@@ -3,6 +3,7 @@
 import { BrandLogo } from "@/components/navigation/brand-logo";
 import { DesktopNavigation } from "@/components/navigation/desktop-navigation";
 import { HeaderActions } from "@/components/navigation/header-actions";
+import { LiquidGlassNavLink } from "@/components/navigation/liquid-glass-nav-link";
 import { Container } from "@/components/layout/container";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -73,12 +74,12 @@ export function DesktopHeader({
       <BrandLogo className="justify-self-center" />
       <div className="flex items-center justify-self-end gap-3">
         <LanguageSwitcher compact />
-        <Link
+        <LiquidGlassNavLink
           href="/journal"
-          className="liquid-glass-nav-item inline-flex min-h-11 items-center px-3 text-[0.6875rem] font-medium tracking-[0.1em] uppercase no-underline"
+          className="inline-flex min-h-11 items-center px-3 text-[0.6875rem] font-medium tracking-[0.1em] uppercase no-underline"
         >
           Journal
-        </Link>
+        </LiquidGlassNavLink>
         <HeaderActions
           searchEnabled={searchEnabled}
           cartEnabled={cartEnabled}

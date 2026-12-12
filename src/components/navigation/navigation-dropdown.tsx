@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { cn, isNavigationHrefCurrent } from "@/lib/utilities";
+import { useLiquidGlassMotion } from "@/components/navigation/use-liquid-glass-motion";
 import type { NavigationItem } from "@/types/navigation";
 
 interface NavigationDropdownProps {
@@ -18,6 +19,12 @@ export function NavigationDropdown({ item, pathname }: NavigationDropdownProps) 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const focusFirstOnOpenRef = useRef(false);
   const menuId = useId();
+  const {
+    setElement: setGlassElement,
+    onPointerEnter: onGlassPointerEnter,
+    onPointerMove: onGlassPointerMove,
+    onPointerLeave: onGlassPointerLeave,
+  } = useLiquidGlassMotion<HTMLButtonElement>();
   const enabledChildren = item.children?.filter(
     (child) => child.enabled !== false,
   );
@@ -100,7 +107,10 @@ export function NavigationDropdown({ item, pathname }: NavigationDropdownProps) 
       onKeyDown={handleContainerKeyDown}
     >
       <button
-        ref={triggerRef}
+        ref={(node) => {
+          triggerRef.current = node;
+          setGlassElement(node);
+        }}
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
@@ -108,6 +118,9 @@ export function NavigationDropdown({ item, pathname }: NavigationDropdownProps) 
         aria-current={childIsCurrent ? "page" : undefined}
         onClick={() => setOpen((currentOpen) => !currentOpen)}
         onKeyDown={handleTriggerKeyDown}
+        onPointerEnter={onGlassPointerEnter}
+        onPointerMove={onGlassPointerMove}
+        onPointerLeave={onGlassPointerLeave}
         className={cn(
           "liquid-glass-nav-item group inline-flex min-h-11 items-center gap-1 rounded-sm px-3 text-[0.6875rem] font-medium tracking-[0.1em] uppercase no-underline",
           childIsCurrent && "text-accent",

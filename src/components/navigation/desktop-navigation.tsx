@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { LiquidGlassNavLink } from "@/components/navigation/liquid-glass-nav-link";
 import { NavigationDropdown } from "@/components/navigation/navigation-dropdown";
 import { useLocale } from "@/components/i18n/locale-provider.client";
 import { cn, isNavigationHrefCurrent } from "@/lib/utilities";
@@ -25,7 +25,7 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
             {item.children?.some((child) => child.enabled !== false) ? (
               <NavigationDropdown item={item} pathname={pathname} />
             ) : item.href ? (
-              <Link
+              <LiquidGlassNavLink
                 href={item.href}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noreferrer" : undefined}
@@ -33,12 +33,12 @@ export function DesktopNavigation({ items }: DesktopNavigationProps) {
                   isNavigationHrefCurrent(pathname, item.href) ? "page" : undefined
                 }
               className={cn(
-                  "liquid-glass-nav-item inline-flex min-h-11 items-center rounded-sm px-3 text-[0.6875rem] font-medium tracking-[0.1em] uppercase no-underline",
+                  "inline-flex min-h-11 items-center rounded-sm px-3 text-[0.6875rem] font-medium tracking-[0.1em] uppercase no-underline",
                   isNavigationHrefCurrent(pathname, item.href) && "text-accent",
                 )}
               >
                 {translate(item.label)}
-              </Link>
+              </LiquidGlassNavLink>
             ) : null}
           </li>
         ))}
