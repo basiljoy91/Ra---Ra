@@ -1671,6 +1671,7 @@
   grid-column: 1 / -1;
   aspect-ratio: 16 / 7;
   overflow: hidden;
+  border-radius: 0.35rem;
   background: #b8c9d1;
 }
 
