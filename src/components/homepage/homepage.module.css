@@ -1274,6 +1274,7 @@
   position: relative;
   aspect-ratio: 16 / 7.4;
   overflow: hidden;
+  border-radius: 0.35rem;
   background: #b9c9d0;
 }
 
@@ -1346,6 +1347,7 @@
   position: relative;
   min-height: clamp(25rem, 35vw, 34rem);
   overflow: hidden;
+  border-radius: 0.35rem;
   color: #fff;
   text-decoration: none;
   isolation: isolate;
@@ -1477,6 +1479,7 @@
   min-height: clamp(36rem, 52vw, 49rem);
   margin: 0 auto clamp(4.5rem, 9vw, 8rem);
   overflow: hidden;
+  border-radius: 0.5rem;
   color: var(--warm-white);
   isolation: isolate;
 }
