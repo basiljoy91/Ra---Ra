@@ -190,17 +190,7 @@
   right: clamp(0.65rem, 1.2vw, 1.15rem);
   bottom: clamp(0.65rem, 1.2vw, 1.15rem);
   display: flex;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(0.3rem);
-  transition: opacity 180ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.mediaControls[data-visible="true"],
-.mediaControls:focus-within {
   opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
 }
 
 .mediaControl {
@@ -216,6 +206,11 @@
   color: #fff;
   filter: drop-shadow(0 1px 0.22rem rgb(0 0 0 / 0.82));
   transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.mediaControl:disabled {
+  cursor: default;
+  opacity: 0.58;
 }
 
 .mediaControl:hover,

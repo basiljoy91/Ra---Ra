@@ -34,13 +34,11 @@ export function CampaignVideoHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const mutedRef = useRef(true);
   const loadTimerRef = useRef<number | null>(null);
-  const controlsTimerRef = useRef<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [source, setSource] = useState<string | null>(null);
   const [playbackState, setPlaybackState] = useState<PlaybackState>("poster");
   const [hasDecodedFrame, setHasDecodedFrame] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
-  const [soundControlVisible, setSoundControlVisible] = useState(false);
   const [meaningRevealed, setMeaningRevealed] = useState(false);
 
   const copy = locale === "de"
@@ -75,27 +73,6 @@ export function CampaignVideoHero() {
     loadTimerRef.current = null;
   }, []);
 
-  const revealSoundControl = useCallback(() => {
-    if (!hasDecodedFrame) return;
-
-    setSoundControlVisible(true);
-    if (controlsTimerRef.current !== null) {
-      window.clearTimeout(controlsTimerRef.current);
-    }
-    controlsTimerRef.current = window.setTimeout(() => {
-      setSoundControlVisible(false);
-      controlsTimerRef.current = null;
-    }, 2_800);
-  }, [hasDecodedFrame]);
-
-  useEffect(() => {
-    return () => {
-      if (controlsTimerRef.current !== null) {
-        window.clearTimeout(controlsTimerRef.current);
-      }
-    };
-  }, []);
-
   const requestVideo = useCallback((force = false) => {
     if (!force && shouldDeferAutoplay()) {
       setPlaybackState("poster");
@@ -127,7 +104,6 @@ export function CampaignVideoHero() {
       setHasDecodedFrame(false);
       setSource(null);
       setPlaybackState("poster");
-      setSoundControlVisible(false);
       requestTimer = window.setTimeout(() => requestVideo(), 350);
     };
 
@@ -187,7 +163,6 @@ export function CampaignVideoHero() {
     video.muted = nextMuted;
     mutedRef.current = nextMuted;
     setIsMuted(nextMuted);
-    revealSoundControl();
 
     if (!nextMuted && video.paused) {
       void playVideo();
@@ -203,11 +178,6 @@ export function CampaignVideoHero() {
       className={styles.hero}
       data-has-frame={hasDecodedFrame}
       data-meaning-revealed={meaningRevealed}
-      onPointerUp={(event) => {
-        const target = event.target;
-        if (target instanceof Element && target.closest("a, button")) return;
-        revealSoundControl();
-      }}
     >
       <Image
         alt={posterAsset.alt}
@@ -230,7 +200,6 @@ export function CampaignVideoHero() {
         onError={() => {
           clearLoadTimer();
           setHasDecodedFrame(false);
-          setSoundControlVisible(false);
           setSource(null);
           setPlaybackState("error");
         }}
@@ -286,24 +255,19 @@ export function CampaignVideoHero() {
         {meaningRevealed ? copy.secret : ""}
       </p>
 
-      {hasDecodedFrame ? (
-        <div
-          className={styles.mediaControls}
-          data-visible={soundControlVisible}
+      <div className={styles.mediaControls}>
+        <button
+          aria-label={isMuted ? copy.unmute : copy.mute}
+          aria-pressed={!isMuted}
+          className={styles.mediaControl}
+          disabled={!hasDecodedFrame}
+          onClick={toggleSound}
+          title={isMuted ? copy.unmute : copy.mute}
+          type="button"
         >
-          <button
-            aria-label={isMuted ? copy.unmute : copy.mute}
-            aria-pressed={!isMuted}
-            className={styles.mediaControl}
-            onFocus={revealSoundControl}
-            onClick={toggleSound}
-            title={isMuted ? copy.unmute : copy.mute}
-            type="button"
-          >
-            {isMuted ? <VolumeX aria-hidden="true" size={15} /> : <Volume2 aria-hidden="true" size={15} />}
-          </button>
-        </div>
-      ) : null}
+          {isMuted ? <VolumeX aria-hidden="true" size={15} /> : <Volume2 aria-hidden="true" size={15} />}
+        </button>
+      </div>
 
       <p aria-live="polite" className={styles.liveStatus}>
         {playbackState === "loading"
