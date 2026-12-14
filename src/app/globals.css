@@ -707,12 +707,6 @@ body:has([data-editorial-homepage]) .home-header-actions > button:focus-visible 
   }
 }
 
-@media (max-width: 47.999rem) {
-  body:has([data-shop-collection]) > [data-site-footer] {
-    display: none;
-  }
-}
-
 body:has([data-brand-page]) {
   --background: #f4efe8;
   --surface: #f8f4ee;
@@ -765,8 +759,18 @@ body:has([data-cart-page]) {
     padding-bottom: calc(var(--mobile-bottom-nav-height) + env(safe-area-inset-bottom));
   }
 
+  [data-mobile-bottom-navigation] {
+    display: flex;
+  }
+
   body:has([data-editorial-homepage]) {
     --header-height-mobile: 3.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  [data-mobile-bottom-navigation] {
+    display: none;
   }
 }
 

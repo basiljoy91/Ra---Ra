@@ -2,7 +2,6 @@ import { CollectionEmptyState } from "@/components/commerce/collections/collecti
 import { CollectionHero } from "@/components/commerce/collections/collection-hero";
 import { CollectionMaterialBanner } from "@/components/commerce/collections/collection-material-banner";
 import { CollectionMobileJournalBanner } from "@/components/commerce/collections/collection-mobile-journal-banner";
-import { CollectionMobileSearch } from "@/components/commerce/collections/collection-mobile-search.client";
 import { CollectionNewsletter } from "@/components/commerce/collections/collection-newsletter";
 import { CollectionResults } from "@/components/commerce/collections/collection-results";
 import { CollectionServiceStrip } from "@/components/commerce/collections/collection-service-strip";
@@ -38,7 +37,6 @@ export function CollectionPageTemplate({
   return (
     <LocalizedContent>
       <div className={styles.page} data-shop-collection>
-        <CollectionMobileSearch />
         <CollectionHero
           entry={entry}
           {...(active ? { productCount: query.totalProducts } : {})}

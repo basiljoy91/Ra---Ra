@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 import { AccountPlaceholderDialog } from "@/components/navigation/account-placeholder-dialog";
 import { AnnouncementBar } from "@/components/navigation/announcement-bar";
@@ -26,6 +26,7 @@ export function SiteHeader({
   appearance = siteConfig.header.appearance,
 }: SiteHeaderProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const [activeOverlay, setActiveOverlay] = useState<ActiveOverlay>(null);
   const [cartCount, setCartCount] = useState(0);
   const resolvedAppearance = appearance;
@@ -35,6 +36,8 @@ export function SiteHeader({
     siteConfig.header.cartEnabled && siteConfig.navigationFeatureFlags.cart;
   const accountEnabled =
     siteConfig.accountEnabled && siteConfig.navigationFeatureFlags.account;
+  const usesInlineShopSearch =
+    pathname.startsWith("/collections") || pathname.startsWith("/products");
 
   useEffect(() => {
     let active = true;
@@ -119,10 +122,12 @@ export function SiteHeader({
         onSearch={() => setActiveOverlay("search")}
         onCart={() => router.push("/cart")}
       />
-      <SearchDialog
-        open={activeOverlay === "search"}
-        onClose={() => setActiveOverlay(null)}
-      />
+      {!usesInlineShopSearch ? (
+        <SearchDialog
+          open={activeOverlay === "search"}
+          onClose={() => setActiveOverlay(null)}
+        />
+      ) : null}
       {accountEnabled ? (
         <AccountPlaceholderDialog
           open={activeOverlay === "account"}

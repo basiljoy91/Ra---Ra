@@ -1,7 +1,9 @@
 import { Search, ShoppingBag, UserRound } from "lucide-react";
 
 import { useLocale } from "@/components/i18n/locale-provider.client";
+import { ShopInlineSearch } from "@/components/navigation/shop-inline-search";
 import { cn } from "@/lib/utilities";
+import { usePathname } from "next/navigation";
 
 interface HeaderActionsProps {
   searchEnabled: boolean;
@@ -32,6 +34,9 @@ export function HeaderActions({
   className,
 }: HeaderActionsProps) {
   const { translate } = useLocale();
+  const pathname = usePathname();
+  const usesInlineShopSearch =
+    pathname.startsWith("/collections") || pathname.startsWith("/products");
 
   if (!searchEnabled && !cartEnabled && !accountEnabled) {
     return null;
@@ -47,7 +52,9 @@ export function HeaderActions({
         className,
       )}
     >
-      {searchEnabled ? (
+      {searchEnabled && usesInlineShopSearch ? (
+        <ShopInlineSearch />
+      ) : searchEnabled ? (
         <button
           type="button"
           aria-label={translate("Open search")}

@@ -9,9 +9,7 @@
   color: var(--shop-ink);
 }
 
-.mobileSearchRow,
 .mobileJournalBanner,
-.mobileShopFooterNav,
 .mobileProductGrid {
   display: none;
 }
@@ -733,48 +731,6 @@
 }
 
 @media (max-width: 47.999rem) {
-  .mobileSearchRow {
-    display: grid;
-    min-height: 5.5rem;
-    grid-template-columns: 2.75rem minmax(0, 1fr);
-    align-items: center;
-    gap: 0.65rem;
-    border-bottom: 1px solid var(--shop-line);
-    background: #faf6f0;
-    padding: 0.75rem 1.15rem;
-  }
-
-  .mobileSearchRow > button:first-child {
-    display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    border: 0;
-    background: transparent;
-  }
-
-  .mobileSearchRow svg {
-    width: 1.45rem;
-    height: 1.45rem;
-    stroke-width: 1.6;
-  }
-
-  .mobileSearchTrigger {
-    display: flex;
-    min-width: 0;
-    min-height: 3.15rem;
-    align-items: center;
-    gap: 0.8rem;
-    border: 1px solid #aca49b;
-    border-radius: 999px;
-    background: transparent;
-    padding-inline: 1rem;
-    color: #77716b;
-    font-size: 0.86rem;
-    letter-spacing: 0.02em;
-    text-align: left;
-  }
-
   .hero,
   .heroInner {
     min-height: 15rem;
@@ -1043,38 +999,6 @@
   .mobileJournalBanner svg {
     width: 0.9rem;
     height: 0.9rem;
-  }
-
-  .mobileShopFooterNav {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    align-items: center;
-    margin-inline: 1rem;
-    border-top: 1px solid var(--shop-line);
-    background: var(--shop-paper);
-  }
-
-  .mobileShopFooterNav a {
-    position: relative;
-    display: grid;
-    min-height: 4.25rem;
-    place-items: center;
-    color: var(--shop-ink);
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .mobileShopFooterNav a[aria-current="page"]::after {
-    position: absolute;
-    bottom: 0.75rem;
-    left: 50%;
-    width: 2.5rem;
-    height: 2px;
-    background: currentColor;
-    content: "";
-    transform: translateX(-50%);
   }
 
   .materialBanner {
