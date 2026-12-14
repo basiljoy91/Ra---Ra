@@ -275,27 +275,115 @@
   gap: 0.8rem;
 }
 
-.toolbarActions :global(label) {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #4e4943;
-  font-size: 0.55rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.sortControl {
+  position: relative;
+  min-width: 13rem;
 }
 
-.toolbarActions :global(select) {
-  min-width: 8.75rem;
-  min-height: 2.4rem;
-  border: 0;
-  border-bottom: 1px solid var(--shop-line);
-  border-radius: 0;
+.sortTrigger {
+  display: grid;
+  width: 100%;
+  min-height: 2.75rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--shop-line);
+  border-radius: 999px;
   background: transparent;
-  padding-inline: 0.45rem 1.75rem;
-  font-size: 0.65rem;
+  padding: 0.6rem 0.9rem 0.6rem 1rem;
+  color: var(--shop-ink);
+  text-align: left;
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 220ms ease;
+}
+
+.sortTrigger:hover,
+.sortTrigger:focus-visible,
+.sortControl[data-open="true"] .sortTrigger {
+  border-color: #8c8379;
+  background: rgb(251 247 242 / 0.76);
+  box-shadow: 0 0.4rem 1.2rem rgb(37 28 20 / 0.07);
+}
+
+.sortTriggerLabel {
+  color: var(--shop-muted);
+  font-size: 0.57rem;
+  letter-spacing: 0.08em;
+}
+
+.sortTrigger strong {
+  overflow: hidden;
+  font-size: 0.64rem;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sortTrigger svg {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sortControl[data-open="true"] .sortTrigger svg {
+  transform: rotate(180deg);
+}
+
+.sortMenu {
+  position: absolute;
+  z-index: 45;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  width: min(16rem, calc(100vw - 2rem));
+  overflow: hidden;
+  border: 1px solid var(--shop-line);
+  border-radius: 0.8rem;
+  background: rgb(251 247 242 / 0.98);
+  box-shadow: 0 1rem 2.5rem rgb(37 28 20 / 0.15);
+  opacity: 0;
+  padding: 0.35rem;
+  pointer-events: none;
+  transform: translateY(-0.4rem) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 180ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(1rem) saturate(130%);
+}
+
+.sortControl[data-open="true"] .sortMenu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.sortOption {
+  display: flex;
+  width: 100%;
+  min-height: 2.65rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  padding: 0.65rem 0.75rem;
+  color: var(--shop-ink);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.sortOption:hover,
+.sortOption:focus-visible {
+  background: #eee4da;
+  outline: 0;
+  transform: translateX(0.12rem);
+}
+
+.sortOption[data-selected="true"] {
+  background: #171513;
+  color: #fffaf4;
 }
 
 .catalogueLayout {
@@ -798,22 +886,22 @@
     background: transparent;
   }
 
-  .toolbarActions :global(label) {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.05em;
-    text-transform: none;
+  .sortControl {
+    width: 100%;
+    min-width: 0;
   }
 
-  .toolbarActions :global(select) {
-    min-width: 0;
+  .sortTrigger {
     min-height: 3rem;
-    border-bottom: 0;
-    padding-inline: 0.25rem 1.5rem;
-    font-size: 0.75rem;
+    padding-inline: 0.85rem;
+  }
+
+  .sortTriggerLabel { font-size: 0.6rem; }
+  .sortTrigger strong { font-size: 0.62rem; }
+
+  .sortMenu {
+    right: 0;
+    width: min(17rem, calc(100vw - 2rem));
   }
 
   .productsColumn > div:first-child {
@@ -1068,6 +1156,10 @@
   }
 
   .heroCta,
+  .sortTrigger,
+  .sortTrigger svg,
+  .sortMenu,
+  .sortOption,
   .materialImage,
   .perspectiveIndex li,
   .serviceStrip svg,

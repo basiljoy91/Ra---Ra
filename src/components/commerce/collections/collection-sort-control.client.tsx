@@ -1,8 +1,10 @@
 "use client";
 
+import { Check, ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
 
+import styles from "@/components/commerce/collections/collection-shop.module.css";
 import { buildCollectionHref } from "@/lib/collections";
 import type {
   CollectionQueryState,
@@ -28,8 +30,54 @@ export function CollectionSortControl({
 }: CollectionSortControlProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const [open, setOpen] = useState(false);
+  const controlRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+  const currentOption =
+    sortOptions.find((option) => option.value === state.sort) ?? sortOptions[0]!;
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!controlRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  function focusOption(index: number) {
+    const options = menuRef.current?.querySelectorAll<HTMLButtonElement>(
+      '[role="option"]',
+    );
+    options?.[index]?.focus();
+  }
+
+  function openAndFocus(index: number) {
+    setOpen(true);
+    window.requestAnimationFrame(() => focusOption(index));
+  }
 
   function handleChange(nextSort: CollectionSort) {
+    setOpen(false);
+    window.requestAnimationFrame(() => triggerRef.current?.focus());
+    if (nextSort === state.sort) return;
+
     const href = buildCollectionHref(collectionHandle, state, {
       sort: nextSort,
       page: 1,
@@ -41,21 +89,84 @@ export function CollectionSortControl({
   }
 
   return (
-    <label className="type-caption grid gap-1 font-semibold text-foreground-muted">
-      Sort products
-      <select
+    <div
+      className={styles.sortControl}
+      data-open={open}
+      ref={controlRef}
+    >
+      <button
         aria-busy={isPending}
-        className="min-h-11 w-full rounded-[var(--radius-control)] border border-border bg-surface px-3 text-sm text-foreground sm:min-w-52"
+        aria-controls={menuId}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        className={styles.sortTrigger}
         disabled={isPending}
-        onChange={(event) => handleChange(event.target.value as CollectionSort)}
-        value={state.sort}
+        onClick={() => setOpen((value) => !value)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            openAndFocus(Math.max(0, sortOptions.findIndex((option) => option.value === state.sort)));
+          }
+          if (event.key === "ArrowUp") {
+            event.preventDefault();
+            openAndFocus(sortOptions.length - 1);
+          }
+        }}
+        ref={triggerRef}
+        type="button"
       >
-        {sortOptions.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
+        <span className={styles.sortTriggerLabel}>Sort</span>
+        <strong>{currentOption.label}</strong>
+        <ChevronDown aria-hidden="true" size={15} strokeWidth={1.7} />
+      </button>
+
+      <div
+        aria-hidden={!open}
+        aria-label="Sort products"
+        className={styles.sortMenu}
+        id={menuId}
+        inert={!open}
+        ref={menuRef}
+        role="listbox"
+      >
+        {sortOptions.map((option, index) => {
+          const selected = option.value === state.sort;
+
+          return (
+            <button
+              aria-selected={selected}
+              className={styles.sortOption}
+              data-selected={selected}
+              key={option.value}
+              onClick={() => handleChange(option.value)}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowDown") {
+                  event.preventDefault();
+                  focusOption((index + 1) % sortOptions.length);
+                }
+                if (event.key === "ArrowUp") {
+                  event.preventDefault();
+                  focusOption((index - 1 + sortOptions.length) % sortOptions.length);
+                }
+                if (event.key === "Home") {
+                  event.preventDefault();
+                  focusOption(0);
+                }
+                if (event.key === "End") {
+                  event.preventDefault();
+                  focusOption(sortOptions.length - 1);
+                }
+              }}
+              role="option"
+              tabIndex={open ? 0 : -1}
+              type="button"
+            >
+              <span>{option.label}</span>
+              {selected ? <Check aria-hidden="true" size={14} strokeWidth={1.8} /> : null}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
