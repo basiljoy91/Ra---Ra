@@ -1,6 +1,6 @@
 "use client";
 
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -32,14 +32,15 @@ function shouldDeferAutoplay() {
 export function CampaignVideoHero() {
   const { locale } = useLocale();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const userPausedRef = useRef(false);
   const mutedRef = useRef(true);
   const loadTimerRef = useRef<number | null>(null);
+  const controlsTimerRef = useRef<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [source, setSource] = useState<string | null>(null);
   const [playbackState, setPlaybackState] = useState<PlaybackState>("poster");
   const [hasDecodedFrame, setHasDecodedFrame] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [soundControlVisible, setSoundControlVisible] = useState(false);
   const [meaningRevealed, setMeaningRevealed] = useState(false);
 
   const copy = locale === "de"
@@ -50,8 +51,6 @@ export function CampaignVideoHero() {
         cta: "BEYOND ENTDECKEN",
         reveal: "Die verborgene Bedeutung zeigen",
         secret: "Was du siehst, ist nie die ganze Geschichte.",
-        play: "Kampagnenfilm abspielen",
-        pause: "Kampagnenfilm pausieren",
         unmute: "Ton einschalten",
         mute: "Ton ausschalten",
         loading: "Kampagnenfilm wird geladen",
@@ -64,8 +63,6 @@ export function CampaignVideoHero() {
         cta: "EXPLORE BEYOND",
         reveal: "Reveal the hidden meaning",
         secret: "What you see is never the whole story.",
-        play: "Play campaign film",
-        pause: "Pause campaign film",
         unmute: "Turn sound on",
         mute: "Mute campaign film",
         loading: "Loading campaign film",
@@ -76,6 +73,27 @@ export function CampaignVideoHero() {
     if (loadTimerRef.current === null) return;
     window.clearTimeout(loadTimerRef.current);
     loadTimerRef.current = null;
+  }, []);
+
+  const revealSoundControl = useCallback(() => {
+    if (!hasDecodedFrame) return;
+
+    setSoundControlVisible(true);
+    if (controlsTimerRef.current !== null) {
+      window.clearTimeout(controlsTimerRef.current);
+    }
+    controlsTimerRef.current = window.setTimeout(() => {
+      setSoundControlVisible(false);
+      controlsTimerRef.current = null;
+    }, 2_800);
+  }, [hasDecodedFrame]);
+
+  useEffect(() => {
+    return () => {
+      if (controlsTimerRef.current !== null) {
+        window.clearTimeout(controlsTimerRef.current);
+      }
+    };
   }, []);
 
   const requestVideo = useCallback((force = false) => {
@@ -109,7 +127,7 @@ export function CampaignVideoHero() {
       setHasDecodedFrame(false);
       setSource(null);
       setPlaybackState("poster");
-      userPausedRef.current = false;
+      setSoundControlVisible(false);
       requestTimer = window.setTimeout(() => requestVideo(), 350);
     };
 
@@ -152,7 +170,7 @@ export function CampaignVideoHero() {
           video.pause();
           return;
         }
-        if (!userPausedRef.current) void video.play().catch(() => undefined);
+        void video.play().catch(() => undefined);
       },
       { threshold: 0.2 },
     );
@@ -160,24 +178,6 @@ export function CampaignVideoHero() {
     observer.observe(hero);
     return () => observer.disconnect();
   }, [source]);
-
-  function togglePlayback() {
-    const video = videoRef.current;
-
-    if (playbackState === "playing" && video) {
-      userPausedRef.current = true;
-      video.pause();
-      setPlaybackState("paused");
-      return;
-    }
-
-    userPausedRef.current = false;
-    if (!source) {
-      requestVideo(true);
-      return;
-    }
-    void playVideo();
-  }
 
   function toggleSound() {
     const video = videoRef.current;
@@ -187,9 +187,9 @@ export function CampaignVideoHero() {
     video.muted = nextMuted;
     mutedRef.current = nextMuted;
     setIsMuted(nextMuted);
+    revealSoundControl();
 
     if (!nextMuted && video.paused) {
-      userPausedRef.current = false;
       void playVideo();
     }
   }
@@ -197,14 +197,17 @@ export function CampaignVideoHero() {
   const posterAsset = isMobile
     ? beyondCollectionHero.mobile
     : beyondCollectionHero.desktop;
-  const isPlaying = playbackState === "playing";
-
   return (
     <section
       aria-labelledby="homepage-video-hero-title"
       className={styles.hero}
       data-has-frame={hasDecodedFrame}
       data-meaning-revealed={meaningRevealed}
+      onPointerUp={(event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest("a, button")) return;
+        revealSoundControl();
+      }}
     >
       <Image
         alt={posterAsset.alt}
@@ -227,6 +230,7 @@ export function CampaignVideoHero() {
         onError={() => {
           clearLoadTimer();
           setHasDecodedFrame(false);
+          setSoundControlVisible(false);
           setSource(null);
           setPlaybackState("error");
         }}
@@ -282,30 +286,24 @@ export function CampaignVideoHero() {
         {meaningRevealed ? copy.secret : ""}
       </p>
 
-      <div className={styles.mediaControls}>
-        <button
-          aria-label={isPlaying ? copy.pause : copy.play}
-          className={styles.mediaControl}
-          onClick={togglePlayback}
-          title={isPlaying ? copy.pause : copy.play}
-          type="button"
+      {hasDecodedFrame ? (
+        <div
+          className={styles.mediaControls}
+          data-visible={soundControlVisible}
         >
-          {isPlaying ? <Pause aria-hidden="true" size={18} /> : <Play aria-hidden="true" size={18} />}
-        </button>
-
-        {hasDecodedFrame ? (
           <button
             aria-label={isMuted ? copy.unmute : copy.mute}
             aria-pressed={!isMuted}
             className={styles.mediaControl}
+            onFocus={revealSoundControl}
             onClick={toggleSound}
             title={isMuted ? copy.unmute : copy.mute}
             type="button"
           >
-            {isMuted ? <VolumeX aria-hidden="true" size={18} /> : <Volume2 aria-hidden="true" size={18} />}
+            {isMuted ? <VolumeX aria-hidden="true" size={15} /> : <Volume2 aria-hidden="true" size={15} />}
           </button>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       <p aria-live="polite" className={styles.liveStatus}>
         {playbackState === "loading"
