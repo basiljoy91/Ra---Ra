@@ -38,23 +38,30 @@ export async function generateMetadata(): Promise<Metadata> {
   const storedLocale = cookieStore.get(localeCookieName)?.value;
   const locale = isAppLocale(storedLocale) ? storedLocale : siteConfig.defaultLocale;
   const description = translateCustomerText(siteConfig.siteDescription, locale);
+  const defaultTitle = `${siteConfig.siteName} — ${siteConfig.siteTagline}`;
 
   return {
     metadataBase: new URL(siteConfig.siteUrl),
     applicationName: siteConfig.siteName,
     title: {
-      default: siteConfig.siteName,
-      template: `%s · ${siteConfig.siteName}`,
+      default: defaultTitle,
+      template: `%s | ${siteConfig.siteName}`,
     },
     description,
     category: "apparel",
     icons: {
-      icon: "/brand/ra-ra-monogram-embroidered.png",
-      apple: "/brand/ra-ra-monogram-embroidered.png",
+      icon: [
+        { url: "/favicon.ico", sizes: "64x64", type: "image/x-icon" },
+        { url: "/brand/ra-ra-tab-icon.png", sizes: "512x512", type: "image/png" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: [
+        { url: "/brand/ra-ra-touch-icon.png", sizes: "180x180", type: "image/png" },
+      ],
     },
     openGraph: {
       type: "website",
-      title: siteConfig.siteName,
+      title: defaultTitle,
       description,
       siteName: siteConfig.siteName,
       images: [
@@ -71,7 +78,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: siteConfig.siteName,
+      title: defaultTitle,
       description,
       images: ["/campaign/beyond-v2/desktop/collection.png"],
     },

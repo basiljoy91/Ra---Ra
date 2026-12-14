@@ -66,7 +66,8 @@ const headerConfig = {
 } as const satisfies HeaderConfig;
 
 export const siteConfig = {
-  siteName: "ra&ra",
+  siteName: "RA & RA",
+  siteTagline: "The Things We Carry",
   siteDescription:
     "BEYOND translates Time, Fear, Reality and Limits into a visual language of lines, forms, light and space.",
   siteUrl: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
