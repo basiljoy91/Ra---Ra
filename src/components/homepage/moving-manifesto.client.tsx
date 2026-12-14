@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -26,7 +26,6 @@ const AUTO_ADVANCE_MS = 7_500;
 
 export function MovingManifesto() {
   const [activeIndex, setActiveIndex] = useState(2);
-  const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const activeStory = beyondDesigns[activeIndex]!;
@@ -43,16 +42,12 @@ export function MovingManifesto() {
   }, []);
 
   useEffect(() => {
-    if (paused || interacting || reducedMotion) return;
+    if (interacting || reducedMotion) return;
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % beyondDesigns.length);
     }, AUTO_ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, [interacting, paused, reducedMotion]);
-
-  function move(direction: -1 | 1) {
-    setActiveIndex((index) => (index + direction + beyondDesigns.length) % beyondDesigns.length);
-  }
+  }, [interacting, reducedMotion]);
 
   return (
     <section
@@ -109,16 +104,16 @@ export function MovingManifesto() {
       </div>
 
       <div className={styles.manifestoControls} role="group" aria-label="Choose a BEYOND story">
-        <button aria-label="Previous story" onClick={() => move(-1)} type="button">
-          <ArrowLeft aria-hidden="true" size={18} />
-        </button>
-        <span aria-live="polite">0{activeIndex + 1} / 04</span>
-        <button aria-label={paused ? "Resume automatic slides" : "Pause automatic slides"} onClick={() => setPaused((value) => !value)} type="button">
-          {paused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}
-        </button>
-        <button aria-label="Next story" onClick={() => move(1)} type="button">
-          <ArrowRight aria-hidden="true" size={18} />
-        </button>
+        {beyondDesigns.map((story, index) => (
+          <button
+            aria-label={`Show ${story.title}`}
+            aria-pressed={index === activeIndex}
+            data-active={index === activeIndex}
+            key={story.handle}
+            onClick={() => setActiveIndex(index)}
+            type="button"
+          />
+        ))}
       </div>
     </section>
   );
