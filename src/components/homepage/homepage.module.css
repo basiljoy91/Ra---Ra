@@ -1597,33 +1597,60 @@
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.05rem;
   color: var(--warm-white);
   transform: translateX(-50%);
 }
 
 .manifestoControls button {
-  width: 0.42rem;
-  height: 0.42rem;
+  position: relative;
+  width: 1.35rem;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  min-height: 1.35rem;
+  min-block-size: 0;
+  flex: 0 0 1.35rem;
   border: 0;
-  border-radius: 999px;
-  background: rgb(248 244 236 / 0.48);
+  border-radius: 50%;
+  background: transparent;
   padding: 0;
-  box-shadow: 0 1px 0.35rem rgb(0 0 0 / 0.34);
-  transition: width 360ms cubic-bezier(0.16, 1, 0.3, 1), background 180ms ease, transform 180ms ease;
+}
+
+.manifestoControls button::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+  background: rgb(248 244 236 / 0.5);
+  box-shadow: 0 1px 0.25rem rgb(0 0 0 / 0.34);
+  content: "";
+  transform: translate(-50%, -50%);
+  transition: background 180ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .manifestoControls button:hover,
 .manifestoControls button:focus-visible {
-  background: rgb(248 244 236 / 0.82);
+  background: transparent;
   outline: 1px solid rgb(248 244 236 / 0.78);
-  outline-offset: 0.22rem;
-  transform: scale(1.12);
+  outline-offset: -1px;
+}
+
+.manifestoControls button:hover::before,
+.manifestoControls button:focus-visible::before {
+  background: rgb(248 244 236 / 0.84);
+  transform: translate(-50%, -50%) scale(1.18);
 }
 
 .manifestoControls button[data-active="true"] {
   width: 1.35rem;
+  background: transparent;
+}
+
+.manifestoControls button[data-active="true"]::before {
   background: var(--warm-white);
+  transform: translate(-50%, -50%) scale(1.38);
 }
 
 .journalSection { padding-bottom: clamp(4rem, 8vw, 7rem); }
